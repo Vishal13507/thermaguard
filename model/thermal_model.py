@@ -77,7 +77,7 @@ class ThermalModel:
     """
 
     def __init__(self, dt, sensors=(), fixed_case=False,
-                 cauer=(CAUER_R, CAUER_C), r_sa=R_SA, c_sink=C_SINK):
+                 cauer=(CAUER_R, CAUER_C), r_sa=R_SA, c_sink=C_SINK, r_cs=R_CS):
         r, c = cauer
         n = len(r)
         self.fixed_case, self.sensors, self.n = fixed_case, list(sensors), n
@@ -87,7 +87,7 @@ class ThermalModel:
         B[0, 0] = 1.0 / c[0]
         g = 1.0 / r.copy()
         if not fixed_case:
-            g[-1] = 1.0 / (r[-1] + R_CS)           # last ladder R + grease
+            g[-1] = 1.0 / (r[-1] + r_cs)           # last ladder R + grease
         for i in range(n):                         # heat flow node i -> i+1
             A[i, i] -= g[i] / c[i]
             if i < n - 1:
@@ -104,7 +104,7 @@ class ThermalModel:
             A[n, n] -= 1.0 / (r_sa * c_sink)
             B[n, 1] += 1.0 / (r_sa * c_sink)
         # case temperature = mix of last ladder node and heatsink
-        self.case_mix = R_CS / (r[-1] + R_CS)
+        self.case_mix = r_cs / (r[-1] + r_cs)
         for k, (place, tau) in enumerate(self.sensors):
             s = n + 1 + k
             if tau == 0:

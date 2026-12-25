@@ -1,0 +1,22 @@
+block,case,Outside alarm,ThermaGuard,Fixed limit
+Perfect knowledge,threshold,99.4 C,167.1 C,37.5 W
+Perfect knowledge,"100 W fault, trip time",15.5 s,70 ms,0
+Perfect knowledge,"100 W fault, missed",1/1,0/1,0/1
+Perfect knowledge,"40 W fault, trip time",38.2 s,49.4 s,0
+Perfect knowledge,"40 W fault, missed",0/1,0/1,0/1
+Perfect knowledge,"safe bursts, false shutdowns",0/10,0/10,8/10
+Perfect knowledge,"bursts that really reach 175 C, missed",0/0,0/0,0/0
+Half the errors,threshold,94.0 C,156.8 C,37.5 W
+Half the errors,"100 W fault, trip time",13.4 s (9.7 s to 17.7 s),43 ms (33 ms to 56 ms),0 (0 to 0)
+Half the errors,"100 W fault, missed",1000/1000,0/1000,0/1000
+Half the errors,"40 W fault, trip time",31.6 s (21.0 s to 45.2 s),28.2 s (17.4 s to 39.5 s),0 (0 to 0)
+Half the errors,"40 W fault, missed",0/1000,0/1000,0/1000
+Half the errors,"safe bursts, false shutdowns",0/10000,1382/10000,8000/10000
+Half the errors,"bursts that really reach 175 C, missed",0/0,0/0,0/0
+Full errors,threshold,89.7 C,136.3 C,37.4 W
+Full errors,"100 W fault, trip time",12.3 s (4.2 s to 21.1 s),15 ms (7 ms to 29 ms),0 (0 to 0)
+Full errors,"100 W fault, missed",1000/1000,0/1000,0/1000
+Full errors,"40 W fault, trip time",28.3 s (7.6 s to 57.2 s),509 ms (144 ms to 12.6 s),0 (0 to 0)
+Full errors,"40 W fault, missed",65/1000,0/1000,0/1000
+Full errors,"safe bursts, false shutdowns",157/9924,7149/9924,7924/9924
+Full errors,"bursts that really reach 175 C, missed",76/76,0/76,0/76

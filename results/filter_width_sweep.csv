@@ -1,0 +1,14 @@
+changed,value,worst_error_C
+nothing (chosen widths),,0.069
+state fraction bits,20,0.579
+state fraction bits,22,0.069
+state fraction bits,24,0.069
+state fraction bits,28,0.069
+speed bits (m),6,0.284
+speed bits (m),8,0.101
+speed bits (m),12,0.070
+resistance fraction bits (R),7,0.662
+resistance fraction bits (R),9,1.254
+resistance fraction bits (R),11,0.086
+always round down,True,0.065
+"heatsink input, 4 sections, 31-bit state",,0.473

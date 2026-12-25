@@ -1,0 +1,13 @@
+case,peak_junction_as_designed_C,peak_junction_hottest_board_C,boards_reaching_175C,alarm_trip_perfect_s,alarm_missed_boards_full_errors,alarm_false_boards_full_errors,thermaguard_trip_perfect_s,thermaguard_missed_boards_full_errors,thermaguard_false_boards_full_errors,fixed_trip_perfect_s,fixed_missed_boards_full_errors,fixed_false_boards_full_errors
+100 W fault,606.4,710.9,1000,15.54,1000,0,0.07047,0,0,3.056e-06,0,0
+40 W fault,266.6,308.4,1000,38.21,65,0,49.43,0,0,9.167e-06,0,0
+30 W for 10 s,130.2,153.6,0,never,0,26,never,0,85,never,0,0
+35 W for 5 s,136.3,162.9,0,never,0,5,never,0,498,never,0,0
+50 W for 1 s,155.4,185.9,52,never,52,0,never,0,948,6.875e-06,0,948
+60 W for 0.3 s,154.6,176.4,2,never,2,0,never,0,998,5.5e-06,0,998
+100 W for 10 ms,129.9,145.5,0,never,0,0,never,0,74,3.056e-06,0,1000
+100 W for 50 ms,159.9,180.0,22,never,22,0,never,0,978,3.056e-06,0,978
+150 W for 10 ms,148.4,166.7,0,never,0,0,never,0,999,1.964e-06,0,1000
+200 W for 5 ms,150.7,169.4,0,never,0,0,never,0,1000,1.447e-06,0,1000
+"100 W for 10 ms, every 0.2 s for 60 s",137.2,155.1,0,never,0,54,never,0,586,3.056e-06,0,1000
+"60 W for 0.1 s, every 1 s for 60 s",145.3,164.0,0,never,0,72,never,0,983,5.5e-06,0,1000

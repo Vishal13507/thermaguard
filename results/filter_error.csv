@@ -1,0 +1,11 @@
+test,steps,worst_error_C,average_error_C,peak_junction_C,biggest_state_C,trip_step_fixed_vs_float_136.3C,156.8C,167.1C
+100 W fault,30000,0.0353,-0.0193,235.7,47,154 vs 153,432 vs 431,704 vs 703
+40 W fault,800000,0.0353,-0.0086,180.4,81,5088 vs 5076,282759 vs 282473,493657 vs 493467
+single bursts (all 8),363750,0.0362,-0.0208,166.7,49,138185 vs 138154,215733 vs 215724,none
+"100 W, 10 ms bursts for 60 s",600000,0.0355,-0.0126,137.2,46,464099 vs 462099,none,none
+"60 W, 0.1 s bursts for 60 s",600000,0.0341,-0.0126,145.4,47,735 vs 734,none,none
+"random power, air drifts 25 to 60 C",293238,0.0687,+0.0304,104.5,16,none,none,none
+1000 W and 500 W spikes,110060,0.0425,+0.0003,288.9,42,10002 vs 10002,10003 vs 10003,10004 vs 10004
+air jumps from 20 to 60 C,300000,0.0745,+0.0602,81.7,42,none,none,none
+"cold start, 10 W for 300 s",3000000,0.0356,-0.0022,86.4,32,none,none,none
+"tiny change, 10 to 10.2 W for 250 s",2500000,0.0225,+0.0110,97.5,42,none,none,none
