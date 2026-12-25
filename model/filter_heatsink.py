@@ -68,9 +68,10 @@ def to_codes(p, t):
     return a, b
 
 
-def run_codes(p, t, reset=None, r_frac=R_FRAC, g_frac=G_FRAC, m_bits=M_BITS, y_frac=Y_FRAC, truncate=False):
+def run_codes(p, t, reset=None, r_frac=R_FRAC, g_frac=G_FRAC, m_bits=M_BITS, y_frac=Y_FRAC, truncate=False, sums=None):
     """The filter itself. p, t: input codes, one per time step. reset[i]: reset just before sample i.
-    Returns output codes, clipped flags, and the largest state and sum seen (in C)."""
+    Returns output codes, clipped flags, and the largest state and sum seen (in C).
+    sums: give a list to also collect the exact sum of the 4 sections after every sample."""
     c = coefficients(r_frac, g_frac, m_bits)
     up_r, up_g = y_frac - P_FRAC - r_frac, y_frac - T_FRAC - g_frac
     shl = lambda v, n: v << n if n >= 0 else v >> -n
@@ -94,6 +95,8 @@ def run_codes(p, t, reset=None, r_frac=R_FRAC, g_frac=G_FRAC, m_bits=M_BITS, y_f
                 big = abs(new)
         first = False
         bigsum = max(bigsum, abs(total))
+        if sums is not None:
+            sums.append(total)
         q = (total + rnd) >> out_sh
         out.append(top if q > top else q)
         clip.append(q > top or P == P_MAX or T == T_MAX)

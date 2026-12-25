@@ -2,14 +2,15 @@
 
 The first Verilog block of ThermaGuard. It turns power and heatsink readings into an estimated junction temperature. It does **not** decide when to shut down. That is a later block.
 
-**Status:** version 2, for the heatsink input. Written and tested in Python before the Verilog. Section 10 lists what changed from version 1.
+**Status:** version 2, for the heatsink input. Written and tested in Python before the Verilog. The Verilog is now built (`rtl/thermal_filter.v`) and passes every test in section 9. Section 10 lists what changed from version 1.
 
 | Key number | Value |
 |---|---|
 | Time step | 100 µs |
 | Stored state | 4 numbers of 34 bits |
 | Largest allowed error against the reference | **0.5 °C** (not changed) |
-| Largest error in the Python tests | **0.039 °C** |
+| Largest error in the Python tests | 0.039 °C |
+| Largest error of the Verilog | **0.042 °C** |
 | Worst case added up on paper | 0.088 °C |
 
 ## 1. What it calculates
@@ -94,7 +95,7 @@ The output is the sum of all four.
 | Reset | `t_junction`, `out_valid` and `clipped` go to 0. A calculation that was running is dropped |
 | First sample after reset | Every section starts at g × `t_sink`, so the junction is taken to be as warm as the heatsink |
 
-**After a reset the filter reads low for a moment.** It doesn't know how much power there was before. At 10 W it starts 15 °C low and is within 1 °C after about 1 s. Version 1 was up to 42 °C low and needed minutes.
+**After a reset the filter reads low for a moment.** It doesn't know how much power there was before. At 10 W it starts 15 °C low and is within 1 °C after about 0.7 s. Version 1 was up to 42 °C low and needed minutes.
 
 ## 6. Why the error limit is 0.5 °C
 
@@ -181,6 +182,10 @@ So step 2's 0.47 °C was not rounding. It came from the missing delay, and more 
 
 Every test also checks that `out_valid` comes after exactly 13 clocks and lasts one clock, and counts its comparisons. A test that compared nothing fails.
 
+**Result:** all 14 pass. 400,417 samples compared, 0 differences, largest error 0.042 °C. The full output is in `results/verilog_test_output.txt`.
+
+**One check was added after the first run:** the exact sum inside the filter is now compared too. In test 7, 96% of the random samples sat at the top of the output, where a wrong number could hide. See bug 15 in BUGS.md. Nothing was removed or loosened.
+
 ## 10. What changed from version 1
 
 | | Version 1 (air) | Version 2 (heatsink) |
@@ -190,7 +195,7 @@ Every test also checks that `out_valid` comes after exactly 13 clocks and lasts 
 | Heatsink values needed | Yes, R and C | No |
 | State | 6 × 40 bits | 4 × 34 bits |
 | Slowest memory | 215 s | 0.33 s |
-| After a restart | Minutes to recover | About 1 s |
+| After a restart | Minutes to recover | Under 1 s at 10 W |
 | Largest error in Python | 0.074 °C | 0.039 °C |
 | Error limit | 0.5 °C | 0.5 °C |
 | Reset | "Released in step with `clk`" | Read on the clock edge |

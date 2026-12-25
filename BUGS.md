@@ -10,10 +10,18 @@ Real problems met while building, with the cause and the fix.
 | 4 | A hand check value was typed wrong | Fixed |
 | 5 | Graph legend covered the junction line | Fixed |
 | 6 | Model reads low below 0.3 ms | Open |
-| 7 | Realistic errors remove most of ThermaGuard's advantage | Open |
-| 8 | ThermaGuard is blind after a restart | Open |
+| 7 | Realistic errors remove most of ThermaGuard's advantage | Smaller, still open |
+| 8 | ThermaGuard is blind after a restart | Fixed in the design |
 | 9 | The threshold rule let the alarm cheat | Fixed |
 | 10 | Filter tests missed a filter that gets stuck | Fixed |
+| 11 | Heatsink reading was added with no delay | Fixed |
+| 12 | Heatsink input was one bit too small | Fixed |
+| 13 | A restart test forgot to restart one version | Fixed |
+| 14 | The delayed limit was held to the wrong timer type | Fixed |
+| 15 | Random test hid behind the top of the output | Fixed |
+| 16 | Reset bugs were only caught at power-up | Fixed |
+
+**No bug was found in the Verilog itself.** It matched Python on the first full run, so I spent the effort on testing the tests (15 and 16).
 
 ## 1. First MOSFET's values didn't match its own curve
 
@@ -52,13 +60,17 @@ Real problems met while building, with the cause and the fix.
 - **Effect:** under 2 °C at 100 W, so it doesn't change today's result. It would matter for short pulses of many hundreds of watts.
 - **Possible fix:** fit an extra RC pair to the curve. Not done, because those values would be mine and not Vishay's.
 
-## 7. Realistic errors remove most of ThermaGuard's advantage (open)
+## 7. Realistic errors remove most of ThermaGuard's advantage (smaller, still open)
+
+- **Step 3 update:** on step 3's cases, with the heatsink input, full errors give 24% false shutdowns against 55% for the best simple rival. Measuring the grease joint would bring it to 11%. The text below is from step 2.
 
 - **Seen:** with perfect values ThermaGuard makes no false shutdowns. With full errors it makes 56% to 72%, depending on the random boards used for tuning, and the simple limit makes 80%.
 - **Cause:** to catch every fault on the worst board, its threshold drops from 167 °C to 136 °C. Most safe bursts peak above that. The grease joint is the biggest unknown, since sources give 0.5 and 1.0 °C/W for the same kind of joint.
 - **Possible fix:** measure the grease joint on the real board, or read the heatsink temperature instead of the air. In simulation, knowing the joint exactly gives 30%, and doing both gives 8%. Neither is done on real hardware.
 
-## 8. ThermaGuard is blind after a restart (open)
+## 8. ThermaGuard is blind after a restart (fixed in the design)
+
+- **Step 3 update:** the chip now reads the heatsink. In simulation it misses 0% of the faults after a restart, and the old air version misses 50%. The text below is from step 2.
 
 - **Seen:** if the chip restarts while the heatsink is hot, it misses 63% of 100 W faults and 56% of 40 W faults.
 - **Cause:** it starts by assuming a cold heatsink and needs minutes to learn otherwise.
@@ -76,3 +88,40 @@ Real problems met while building, with the cause and the fix.
 - **Cause:** every test had big power changes. The filter only sticks when the change is tiny and slow.
 - **Fix:** added a test that moves from 10 to 10.2 W and waits 250 s. The 20-bit version now fails with 0.58 °C, and the chosen 26-bit version passes.
 - **Lesson:** a passing test only counts if it could have failed.
+
+## 11. Heatsink reading was added with no delay
+
+- **Seen:** step 2's first try at a heatsink input was 0.47 °C off, just inside the 0.5 °C limit.
+- **Cause:** not rounding. When the heatsink warms, the junction follows about 0.4 s later, and the filter ignored that. More bits would never have helped.
+- **Fix:** every section now also slides toward its share of the heatsink temperature. The maths error is now zero and rounding leaves 0.04 °C. The limit wasn't touched.
+- **Lesson:** before adding bits, find out whether the error comes from rounding or from the maths.
+
+## 12. Heatsink input was one bit too small
+
+- **Seen:** while writing the new spec. Version 1's 12-bit temperature input stops at 127.94 °C.
+- **Cause:** 12 bits were chosen for air. In a slow 25 W fault the heatsink is near 137 °C when the junction reaches 175 °C, so the filter would have read low.
+- **Fix:** 13 bits, up to 255.94 °C, and a test with the heatsink above 128 °C.
+
+## 13. A restart test forgot to restart one version
+
+- **Seen:** the old air-input ThermaGuard missed 0% of faults after a restart. Step 2 had said 56% to 63%.
+- **Cause:** my new code cleared the memory of the heatsink version but not of the air version.
+- **Fix:** both are cleared. The air version now misses 50%. The main table never used this code.
+
+## 14. The delayed limit was held to the wrong timer type
+
+- **Seen:** the delayed limit looked poor for circuits up to 60 W.
+- **Cause:** my code kept the timer type that was best for 300 W circuits. The test plan says to pick it again for each size.
+- **Fix:** it is picked again. At 60 W the delayed limit went from 42% to 31% false shutdowns. That bug was unfair to ThermaGuard's rival.
+
+## 15. Random test hid behind the top of the output
+
+- **Seen:** all tests passed, but 58,631 of 61,045 random samples were at the top of the output.
+- **Cause:** most random powers up to 1024 W mean far more than 512 °C, so the output just says "maximum". A wrong number inside would not show.
+- **Fix:** the testbench also compares the exact sum inside the filter, and test 7 got 20,000 random samples that stay in range.
+
+## 16. Reset bugs were only caught at power-up
+
+- **Seen:** when I broke the reset on purpose, the very first test failed instead of the reset tests.
+- **Cause:** in simulation everything is unknown at power-up, so any reset bug shows at once. That says nothing about a reset in the middle of a run.
+- **Fix:** those broken copies now start with clean values. Then the bugs are caught by later resets, and the "reset doesn't stop a calculation" bug by test 12, as it should be.

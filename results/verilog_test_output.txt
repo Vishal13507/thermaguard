@@ -1,0 +1,36 @@
+$ ./run_tests.sh
+Icarus Verilog version 12.0 (stable) ()
+
+Test files made by Python (seed 20261225)
+  01_zero          3000 samples                               largest inside value      0 C   sha256 ee7296cac807488a
+  02_steps        25000 samples                               largest inside value    197 C   sha256 9a0608ff5ec25ca5
+  03_bursts       72110 samples                               largest inside value    175 C   sha256 aa329f3bd6f19cf4
+  04_maximum      23000 samples                               largest inside value   1699 C   sha256 ef9a1434d64a15a5
+  05_cold         15000 samples                               largest inside value    280 C   sha256 b2e732964a2ac8a4
+  06_overflow     76000 samples                               largest inside value   1770 C   sha256 c920c8d27b38174e
+  07_random       58760 samples                               largest inside value   1040 C   sha256 4dc1c2c0f8d33670
+  08_realistic    52478 samples                               largest inside value    337 C   sha256 5560650947c9ba2c
+  09_tiny         40000 samples                               largest inside value     98 C   sha256 5e9cb0a517287dc9
+  10_slow_hot     20000 samples                               largest inside value    182 C   sha256 43cc326318581bca
+  11_resets       12000 samples                               largest inside value    234 C   sha256 e34faf199416590b
+  12_mid_reset     1260 samples + 42 broken off by a reset    largest inside value    375 C   sha256 1d2d0ea380b0ea8c
+  13_too_early     1209 samples                               largest inside value    489 C   sha256 f62fc251afa51297
+  14_waiting        600 samples                               largest inside value    199 C   sha256 1a2eba52845ce710
+
+PASS  1  zero power, heatsink at 0 C                  3000 compared  0 wrong  largest error 0.000000 C (over 3000)  0 clipped
+PASS  2  steps in power and heatsink                 25000 compared  0 wrong  largest error 0.037768 C (over 25000)  0 clipped
+PASS  3  single and repeated bursts                  72110 compared  0 wrong  largest error 0.034737 C (over 72110)  0 clipped
+PASS  4  highest codes, then back to normal          23000 compared  0 wrong  largest error 0.040045 C (over 12375)  11759 clipped
+PASS  5  lowest heatsink code and -40 C              15000 compared  0 wrong  largest error 0.042311 C (over 15000)  0 clipped
+PASS  6  overflow: jumps between the extremes        76000 compared  0 wrong  largest error 0.016531 C (over 21827)  66003 clipped
+PASS  7  random codes, whole range                   58760 compared  0 wrong  largest error 0.024501 C (over 22203)  36557 clipped
+PASS  8  random but realistic                        52478 compared  0 wrong  largest error 0.035073 C (over 52478)  0 clipped
+PASS  9  tiny change, 10 to 10.2 W                   40000 compared  0 wrong  largest error 0.012445 C (over 40000)  0 clipped
+PASS  10 slow fault, heatsink above 128 C            20000 compared  0 wrong  largest error 0.019584 C (over 20000)  0 clipped
+PASS  11 resets at random moments                    12000 compared  0 wrong  largest error 0.040934 C (over 12000)  0 clipped
+PASS  12 reset in every clock of a calculation        1260 compared  0 wrong  largest error 0.039922 C (over 1260)  0 clipped
+PASS  13 a second sample that comes too early         1209 compared  0 wrong  largest error 0.010536 C (over 1209)  0 clipped
+PASS  14 long waits and 1,000-clock spacing            600 compared  0 wrong  largest error 0.008570 C (over 600)  0 clipped
+
+TOTAL: 14 tests, 400417 samples compared bit for bit, 0 wrong, largest error 0.042311 C (limit 0.5 C)
+RESULT: ALL TESTS PASSED

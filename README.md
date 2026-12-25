@@ -2,16 +2,150 @@
 
 ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is about to overheat and shuts it down early.
 
-**Status: step 2 of the project.** There is a Python model, a comparison of three shutdown methods, and a [spec for the first Verilog block](SPEC.md). There is no Verilog yet, and nothing here has been tested on real hardware.
+**Status: step 3 of the project.** There is a Python model, a comparison of four shutdown methods, and the [first Verilog block](rtl/thermal_filter.v), which passes all its tests. It can't shut anything down yet, and nothing here has been tested on real hardware.
 
 | Part | What it answers |
 |---|---|
-| [Step 2](#step-2-is-thermaguard-better-than-a-simple-limit) | Is ThermaGuard better than a simple power limit? |
+| [Step 3, comparison](#step-3-four-methods-compared) | Does ThermaGuard beat a power limit with a delay? |
+| [Step 3, Verilog](#step-3-the-thermal-filter-in-verilog) | Does the first block do what Python says? |
+| [Step 2](#step-2-is-thermaguard-better-than-a-simple-limit) | The first comparison, with three methods |
 | [Step 1](#step-1-the-model) | How the temperature model works, and how it was checked |
-| [SPEC.md](SPEC.md) | What the first Verilog block must do |
+| [TEST_PLAN.md](TEST_PLAN.md) | The step 3 cases and rules, written before any run |
+| [SPEC.md](SPEC.md) | What the Verilog block must do |
 | [BUGS.md](BUGS.md) | What went wrong on the way |
 
+# Step 3: four methods compared
+
+**ThermaGuard wins overall in simulation, by the rule written down before the run.** Like the two power limits, it catches all faults (the fixed limit let 2 of 21,817 through). But it shuts down far fewer harmless bursts.
+
+- **It is never the fastest.** The fixed limit is.
+- **It still makes mistakes:** 15% to 24% of the safe bursts with realistic errors.
+- **One strong rival is untested:** a delayed limit *together with* the outside alarm. See [the end of this section](#what-this-doesnt-settle).
+
+ThermaGuard now reads the **heatsink** temperature instead of the air, through a real sensor with a 5 s delay and its own errors.
+
+## The table
+
+| | Outside alarm | ThermaGuard | Fixed limit | Delayed limit |
+|---|---|---|---|---|
+| **Exact values** (1 board) | | | | |
+| *Setting* | *85.6 °C* | *169.8 °C* | *22.5 W* | *22.75 W for 3.2 ms* |
+| Faults missed | **16 of 21** | 0 of 21 | 0 of 21 | 0 of 21 |
+| Safe bursts shut down | 5 of 30 | **1 of 30** | 24 of 30 | 17 of 30 |
+| Trip time, 40 / 100 / 300 W | 12 s / 6 s / 3 s | 60 s / 81 ms / 3.7 ms | instant | 3.2 ms |
+| **Half errors** (1,000 boards) | | | | |
+| *Setting* | *86.7 °C* | *151.0 °C* | *22.5 W* | *22.5 W for 2.6 ms* |
+| Faults missed | **82%** | 0% | 0% | 0% |
+| Safe bursts shut down | 8% | **15%** | 80% | 56% |
+| Trip time, 40 / 100 / 300 W | 21 s / 12 s / 7 s | 29 s / 37 ms / 2.0 ms | instant | 2.6 ms |
+| **Full errors** (1,000 boards) | | | | |
+| *Setting* | *89.7 °C* | *136.5 °C* | *23.6 W* | *22.5 W for 2.1 ms* |
+| Faults missed | **85%** | 0% | 0% | 0% |
+| Safe bursts shut down | 3% | **24%** | 79% | 55% |
+| Trip time, 40 / 100 / 300 W | 35 s / 18 s / 12 s | 4.9 s / 20 ms / 1.3 ms | instant | 2.1 ms |
+
+Trip times are for the middle board. As designed, the junction reaches 175 °C after 67 s at 40 W, 104 ms at 100 W and 4.4 ms at 300 W. More detail is in `results/four_table.csv` and `results/four_case_by_case.csv`.
+
+![When each method trips](figures/trip_curves.png)
+
+## Who wins where
+
+| Case | Winner | Why |
+|---|---|---|
+| Trip speed, any fault | **Fixed limit** | It has nothing to wait for |
+| Faults above 40 W | ThermaGuard and both limits, tied | All catch them. The alarm misses nearly all |
+| Slow faults, 25 to 30 W | All four, about tied | The heatsink itself gets hot, so even the alarm sees it |
+| Bursts of 1 ms | ThermaGuard, delayed limit and alarm, tied | Too short to trip any of them |
+| 200 W for 2 ms, repeated | **Delayed limit** (and the alarm, which misses real faults) | Shorter than its delay. ThermaGuard trips on 41% of the boards |
+| 20 W bursts, repeated for 10 minutes | **Both power limits** | Below their watts setting. ThermaGuard trips on 2% |
+| 30 W for up to 10 s, 50 to 100 W for 10 ms | **ThermaGuard** | It trips on 0% to 0.2% of these, both limits on all of them. They can't tell a cool burst from a hot one |
+| Bursts that come near 175 °C, like 50 W for 1 s or 100 W for 0.1 s | Nobody | With full errors, ThermaGuard and both limits trip on nearly every safe one |
+| Everything together | **ThermaGuard** | Fewest false shutdowns among the methods that catch the faults |
+
+**Why the delay doesn't help more:** a 300 W fault overheats the junction in about 4 ms (2.2 ms on the worst board), so the delay must be about 2 ms. A 25 W fault also has to be caught, so the watts must be about 22. That leaves a limit that trips on nearly everything longer than 2 ms.
+
+## Does it depend on the largest fault?
+
+Yes, for the delayed limit. If a circuit can't produce 300 W, the delay can be longer:
+
+![False shutdowns by largest power](figures/by_power.png)
+
+| Largest power | ThermaGuard, half / full errors | Delayed limit, half / full errors |
+|---|---|---|
+| 40 W | 0% / 0% | 0% (for 22 s) / 9% (3.8 s) |
+| 60 W | 14% / 17% | 33% (295 ms) / 31% (197 ms) |
+| 100 W | 14% / 20% | 39% (15 ms) / 37% (15 ms) |
+| 150 W | 13% / 22% | 36% (15 ms) / 34% (12 ms) |
+| 300 W | 15% / 24% | 56% (2.6 ms) / 55% (2.1 ms) |
+
+**With faults up to 40 W, the delayed limit is just as good if the errors are modest.** Then the simple method is the better choice. I expected it to win up to 60 or 100 W too. That was wrong.
+
+## How fair is the tuning?
+
+- **One rule for all four**, unchanged from step 2: never trip a healthy board, then miss the fewest faults, then make the fewest false shutdowns, then take the middle. Tuned on 1,000 boards, scored on 1,000 others.
+- **The delayed limit gets more freedom:** watts, delay and one of three timer types. The others get one number. On the tuning boards it can't do worse than the fixed limit.
+- **ThermaGuard gets nine built-in values** from data sheets, and is scored on boards where they are wrong.
+- **The cases were saved to GitHub before the first run.** I had already seen step 2's results, and the plan says which.
+- **The timer type hardly matters here.** All three give the same setting and 55%, because the delay is so short.
+
+## How solid is it?
+
+| Question | ThermaGuard | Delayed limit |
+|---|---|---|
+| Five other sets of tuning boards | 23% to 25% | 55% each time |
+| 1 in 100 faults may be missed | 13% | 55% |
+| Errors 1.5 times / 2 times as big | 33% / 46% | 58% / 58% |
+| Grease joint measured exactly | 11% | 56% |
+| Air at 55 °C, still tuned for 40 °C | 37% | 50%, and 0.8% of faults missed |
+| Heatsink sensor delay 1 s / 20 s | 22% / 26% | doesn't use it |
+| No repeated bursts in the list | 20% | 54% |
+
+These are false shutdowns with full errors. All settings were tuned again, except for the 55 °C air.
+
+## What did reading the heatsink change?
+
+| Full errors, same cases | Air input (step 2) | Heatsink input (now) |
+|---|---|---|
+| Safe bursts shut down | 29% | **24%** |
+| Same, half errors | 15% | 15% |
+| Same, air at 55 °C | 46% | **37%** |
+| Faults missed after a restart while hot | 50% | **0%** |
+
+The restart is the big win. The rest is smaller than step 2 suggested (72% to 42% on its shorter list), partly because the sensor now has larger errors: ±3 °C instead of ±2 °C, and it reads up to 0.2 °C per watt low because it sits beside the MOSFET.
+
+## What this doesn't settle
+
+- **A delayed limit plus the outside alarm is not tested, and it could be close.** The delayed limit is held down at 22 W only because it must catch slow faults alone. The alarm catches those. Together, the watts could go up a lot.
+- A two-stage limit (instant above a high power, delayed above a low one) is not tested either.
+- The percentages depend on the list of bursts. A real circuit has its own.
+- No noise on the readings. The boards are simulated and have the same kind of circuit as ThermaGuard's model.
+- In this comparison ThermaGuard is still the Python maths, and it adds the heatsink reading without the 0.4 s delay that the Verilog has. The difference is under 0.4 °C before the junction reaches 175 °C. An error of 0.5 °C changes at most 143 of 51,000 decisions.
+
+# Step 3: the thermal filter in Verilog
+
+[`rtl/thermal_filter.v`](rtl/thermal_filter.v) turns power and heatsink readings into a junction temperature. It has one shared multiplier and takes 13 clocks for each new reading.
+
+| Check | Result |
+|---|---|
+| Tests | **14 of 14 pass** |
+| Samples compared with Python, bit for bit | 400,417 |
+| Differences | **0** |
+| Largest error against the exact circuit | **0.042 °C** (limit 0.5 °C) |
+| Random samples | 111,238 in tests 7 and 8, seed 20261225 |
+| Bugs put in on purpose | 23 of 23 caught |
+| Yosys can turn it into gates | Yes, no latches |
+
+The real output is in [`results/verilog_test_output.txt`](results/verilog_test_output.txt) and [`results/verilog_broken_on_purpose.txt`](results/verilog_broken_on_purpose.txt).
+
+**What the tests don't cover**
+
+- The Python filter and the Verilog were written by the same author from the same spec. If the spec is wrong, both are wrong. The comparison with the exact circuit guards against that for the maths, not for the choice of inputs.
+- Only normal simulation was run. Not the gates after Yosys, and no timing at 10 MHz.
+- A broken sensor, missing samples and noise on `rst_n` are left for later blocks.
+
 # Step 2: is ThermaGuard better than a simple limit?
+
+> **Replaced by step 3.** This is the first comparison: three methods, 12 cases, and ThermaGuard reading the **air**. Step 3 adds the delayed limit and slower and larger faults, so the numbers differ. The fixed limit is 37 W here and 24 W there because step 3 also asks it to catch 25 W faults.
 
 **For the two faults, no. The simple limit wins both.** It shuts off instantly and misses nothing.
 
@@ -135,12 +269,12 @@ With errors above the full size, **ThermaGuard is worse than the simple limit**.
 |---|---|
 | Steady 25 to 35 W faults | The fixed limit misses all of them, because it sits at 37 W. The alarm and ThermaGuard catch them |
 | ThermaGuard restarts while the heatsink is hot | It assumes a cold heatsink and misses 63% of 100 W and 56% of 40 W faults |
-| ThermaGuard reads the heatsink instead of the air | False shutdowns fall from 72% to 42%, and the restart problem nearly disappears. See [SPEC.md](SPEC.md), section 8 |
+| ThermaGuard reads the heatsink instead of the air | False shutdowns fall from 72% to 42%, and the restart problem nearly disappears. Step 3 made this switch |
 | Noisy power readings | With 1 W of random noise, the instant limit is certain to trip on a safe 35 W, 5 s burst. With 0.05 W, about what the INA228 datasheet suggests on a 200 W range, it doesn't |
 | One wrong 200 W reading | The instant limit trips. ThermaGuard's estimate moves by 4 °C |
 | Sensor delay from 0 to 20 s | The alarm misses every 100 W fault at any delay. At 40 W it misses 0.8% to 18.5% |
 
-**Not tested:** a power limit that waits a moment before tripping. It would ignore short bursts and is probably the strongest rival to ThermaGuard.
+**A power limit that waits a moment** was not tested here. Step 3 does that.
 
 # Step 1: the model
 
@@ -154,7 +288,7 @@ A MOSFET runs happily at 10 W. A fault pushes it to 100 W.
 - A normal alarm on the heatsink trips after about **10.5 s**. By then the junction is near 249 °C.
 - The alarm is not broken. The heat has to warm 57 g of aluminium before the sensor can see it.
 
-**The ordinary alarm is good enough for mild faults.** With its real 5 s delay it trips in time for faults up to about 53 W. Bigger faults need something faster, and step 2 shows that a simple power limit can be that too.
+**The ordinary alarm is good enough for mild faults.** With its real 5 s delay it trips in time for faults up to about 53 W. Bigger faults need something faster. Steps 2 and 3 compare the options.
 
 | Fault power | Junction hits 175 °C | Alarm, 0 s delay | Alarm, 5 s | Alarm, 20 s | Does the 5 s alarm save it? |
 |---|---|---|---|---|---|
@@ -177,9 +311,15 @@ python3 run_checks.py
 python3 run_comparison.py
 python3 compare_methods.py
 python3 filter_fixed.py
+python3 compare_four.py
+python3 compare_four_repeats.py
+python3 filter_heatsink.py
+cd ..
+./run_tests.sh
+python3 break_it.py
 ```
 
-Each script takes under a minute on a 4-core computer. Steps 1 and 2 print every number used on this page.
+Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` a little more). The last two need Icarus Verilog (`apt-get install iverilog`).
 
 | File | What it does |
 |---|---|
@@ -187,7 +327,15 @@ Each script takes under a minute on a 4-core computer. Steps 1 and 2 print every
 | `model/run_checks.py` | Hand checks and datasheet curve check |
 | `model/run_comparison.py` | Step 1: fault sweep, alarm comparison, the graph |
 | `model/compare_methods.py` | Step 2: the three methods on 1,000 boards |
-| `model/filter_fixed.py` | The filter in whole-number arithmetic, for SPEC.md |
+| `model/filter_fixed.py` | Step 2: the older filter that read the air |
+| `model/step3_cases.py` | Step 3: cases, error sizes and seeds |
+| `model/compare_four.py` | Step 3: the four methods, main table |
+| `model/compare_four_repeats.py` | Step 3: the repeats and both graphs |
+| `model/filter_heatsink.py` | The filter in whole-number arithmetic, exactly as the Verilog does it |
+| `model/make_vectors.py` | Writes the test files for the Verilog |
+| `rtl/thermal_filter.v` | The Verilog |
+| `tb/tb_thermal_filter.v` | The testbench that checks it |
+| `run_tests.sh`, `break_it.py` | Run all tests, and prove that they can fail |
 | `data/` | Points read from the datasheet curve |
 | `results/` | All output tables |
 
@@ -308,8 +456,8 @@ All 28 points are in `results/datasheet_curve_check.csv`.
 
 ## What this doesn't prove
 
-- ThermaGuard isn't built, so nothing here shows that it works.
-- The 1,000 boards in step 2 are simulated. Several error sizes are my choices, and the result depends on them.
+- Only ThermaGuard's first block is built, and only in simulation.
+- The 1,000 boards in steps 2 and 3 are simulated. Several error sizes are my choices, and the result depends on them.
 - Every simulated board still has the same kind of circuit as ThermaGuard's model. A real part could differ in ways that no R or C value describes.
-- Step 2 always uses 40 °C air and a 10 W healthy load.
+- The healthy load is always 10 W. Air is 40 °C, except for one repeat in step 3.
 - The 0.1 s figure depends on the package and grease details, so treat it as "around a tenth of a second".

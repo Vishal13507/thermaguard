@@ -1,0 +1,29 @@
+$ python3 break_it.py
+
+What was broken on purpose                                Result      First test that failed
+
+R of section 4 is one count too small                     caught      test 2: steps in power and heatsink
+speed of section 3 is one count too big                   caught      test 2: steps in power and heatsink
+g of section 3 has the wrong sign                         caught      test 2: steps in power and heatsink
+section 4 rounds down instead of to nearest               caught      test 2: steps in power and heatsink
+output rounds down instead of to nearest                  caught      test 2: steps in power and heatsink
+section 4 shifts without keeping the sign                 caught      test 2: steps in power and heatsink
+states are 2 bits too narrow and wrap around              caught      test 4: highest codes, then back to normal
+sum is 1 bit too narrow and wraps around                  caught      test 4: highest codes, then back to normal
+output wraps around instead of stopping at the top        caught      test 4: highest codes, then back to normal
+clipped ignores the power input                           caught      test 6: overflow: jumps between the extremes
+clipped ignores the heatsink input                        caught      test 4: highest codes, then back to normal
+heatsink input has only 12 bits, as in version 1          caught      test 4: highest codes, then back to normal
+heatsink reading isn't kept during the calculation        caught      test 1: zero power, heatsink at 0 C
+old section values survive a reset                        caught      test 2: steps in power and heatsink
+reset doesn't stop a running calculation                  caught      test 12: reset in every clock of a calculation
+reset leaves the old output standing                      caught      test 3: single and repeated bursts
+a second sample overwrites the first                      caught      test 13: a second sample that comes too early
+sum isn't cleared before a new sample                     caught      test 1: zero power, heatsink at 0 C
+out_valid stays high                                      caught      test 1: zero power, heatsink at 0 C
+result comes one clock late                               caught      test 1: zero power, heatsink at 0 C
+test file: one expected value of 52,478 is off by 1/64 C  caught      test 8: random but realistic
+test file: random test is empty                           caught      test 7: random codes, whole range
+test file: the last 500 samples are missing               caught      test 2: steps in power and heatsink
+
+RESULT: 23 of 23 caught
