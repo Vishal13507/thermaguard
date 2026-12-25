@@ -1,0 +1,170 @@
+repeat,setting,method,threshold,all_faults_missed_pct,safe_bursts_shut_down_pct
+A half,up to 40 W,alarm,94.5 C,0.00,6.9
+A half,up to 40 W,tg,144.6 C,0.00,0.0
+A half,up to 40 W,fixed,22.5 W,0.00,45.5
+A half,up to 40 W,delayed,"18.50 W for 21.8 s, reset",0.00,0.0
+A half,up to 60 W,alarm,86.8 C,22.73,11.7
+A half,up to 60 W,tg,151.0 C,0.00,14.1
+A half,up to 60 W,fixed,22.5 W,0.00,66.5
+A half,up to 60 W,delayed,"22.50 W for 295 ms, slow drain",0.00,32.9
+A half,up to 100 W,alarm,86.7 C,68.68,9.2
+A half,up to 100 W,tg,151.0 C,0.00,14.4
+A half,up to 100 W,fixed,22.5 W,0.00,75.5
+A half,up to 100 W,delayed,"22.50 W for 14.5 ms, reset",0.00,38.7
+A half,up to 150 W,alarm,86.7 C,76.39,8.5
+A half,up to 150 W,tg,151.0 C,0.00,13.4
+A half,up to 150 W,fixed,22.5 W,0.00,77.3
+A half,up to 150 W,delayed,"22.50 W for 14.5 ms, reset",0.00,35.8
+A half,up to 200 W,alarm,86.7 C,81.08,7.8
+A half,up to 200 W,tg,151.0 C,0.00,15.4
+A half,up to 200 W,fixed,22.5 W,0.00,79.6
+A half,up to 200 W,delayed,"22.50 W for 5.7 ms, reset",0.00,55.9
+A half,up to 300 W,alarm,86.7 C,81.97,7.8
+A half,up to 300 W,tg,151.0 C,0.00,15.4
+A half,up to 300 W,fixed,22.5 W,0.00,79.6
+A half,up to 300 W,delayed,"22.50 W for 2.6 ms, reset",0.00,55.9
+A full,up to 40 W,alarm,89.8 C,6.02,6.5
+A full,up to 40 W,tg,136.4 C,0.00,0.2
+A full,up to 40 W,fixed,23.6 W,0.08,45.5
+A full,up to 40 W,delayed,"22.50 W for 3.8 s, reset",0.00,9.1
+A full,up to 60 W,alarm,89.7 C,36.69,5.3
+A full,up to 60 W,tg,136.5 C,0.00,17.4
+A full,up to 60 W,fixed,23.6 W,0.04,65.3
+A full,up to 60 W,delayed,"22.50 W for 197 ms, slow drain",0.00,30.7
+A full,up to 100 W,alarm,89.7 C,73.40,4.0
+A full,up to 100 W,tg,136.5 C,0.00,20.0
+A full,up to 100 W,fixed,23.6 W,0.02,74.9
+A full,up to 100 W,delayed,"22.50 W for 14.5 ms, reset",0.00,37.2
+A full,up to 150 W,alarm,89.7 C,79.78,3.7
+A full,up to 150 W,tg,136.5 C,0.00,21.8
+A full,up to 150 W,fixed,23.6 W,0.01,76.8
+A full,up to 150 W,delayed,"22.50 W for 12.0 ms, reset",0.00,34.3
+A full,up to 200 W,alarm,89.7 C,83.80,3.5
+A full,up to 200 W,tg,136.5 C,0.00,24.0
+A full,up to 200 W,fixed,23.6 W,0.01,79.1
+A full,up to 200 W,delayed,"22.50 W for 4.2 ms, reset",0.00,54.8
+A full,up to 300 W,alarm,89.7 C,84.54,3.5
+A full,up to 300 W,tg,136.5 C,0.00,24.0
+A full,up to 300 W,fixed,23.6 W,0.01,79.1
+A full,up to 300 W,delayed,"22.50 W for 2.1 ms, reset",0.00,54.8
+"A half, no repeated bursts",up to 40 W,alarm,91.4 C,0.00,0.0
+"A half, no repeated bursts",up to 40 W,tg,143.1 C,0.00,0.0
+"A half, no repeated bursts",up to 40 W,fixed,22.5 W,0.00,50.0
+"A half, no repeated bursts",up to 40 W,delayed,"18.50 W for 21.8 s, reset",0.00,0.0
+"A half, no repeated bursts",up to 60 W,alarm,86.8 C,28.61,2.7
+"A half, no repeated bursts",up to 60 W,tg,151.0 C,0.00,10.3
+"A half, no repeated bursts",up to 60 W,fixed,22.5 W,0.00,66.5
+"A half, no repeated bursts",up to 60 W,delayed,"22.50 W for 295 ms, reset",0.00,26.2
+"A half, no repeated bursts",up to 100 W,alarm,86.8 C,70.41,2.0
+"A half, no repeated bursts",up to 100 W,tg,151.0 C,0.00,12.5
+"A half, no repeated bursts",up to 100 W,fixed,22.5 W,0.00,75.6
+"A half, no repeated bursts",up to 100 W,delayed,"22.50 W for 36.8 ms, reset",0.00,36.6
+"A half, no repeated bursts",up to 150 W,alarm,86.8 C,79.37,1.8
+"A half, no repeated bursts",up to 150 W,tg,151.0 C,0.00,11.4
+"A half, no repeated bursts",up to 150 W,fixed,22.5 W,0.00,77.8
+"A half, no repeated bursts",up to 150 W,delayed,"22.50 W for 14.9 ms, reset",0.00,33.4
+"A half, no repeated bursts",up to 200 W,alarm,86.8 C,84.18,1.6
+"A half, no repeated bursts",up to 200 W,tg,151.0 C,0.00,14.5
+"A half, no repeated bursts",up to 200 W,fixed,22.5 W,0.00,79.6
+"A half, no repeated bursts",up to 200 W,delayed,"22.50 W for 5.2 ms, reset",0.00,55.1
+"A half, no repeated bursts",up to 300 W,alarm,86.8 C,85.05,1.6
+"A half, no repeated bursts",up to 300 W,tg,151.0 C,0.00,14.5
+"A half, no repeated bursts",up to 300 W,fixed,22.5 W,0.00,79.6
+"A half, no repeated bursts",up to 300 W,delayed,"22.50 W for 2.1 ms, reset",0.00,55.1
+"A full, no repeated bursts",up to 40 W,alarm,89.8 C,6.02,0.2
+"A full, no repeated bursts",up to 40 W,tg,135.2 C,0.00,0.0
+"A full, no repeated bursts",up to 40 W,fixed,23.6 W,0.08,50.0
+"A full, no repeated bursts",up to 40 W,delayed,"22.50 W for 3.8 s, reset",0.00,10.0
+"A full, no repeated bursts",up to 60 W,alarm,89.8 C,39.98,0.5
+"A full, no repeated bursts",up to 60 W,tg,136.4 C,0.00,10.7
+"A full, no repeated bursts",up to 60 W,fixed,23.6 W,0.05,65.6
+"A full, no repeated bursts",up to 60 W,delayed,"22.50 W for 197 ms, reset",0.00,24.4
+"A full, no repeated bursts",up to 100 W,alarm,89.8 C,74.49,0.3
+"A full, no repeated bursts",up to 100 W,tg,136.5 C,0.00,15.5
+"A full, no repeated bursts",up to 100 W,fixed,23.6 W,0.02,75.1
+"A full, no repeated bursts",up to 100 W,delayed,"22.50 W for 25.8 ms, reset",0.00,35.4
+"A full, no repeated bursts",up to 150 W,alarm,89.8 C,82.08,0.3
+"A full, no repeated bursts",up to 150 W,tg,136.5 C,0.00,18.0
+"A full, no repeated bursts",up to 150 W,fixed,23.6 W,0.01,77.4
+"A full, no repeated bursts",up to 150 W,delayed,"22.50 W for 12.0 ms, reset",0.00,32.2
+"A full, no repeated bursts",up to 200 W,alarm,89.8 C,86.30,0.3
+"A full, no repeated bursts",up to 200 W,tg,136.5 C,0.00,20.2
+"A full, no repeated bursts",up to 200 W,fixed,23.6 W,0.01,79.1
+"A full, no repeated bursts",up to 200 W,delayed,"22.50 W for 3.7 ms, reset",0.00,54.1
+"A full, no repeated bursts",up to 300 W,alarm,89.8 C,87.04,0.3
+"A full, no repeated bursts",up to 300 W,tg,136.5 C,0.00,20.2
+"A full, no repeated bursts",up to 300 W,fixed,23.6 W,0.01,79.1
+"A full, no repeated bursts",up to 300 W,delayed,"22.50 W for 1.6 ms, reset",0.00,54.1
+B,main table,alarm,89.7 C,84.54,3.5
+B,main table,tg,136.5 C,0.00,24.0
+B,main table,fixed,23.6 W,0.01,79.1
+B,main table,delayed,"22.50 W for 2.1 ms, reset",0.00,54.8
+B,tuning seed 111,alarm,90.0 C,84.64,3.3
+B,tuning seed 111,tg,135.5 C,0.00,25.0
+B,tuning seed 111,fixed,23.6 W,0.01,79.1
+B,tuning seed 111,delayed,"22.50 W for 2.2 ms, reset",0.00,54.8
+B,tuning seed 112,alarm,89.8 C,84.58,3.4
+B,tuning seed 112,tg,137.7 C,0.00,23.0
+B,tuning seed 112,fixed,22.5 W,0.00,79.1
+B,tuning seed 112,delayed,"22.50 W for 2.1 ms, reset",0.00,54.8
+B,tuning seed 113,alarm,89.7 C,84.50,3.5
+B,tuning seed 113,tg,137.8 C,0.00,22.9
+B,tuning seed 113,fixed,23.6 W,0.00,79.1
+B,tuning seed 113,delayed,"22.50 W for 2.1 ms, reset",0.00,54.8
+B,tuning seed 114,alarm,89.6 C,84.48,3.5
+B,tuning seed 114,tg,137.0 C,0.00,23.6
+B,tuning seed 114,fixed,23.5 W,0.00,79.1
+B,tuning seed 114,delayed,"22.50 W for 2.1 ms, reset",0.00,54.8
+B,tuning seed 115,alarm,89.9 C,84.61,3.3
+B,tuning seed 115,tg,136.5 C,0.00,24.0
+B,tuning seed 115,fixed,23.6 W,0.00,79.1
+B,tuning seed 115,delayed,"22.50 W for 2.1 ms, reset",0.00,54.8
+C,1% allowed,alarm,89.7 C,84.54,3.5
+C,1% allowed,tg,148.6 C,0.99,12.9
+C,1% allowed,fixed,24.8 W,1.05,79.1
+C,1% allowed,delayed,"24.75 W for 2.1 ms, reset",0.98,54.8
+D,reset,delayed,"22.50 W for 2.1 ms, reset",0.00,54.8
+D,count down,delayed,"22.50 W for 2.1 ms, count down",0.00,54.8
+D,slow drain,delayed,"22.50 W for 2.1 ms, slow drain",0.00,54.8
+E,half errors,tg,151.0 C,0.00,15.4
+E,half errors,tg_air,154.1 C,0.00,15.1
+E,full errors,tg,136.5 C,0.00,24.0
+E,full errors,tg_air,136.7 C,0.00,29.4
+H,grease joint known,alarm,89.8 C,82.64,3.7
+H,grease joint known,tg,152.9 C,0.00,11.0
+H,grease joint known,fixed,23.6 W,0.00,79.7
+H,grease joint known,delayed,"22.50 W for 2.2 ms, reset",0.00,56.1
+H,grease joint known,tg_air,150.7 C,0.00,18.6
+F,1.5 times the errors,alarm,92.3 C,88.44,2.2
+F,1.5 times the errors,tg,125.1 C,0.02,33.4
+F,1.5 times the errors,fixed,22.4 W,0.00,78.9
+F,1.5 times the errors,delayed,"22.50 W for 1.2 ms, reset",0.00,57.9
+F,2 times the errors,alarm,94.0 C,91.71,2.4
+F,2 times the errors,tg,114.6 C,0.02,45.7
+F,2 times the errors,fixed,22.4 W,0.05,79.1
+F,2 times the errors,delayed,"22.25 W for 1.2 ms, reset",0.05,57.9
+G,sensor delay 1 s,alarm,89.8 C,84.07,3.8
+G,sensor delay 1 s,tg,139.4 C,0.02,21.8
+G,sensor delay 10 s,alarm,90.0 C,85.15,3.0
+G,sensor delay 10 s,tg,137.7 C,0.01,23.0
+G,sensor delay 20 s,alarm,89.2 C,85.94,3.2
+G,sensor delay 20 s,tg,134.1 C,0.00,25.6
+I,air at 25 C,alarm,89.7 C,86.18,0.4
+I,air at 25 C,tg,136.5 C,0.01,14.2
+I,air at 25 C,fixed,23.6 W,0.01,80.1
+I,air at 25 C,delayed,"22.50 W for 2.1 ms, reset",0.00,56.9
+I,air at 25 C,tg_air,136.7 C,0.00,19.8
+I,air at 40 C,alarm,89.7 C,84.77,3.3
+I,air at 40 C,tg,136.5 C,0.00,24.1
+I,air at 40 C,fixed,23.6 W,0.02,79.1
+I,air at 40 C,delayed,"22.50 W for 2.1 ms, reset",0.00,54.6
+I,air at 40 C,tg_air,136.7 C,0.00,29.5
+I,air at 55 C,alarm,89.7 C,26.87,70.6
+I,air at 55 C,tg,136.5 C,0.00,36.5
+I,air at 55 C,fixed,23.6 W,0.02,76.8
+I,air at 55 C,delayed,"22.50 W for 2.1 ms, reset",0.79,49.8
+I,air at 55 C,tg_air,136.7 C,0.00,45.8
+J,restarted,tg,136.5 C,0.03,
+J,restarted,tg_air,136.7 C,50.28,
+J,not restarted,tg,136.5 C,0.03,
+J,not restarted,tg_air,136.7 C,0.00,

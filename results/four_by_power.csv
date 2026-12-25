@@ -1,0 +1,97 @@
+repeated_bursts,errors,largest_power_W,method,threshold,all_faults_missed_pct,safe_bursts_shut_down_pct,safe_burst_runs
+yes,half,40,alarm,94.5 C,0.00,6.9,11000
+yes,half,40,tg,144.6 C,0.00,0.0,11000
+yes,half,40,fixed,22.5 W,0.00,45.5,11000
+yes,half,40,delayed,"18.50 W for 21.8 s, reset",0.00,0.0,11000
+yes,half,60,alarm,86.8 C,22.73,11.7,17886
+yes,half,60,tg,151.0 C,0.00,14.1,17886
+yes,half,60,fixed,22.5 W,0.00,66.5,17886
+yes,half,60,delayed,"22.50 W for 295 ms, slow drain",0.00,32.9,17886
+yes,half,100,alarm,86.7 C,68.68,9.2,24489
+yes,half,100,tg,151.0 C,0.00,14.4,24489
+yes,half,100,fixed,22.5 W,0.00,75.5,24489
+yes,half,100,delayed,"22.50 W for 14.5 ms, reset",0.00,38.7,24489
+yes,half,150,alarm,86.7 C,76.39,8.5,26489
+yes,half,150,tg,151.0 C,0.00,13.4,26489
+yes,half,150,fixed,22.5 W,0.00,77.3,26489
+yes,half,150,delayed,"22.50 W for 14.5 ms, reset",0.00,35.8,26489
+yes,half,200,alarm,86.7 C,81.08,7.8,29468
+yes,half,200,tg,151.0 C,0.00,15.4,29468
+yes,half,200,fixed,22.5 W,0.00,79.6,29468
+yes,half,200,delayed,"22.50 W for 5.7 ms, reset",0.00,55.9,29468
+yes,half,300,alarm,86.7 C,81.97,7.8,29468
+yes,half,300,tg,151.0 C,0.00,15.4,29468
+yes,half,300,fixed,22.5 W,0.00,79.6,29468
+yes,half,300,delayed,"22.50 W for 2.6 ms, reset",0.00,55.9,29468
+yes,full,40,alarm,89.8 C,6.02,6.5,11000
+yes,full,40,tg,136.4 C,0.00,0.2,11000
+yes,full,40,fixed,23.6 W,0.08,45.5,11000
+yes,full,40,delayed,"22.50 W for 3.8 s, reset",0.00,9.1,11000
+yes,full,60,alarm,89.7 C,36.69,5.3,17313
+yes,full,60,tg,136.5 C,0.00,17.4,17313
+yes,full,60,fixed,23.6 W,0.04,65.3,17313
+yes,full,60,delayed,"22.50 W for 197 ms, slow drain",0.00,30.7,17313
+yes,full,100,alarm,89.7 C,73.40,4.0,23884
+yes,full,100,tg,136.5 C,0.00,20.0,23884
+yes,full,100,fixed,23.6 W,0.02,74.9,23884
+yes,full,100,delayed,"22.50 W for 14.5 ms, reset",0.00,37.2,23884
+yes,full,150,alarm,89.7 C,79.78,3.7,25884
+yes,full,150,tg,136.5 C,0.00,21.8,25884
+yes,full,150,fixed,23.6 W,0.01,76.8,25884
+yes,full,150,delayed,"22.50 W for 12.0 ms, reset",0.00,34.3,25884
+yes,full,200,alarm,89.7 C,83.80,3.5,28742
+yes,full,200,tg,136.5 C,0.00,24.0,28742
+yes,full,200,fixed,23.6 W,0.01,79.1,28742
+yes,full,200,delayed,"22.50 W for 4.2 ms, reset",0.00,54.8,28742
+yes,full,300,alarm,89.7 C,84.54,3.5,28742
+yes,full,300,tg,136.5 C,0.00,24.0,28742
+yes,full,300,fixed,23.6 W,0.01,79.1,28742
+yes,full,300,delayed,"22.50 W for 2.1 ms, reset",0.00,54.8,28742
+no,half,40,alarm,91.4 C,0.00,0.0,10000
+no,half,40,tg,143.1 C,0.00,0.0,10000
+no,half,40,fixed,22.5 W,0.00,50.0,10000
+no,half,40,delayed,"18.50 W for 21.8 s, reset",0.00,0.0,10000
+no,half,60,alarm,86.8 C,28.61,2.7,14906
+no,half,60,tg,151.0 C,0.00,10.3,14906
+no,half,60,fixed,22.5 W,0.00,66.5,14906
+no,half,60,delayed,"22.50 W for 295 ms, reset",0.00,26.2,14906
+no,half,100,alarm,86.8 C,70.41,2.0,20509
+no,half,100,tg,151.0 C,0.00,12.5,20509
+no,half,100,fixed,22.5 W,0.00,75.6,20509
+no,half,100,delayed,"22.50 W for 36.8 ms, reset",0.00,36.6,20509
+no,half,150,alarm,86.8 C,79.37,1.8,22509
+no,half,150,tg,151.0 C,0.00,11.4,22509
+no,half,150,fixed,22.5 W,0.00,77.8,22509
+no,half,150,delayed,"22.50 W for 14.9 ms, reset",0.00,33.4,22509
+no,half,200,alarm,86.8 C,84.18,1.6,24488
+no,half,200,tg,151.0 C,0.00,14.5,24488
+no,half,200,fixed,22.5 W,0.00,79.6,24488
+no,half,200,delayed,"22.50 W for 5.2 ms, reset",0.00,55.1,24488
+no,half,300,alarm,86.8 C,85.05,1.6,24488
+no,half,300,tg,151.0 C,0.00,14.5,24488
+no,half,300,fixed,22.5 W,0.00,79.6,24488
+no,half,300,delayed,"22.50 W for 2.1 ms, reset",0.00,55.1,24488
+no,full,40,alarm,89.8 C,6.02,0.2,10000
+no,full,40,tg,135.2 C,0.00,0.0,10000
+no,full,40,fixed,23.6 W,0.08,50.0,10000
+no,full,40,delayed,"22.50 W for 3.8 s, reset",0.00,10.0,10000
+no,full,60,alarm,89.8 C,39.98,0.5,14547
+no,full,60,tg,136.4 C,0.00,10.7,14547
+no,full,60,fixed,23.6 W,0.05,65.6,14547
+no,full,60,delayed,"22.50 W for 197 ms, reset",0.00,24.4,14547
+no,full,100,alarm,89.8 C,74.49,0.3,20118
+no,full,100,tg,136.5 C,0.00,15.5,20118
+no,full,100,fixed,23.6 W,0.02,75.1,20118
+no,full,100,delayed,"22.50 W for 25.8 ms, reset",0.00,35.4,20118
+no,full,150,alarm,89.8 C,82.08,0.3,22118
+no,full,150,tg,136.5 C,0.00,18.0,22118
+no,full,150,fixed,23.6 W,0.01,77.4,22118
+no,full,150,delayed,"22.50 W for 12.0 ms, reset",0.00,32.2,22118
+no,full,200,alarm,89.8 C,86.30,0.3,23976
+no,full,200,tg,136.5 C,0.00,20.2,23976
+no,full,200,fixed,23.6 W,0.01,79.1,23976
+no,full,200,delayed,"22.50 W for 3.7 ms, reset",0.00,54.1,23976
+no,full,300,alarm,89.8 C,87.04,0.3,23976
+no,full,300,tg,136.5 C,0.00,20.2,23976
+no,full,300,fixed,23.6 W,0.01,79.1,23976
+no,full,300,delayed,"22.50 W for 1.6 ms, reset",0.00,54.1,23976

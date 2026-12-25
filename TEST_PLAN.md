@@ -151,4 +151,10 @@ Its tests are listed in SPEC.md, which is updated and pushed before any Verilog.
 
 ## 10. Changes after the first run
 
-None yet.
+No case, error size, seed or rule was changed. Three things around them were:
+
+| | What changed | Why | Effect |
+|---|---|---|---|
+| 1 | Repeat J, the old air-input version | My code forgot to reset it when "restarting", so it showed 0% missed | Now 50% missed. ThermaGuard with the heatsink stays at 0%. Main table not affected |
+| 2 | Repeat A, timer type | My code kept the main table's timer type instead of picking it again for each size, as this plan says | The delayed limit gets better at 60 W (42% to 31% false shutdowns with full errors). Main table not affected |
+| 3 | Repeat A, extra version without the repeated bursts | Added after seeing results, to check that R5, R6 and R8 don't unfairly decide the outcome | Both change by at most 7 points at any size. Same order |

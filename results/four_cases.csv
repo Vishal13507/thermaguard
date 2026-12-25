@@ -1,0 +1,52 @@
+case,group,peak_as_designed_C,reaches_175C_as_designed_s,half_error_boards_faulting_pct,full_error_boards_faulting_pct
+25 W forever,sustained,181.7,480.2,72.6,57.2
+30 W forever,sustained,210.0,186.7,100.0,98.7
+40 W forever,sustained,266.7,67.18,100.0,100.0
+60 W forever,sustained,380.1,4.122,100.0,100.0
+100 W forever,sustained,606.8,0.1038,100.0,100.0
+150 W forever,sustained,890.1,0.02731,100.0,100.0
+200 W forever,sustained,1173.5,0.01316,100.0,100.0
+300 W forever,sustained,1740.3,0.004365,100.0,100.0
+20 W for 1 ms,single,98.0,never,0.0,0.0
+20 W for 10 ms,single,100.4,never,0.0,0.0
+20 W for 100 ms,single,105.3,never,0.0,0.0
+20 W for 1 s,single,111.3,never,0.0,0.0
+20 W for 10 s,single,113.4,never,0.0,0.0
+30 W for 1 ms,single,99.4,never,0.0,0.0
+30 W for 10 ms,single,104.1,never,0.0,0.0
+30 W for 100 ms,single,113.9,never,0.0,0.0
+30 W for 1 s,single,126.0,never,0.0,0.0
+30 W for 10 s,single,130.2,never,0.0,0.0
+50 W for 1 ms,single,102.0,never,0.0,0.0
+50 W for 10 ms,single,111.4,never,0.0,0.0
+50 W for 100 ms,single,131.1,never,0.0,0.0
+50 W for 1 s,single,155.4,never,0.0,4.9
+50 W for 10 s,single,163.8,never,9.4,40.4
+75 W for 1 ms,single,105.4,never,0.0,0.0
+75 W for 10 ms,single,120.7,never,0.0,0.0
+75 W for 100 ms,single,152.7,never,0.0,0.0
+75 W for 1 s,single,192.0,0.3484,100.0,98.5
+75 W for 10 s,single,205.7,0.3484,100.0,100.0
+100 W for 1 ms,single,108.7,never,0.0,0.0
+100 W for 10 ms,single,129.9,never,0.0,0.0
+100 W for 100 ms,single,174.2,never,39.7,44.4
+100 W for 1 s,single,228.7,0.1038,100.0,100.0
+100 W for 10 s,single,247.6,0.1038,100.0,100.0
+150 W for 1 ms,single,115.4,never,0.0,0.0
+150 W for 10 ms,single,148.4,never,0.0,0.0
+150 W for 100 ms,single,217.3,0.02731,100.0,100.0
+150 W for 1 s,single,302.1,0.02731,100.0,100.0
+150 W for 10 s,single,331.5,0.02731,100.0,100.0
+200 W for 1 ms,single,122.1,never,0.0,0.0
+200 W for 10 ms,single,166.8,never,2.1,14.2
+200 W for 100 ms,single,260.4,0.01316,100.0,100.0
+200 W for 1 s,single,375.4,0.01316,100.0,100.0
+200 W for 10 s,single,415.4,0.01316,100.0,100.0
+"R1: 100 W, 10 ms every 0.2 s, 60 s",repeated,137.2,never,0.0,0.0
+"R2: 60 W, 0.1 s every 1 s, 60 s",repeated,145.3,never,0.0,0.0
+"R3: 200 W, 2 ms every 0.1 s, 60 s",repeated,140.3,never,0.0,0.0
+"R4: 50 W, 1 s every 5 s, 60 s",repeated,162.8,never,2.0,23.4
+"R5: 100 W, 50 ms every 0.25 s, 600 s",repeated,175.0,17.3,100.0,100.0
+"R6: 60 W, 0.1 s every 0.3 s, 600 s",repeated,175.0,110.2,100.0,100.0
+"R7: 20 W, 1 s every 2 s, 600 s",repeated,130.8,never,0.0,0.0
+"R8: 100 W with a 1 ms dip every 20 ms, 10 s",repeated,175.5,0.1167,100.0,100.0

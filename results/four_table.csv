@@ -1,0 +1,40 @@
+errors,row,Outside alarm,ThermaGuard,Fixed limit,Delayed limit,"ThermaGuard, old air input"
+Exact values,threshold,85.6 C,169.8 C,22.5 W,"22.75 W for 3.2 ms, reset",174.6 C
+Exact values,sustained faults missed,5/8 (62.5%),0/8 (0.0%),0/8 (0.0%),0/8 (0.0%),0/8 (0.0%)
+Exact values,"real faults among single bursts, missed",10/10 (100.0%),0/10 (0.0%),0/10 (0.0%),0/10 (0.0%),0/10 (0.0%)
+Exact values,"real faults among repeated bursts, missed",1/3 (33.3%),0/3 (0.0%),0/3 (0.0%),0/3 (0.0%),0/3 (0.0%)
+Exact values,ALL FAULTS MISSED,16/21 (76.2%),0/21 (0.0%),0/21 (0.0%),0/21 (0.0%),0/21 (0.0%)
+Exact values,safe single bursts shut down,1/25 (4.0%),1/25 (4.0%),20/25 (80.0%),14/25 (56.0%),0/25 (0.0%)
+Exact values,safe repeated bursts shut down,4/5 (80.0%),0/5 (0.0%),4/5 (80.0%),3/5 (60.0%),0/5 (0.0%)
+Exact values,ALL SAFE BURSTS SHUT DOWN,5/30 (16.7%),1/30 (3.3%),24/30 (80.0%),17/30 (56.7%),0/30 (0.0%)
+Exact values,safe 25-30 W loads shut down,0/0,0/0,0/0,0/0,0/0
+Exact values,"trip time, 25 W",19.2 s,362.0 s,0,3.2 ms,468.3 s
+Exact values,"trip time, 40 W",11.7 s,60.1 s,0,3.2 ms,66.3 s
+Exact values,"trip time, 100 W",6.0 s,80.6 ms,0,3.2 ms,102 ms
+Exact values,"trip time, 300 W",3.2 s,3.7 ms,0,3.2 ms,4.3 ms
+Half errors,threshold,86.7 C,151.0 C,22.5 W,"22.50 W for 2.6 ms, reset",154.1 C
+Half errors,sustained faults missed,5000/7726 (64.7%),0/7726 (0.0%),0/7726 (0.0%),0/7726 (0.0%),0/7726 (0.0%)
+Half errors,"real faults among single bursts, missed",10511/10512 (100.0%),0/10512 (0.0%),0/10512 (0.0%),0/10512 (0.0%),1/10512 (0.0%)
+Half errors,"real faults among repeated bursts, missed",1914/3020 (63.4%),0/3020 (0.0%),0/3020 (0.0%),0/3020 (0.0%),0/3020 (0.0%)
+Half errors,ALL FAULTS MISSED,17425/21258 (82.0%),0/21258 (0.0%),0/21258 (0.0%),0/21258 (0.0%),1/21258 (0.0%)
+Half errors,safe single bursts shut down,412/24488 (1.7%),3549/24488 (14.5%),19488/24488 (79.6%),13488/24488 (55.1%),3457/24488 (14.1%)
+Half errors,safe repeated bursts shut down,1895/4980 (38.1%),980/4980 (19.7%),3980/4980 (79.9%),2980/4980 (59.8%),980/4980 (19.7%)
+Half errors,ALL SAFE BURSTS SHUT DOWN,2307/29468 (7.8%),4529/29468 (15.4%),23468/29468 (79.6%),16468/29468 (55.9%),4437/29468 (15.1%)
+Half errors,safe 25-30 W loads shut down,274/274 (100.0%),274/274 (100.0%),274/274 (100.0%),274/274 (100.0%),274/274 (100.0%)
+Half errors,"trip time, 25 W",35.7 s,186.9 s,0,2.6 ms,176.0 s
+Half errors,"trip time, 40 W",21.4 s,29.5 s,0,2.6 ms,23.1 s
+Half errors,"trip time, 100 W",11.6 s,36.9 ms,0,2.6 ms,38.1 ms
+Half errors,"trip time, 300 W",7.5 s,2.0 ms,0,2.6 ms,2.1 ms
+Full errors,threshold,89.7 C,136.5 C,23.6 W,"22.50 W for 2.1 ms, reset",136.7 C
+Full errors,sustained faults missed,5151/7559 (68.1%),0/7559 (0.0%),2/7559 (0.0%),0/7559 (0.0%),0/7559 (0.0%)
+Full errors,"real faults among single bursts, missed",11024/11024 (100.0%),0/11024 (0.0%),0/11024 (0.0%),0/11024 (0.0%),0/11024 (0.0%)
+Full errors,"real faults among repeated bursts, missed",2270/3234 (70.2%),0/3234 (0.0%),0/3234 (0.0%),0/3234 (0.0%),0/3234 (0.0%)
+Full errors,ALL FAULTS MISSED,18445/21817 (84.5%),0/21817 (0.0%),2/21817 (0.0%),0/21817 (0.0%),0/21817 (0.0%)
+Full errors,safe single bursts shut down,67/23976 (0.3%),4850/23976 (20.2%),18976/23976 (79.1%),12976/23976 (54.1%),5265/23976 (22.0%)
+Full errors,safe repeated bursts shut down,926/4766 (19.4%),2062/4766 (43.3%),3766/4766 (79.0%),2766/4766 (58.0%),3176/4766 (66.6%)
+Full errors,ALL SAFE BURSTS SHUT DOWN,993/28742 (3.5%),6912/28742 (24.0%),22742/28742 (79.1%),15742/28742 (54.8%),8441/28742 (29.4%)
+Full errors,safe 25-30 W loads shut down,441/441 (100.0%),441/441 (100.0%),439/441 (99.5%),441/441 (100.0%),441/441 (100.0%)
+Full errors,"trip time, 25 W",62.2 s,108.9 s,0,2.1 ms,70.7 s
+Full errors,"trip time, 40 W",34.5 s,4.9 s,0,2.1 ms,527 ms
+Full errors,"trip time, 100 W",18.1 s,20.3 ms,0,2.1 ms,15.7 ms
+Full errors,"trip time, 300 W",11.6 s,1.3 ms,0,2.1 ms,1.0 ms
