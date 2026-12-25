@@ -1,0 +1,59 @@
+what,errors,start,air_C,setting,value
+limit needed for a cold start,exact,cold,40.0,worst fault 77 W,168.8
+limit needed for a cold start,exact,cold,25.0,worst fault 85 W,168.1
+limit needed for a cold start,half,cold,40.0,worst fault 67 W,141.0
+limit needed for a cold start,half,cold,25.0,worst fault 74 W,137.3
+limit needed for a cold start,full,cold,40.0,worst fault 58 W,120.9
+limit needed for a cold start,full,cold,25.0,worst fault 65 W,115.2
+limit needed after a reset at 175 C,full,"cold heatsink, 1.6384 s off",40.0,worst fault 59 W,120.9
+ThermaGuard,exact,warm,40.0,115.0 C,missed 0.00% / false 60.0%
+ThermaGuard,exact,warm,40.0,120.0 C,missed 0.00% / false 56.7%
+ThermaGuard,exact,warm,40.0,136.5 C,missed 0.00% / false 33.3%
+ThermaGuard,exact,warm,40.0,151.0 C,missed 0.00% / false 20.0%
+ThermaGuard,exact,warm,40.0,169.8 C,missed 0.00% / false 3.3%
+Delayed limit,exact,warm,40.0,22.75 W for 3.2 ms,missed 0.00% / false 56.7%
+ThermaGuard,exact,cold,40.0,115.0 C,missed 0.00% / false 21.2%
+ThermaGuard,exact,cold,40.0,120.0 C,missed 0.00% / false 21.2%
+ThermaGuard,exact,cold,40.0,136.5 C,missed 0.00% / false 9.1%
+ThermaGuard,exact,cold,40.0,151.0 C,missed 0.00% / false 6.1%
+ThermaGuard,exact,cold,40.0,169.8 C,missed 0.00% / false 0.0%
+Delayed limit,exact,cold,40.0,22.75 W for 3.2 ms,missed 0.00% / false 60.6%
+ThermaGuard,half,warm,40.0,115.0 C,missed 0.00% / false 56.5%
+ThermaGuard,half,warm,40.0,120.0 C,missed 0.00% / false 51.2%
+ThermaGuard,half,warm,40.0,136.5 C,missed 0.00% / false 28.1%
+ThermaGuard,half,warm,40.0,151.0 C,missed 0.00% / false 15.3%
+ThermaGuard,half,warm,40.0,169.8 C,missed 35.24% / false 1.3%
+Delayed limit,half,warm,40.0,22.5 W for 2.6 ms,missed 0.00% / false 55.9%
+ThermaGuard,half,cold,40.0,115.0 C,missed 0.00% / false 19.8%
+ThermaGuard,half,cold,40.0,120.0 C,missed 0.00% / false 16.6%
+ThermaGuard,half,cold,40.0,136.5 C,missed 0.00% / false 7.1%
+ThermaGuard,half,cold,40.0,151.0 C,missed 0.80% / false 4.2%
+ThermaGuard,half,cold,40.0,169.8 C,missed 43.88% / false 0.8%
+Delayed limit,half,cold,40.0,22.5 W for 2.6 ms,missed 0.00% / false 59.7%
+ThermaGuard,full,warm,40.0,115.0 C,missed 0.00% / false 52.1%
+ThermaGuard,full,warm,40.0,120.0 C,missed 0.00% / false 44.5%
+ThermaGuard,full,warm,40.0,136.5 C,missed 0.00% / false 24.0%
+ThermaGuard,full,warm,40.0,151.0 C,missed 1.77% / false 10.7%
+ThermaGuard,full,warm,40.0,169.8 C,missed 58.17% / false 0.9%
+Delayed limit,full,warm,40.0,22.5 W for 2.1 ms,missed 0.00% / false 54.8%
+ThermaGuard,full,cold,40.0,115.0 C,missed 0.00% / false 18.0%
+ThermaGuard,full,cold,40.0,120.0 C,missed 0.00% / false 14.2%
+ThermaGuard,full,cold,40.0,136.5 C,missed 0.80% / false 5.6%
+ThermaGuard,full,cold,40.0,151.0 C,missed 7.54% / false 3.1%
+ThermaGuard,full,cold,40.0,169.8 C,missed 59.56% / false 1.0%
+Delayed limit,full,cold,40.0,22.5 W for 2.1 ms,missed 0.00% / false 59.1%
+worst single fault missed,full,cold,40.0,115.0 C,0%
+worst single fault missed,full,cold,25.0,115.0 C,0%
+worst single fault missed,full,cold,40.0,120.0 C,0%
+worst single fault missed,full,cold,25.0,120.0 C,0.6% at 65 W
+worst single fault missed,full,cold,40.0,136.5 C,16.5% at 63 W
+worst single fault missed,full,cold,25.0,136.5 C,28.1% at 72 W
+hottest healthy heatsink reading,full,warm,40.0,,87.7
+hottest healthy estimate,full,warm,40.0,,102.9
+junction above heatsink,full,175 C at reset,40.0,0.0 s off,135.0
+junction above heatsink,full,175 C at reset,40.0,0.1 s off,80.9
+junction above heatsink,full,175 C at reset,40.0,0.2 s off,68.4
+junction above heatsink,full,175 C at reset,40.0,0.4 s off,49.9
+junction above heatsink,full,175 C at reset,40.0,0.8192 s off,26.3
+junction above heatsink,full,175 C at reset,40.0,1.6384 s off,7.5
+junction above heatsink,full,175 C at reset,40.0,3.2768 s off,0.6
