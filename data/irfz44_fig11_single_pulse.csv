@@ -1,0 +1,33 @@
+# Vishay IRFZ44 datasheet, doc 91291 Rev. C (25-Oct-2021), page 5, Fig. 11, SINGLE PULSE curve.
+# Read by pixel position from a zoomed picture of the page. See README "Datasheet curve check".
+# method: centre = middle of the line, where the curve stands alone
+#         edge   = lower edge of the merged bundle minus half a line width
+# picture,pixel_x,pixel_y,method
+L,204,927.5,centre
+L,252,895.0,centre
+L,308,855.5,centre
+L,364,815.5,centre
+L,420,771.5,centre
+L,484,723.5,centre
+L,532,693.0,centre
+L,580,657.5,centre
+L,610,636.5,centre
+L,650,608.5,centre
+L,720,562.0,edge
+L,770,528.0,edge
+L,800,505.0,edge
+L,850,471.0,edge
+L,890,440.0,edge
+L,930,418.0,edge
+L,1000,372.0,edge
+L,1060,336.0,edge
+L,1130,293.0,edge
+R,94,247.0,edge
+R,118,231.0,edge
+R,166,207.0,edge
+R,226,176.0,edge
+R,298,142.0,edge
+R,358,119.0,edge
+R,406,102.0,edge
+R,502,75.0,edge
+R,646,51.0,edge

@@ -1,0 +1,7 @@
+check,hand,model,unit,error,error_percent
+"1. Steady junction, 10 W, 40 C ambient",96.68,96.68,degC,-0.00496,-0.01%
+"2a. Junction rise, 100 W for 1 ms, case held",13.4,13.4,degC,-0.000762,-0.01%
+"2b. Junction rise, 100 W for 10 ms, case held",36.93,36.93,degC,-0.000343,-0.00%
+"3. Heatsink after one time constant (212.6 s), 10 W",66.34,66.17,degC,-0.166,-0.25%
+"4. Sensor lag behind heatsink, 25 s into 100 W fault",7.84,7.912,degC,+0.0716,+0.91%
+"5. Junction 0.2 s into fault, second solver",189.9,189.9,degC,-0.000411,-0.00%

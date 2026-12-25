@@ -1,0 +1,9 @@
+sensor_place,sensor_delay_s,largest_fault_caught_W_margin_2C,largest_fault_caught_W_margin_5C,largest_fault_caught_W_margin_10C,largest_fault_caught_W_margin_20C
+sink,0,61,59,56,49
+sink,1,60,58,55,48
+sink,2,60,58,54,48
+sink,5,59,56,53,47
+sink,10,58,55,51,45
+sink,20,56,53,48,42
+case,0,147,116,98,75
+case,5,66,62,61,58
