@@ -1,0 +1,50 @@
+$ ./run_chip_tests.sh
+Icarus Verilog version 12.0 (stable) ()
+
+chip model: the check byte catches all 18472 ways to get 1, 2 or 3 of the 48 bits wrong
+chip model: CRC and filter step agree with their references
+Test files for the whole chip made by Python (seed 20261226)
+  01_real_numbers      16607 messages  16608 steps    1 shutdowns    1 switch-ons    0 times refused   sha256 bfd06f5d3c25296b
+  02_safe_bursts        6615 messages   6616 steps    0 shutdowns    1 switch-ons    0 times refused   sha256 06591e6a02cf9e85
+  03_faults            12701 messages  12701 steps    6 shutdowns    7 switch-ons    0 times refused   sha256 504818764c41805e
+  04_exact_limits       1296 messages   1268 steps    6 shutdowns    6 switch-ons    0 times refused   sha256 e4c98c77e2aa1982
+  05_hovering           5594 messages   5571 steps   45 shutdowns   45 switch-ons    0 times refused   sha256 ac00340bc141726b
+  06_new_settings       6375 messages   6347 steps   10 shutdowns   10 switch-ons    0 times refused   sha256 1910c3f002a58617
+  07_refused_settings   3006 messages   2946 steps    1 shutdowns    2 switch-ons   59 times refused   sha256 9a13fb3832f1bf25
+  08_missing            1532 messages   1852 steps    7 shutdowns    8 switch-ons    0 times refused   sha256 29c59627e5543e16
+  09_lengths             251 messages    195 steps    0 shutdowns    1 switch-ons  100 times refused   sha256 d13e936a60eefef8
+  10_wrong_bits         1445 messages    748 steps    0 shutdowns    1 switch-ons  696 times refused   sha256 c0d5800c66187286
+  11_first_byte          659 messages    405 steps    2 shutdowns    3 switch-ons  256 times refused   sha256 a89972a3a9634aee
+  12_edges               931 messages    919 steps    1 shutdowns    2 switch-ons   12 times refused   sha256 2aeb15b7de2982de
+  13_around_a_tick      2267 messages   2034 steps   42 shutdowns   42 switch-ons    0 times refused   sha256 6d8a43152b4ef384
+  14_sender_speed       2549 messages   2600 steps    3 shutdowns    4 switch-ons    0 times refused   sha256 82ff01e1f6b280ed
+  15_spikes             2051 messages   2051 steps   15 shutdowns   15 switch-ons  345 times refused   sha256 3f60ba4a8834cd3d
+  16_resets             3684 messages   3615 steps   82 shutdowns   82 switch-ons   48 times refused   sha256 bb17cb4426e18f06
+  17_short_resets       4801 messages   4728 steps   42 shutdowns   42 switch-ons    0 times refused   sha256 ac7fc84a9a366d2b
+  18_highest_codes      9222 messages   9221 steps    4 shutdowns    4 switch-ons    0 times refused   sha256 43099418bc2b1e44
+  19_fast_sck           1551 messages   1551 steps    0 shutdowns    1 switch-ons    0 times refused   sha256 b8f7a04f0c2bb54d
+  20_random            13993 messages  14164 steps   37 shutdowns   37 switch-ons  220 times refused   sha256 22a05dfec28e8957
+
+PASS  01_real_numbers       16609010 clocks compared  16608 steps    1 shutdowns    1 switch-ons    0 refused  0 wrong
+PASS  02_safe_bursts         3970210 clocks compared   6616 steps    0 shutdowns    1 switch-ons    0 refused  0 wrong
+PASS  03_faults              7621210 clocks compared  12701 steps    6 shutdowns    7 switch-ons    0 refused  0 wrong
+PASS  04_exact_limits         764410 clocks compared   1268 steps    6 shutdowns    6 switch-ons    0 refused  0 wrong
+PASS  05_hovering            3343210 clocks compared   5571 steps   45 shutdowns   45 switch-ons    0 refused  0 wrong
+PASS  06_new_settings        3808810 clocks compared   6347 steps   10 shutdowns   10 switch-ons    0 refused  0 wrong
+PASS  07_refused_settings    1768210 clocks compared   2946 steps    1 shutdowns    2 switch-ons   59 refused  0 wrong
+PASS  08_missing             1111810 clocks compared   1852 steps    7 shutdowns    8 switch-ons    0 refused  0 wrong
+PASS  09_lengths              117610 clocks compared    195 steps    0 shutdowns    1 switch-ons  100 refused  0 wrong
+PASS  10_wrong_bits           449410 clocks compared    748 steps    0 shutdowns    1 switch-ons  696 refused  0 wrong
+PASS  11_first_byte           243610 clocks compared    405 steps    2 shutdowns    3 switch-ons  256 refused  0 wrong
+PASS  12_edges                552010 clocks compared    919 steps    1 shutdowns    2 switch-ons   12 refused  0 wrong
+PASS  13_around_a_tick       1221411 clocks compared   2034 steps   42 shutdowns   42 switch-ons    0 refused  0 wrong
+PASS  14_sender_speed        1560468 clocks compared   2600 steps    3 shutdowns    4 switch-ons    0 refused  0 wrong
+PASS  15_spikes              1231210 clocks compared   2051 steps   15 shutdowns   15 switch-ons  345 refused  0 wrong
+PASS  16_resets              2220737 clocks compared   3615 steps   82 shutdowns   82 switch-ons   48 refused  0 wrong
+PASS  17_short_resets        2873410 clocks compared   4728 steps   42 shutdowns   42 switch-ons    0 refused  0 wrong
+PASS  18_highest_codes       5533210 clocks compared   9221 steps    4 shutdowns    4 switch-ons    0 refused  0 wrong
+PASS  19_fast_sck             931210 clocks compared   1551 steps    0 shutdowns    1 switch-ons    0 refused  0 wrong
+PASS  20_random              8503810 clocks compared  14164 steps   37 shutdowns   37 switch-ons  220 refused  0 wrong
+
+TOTAL: 64434986 clocks compared, 96140 time steps, 304 shutdowns, 314 switch-ons, 1736 refused messages, 0 wrong
+RESULT: ALL 20 CHIP TESTS PASSED

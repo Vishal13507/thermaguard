@@ -1,5 +1,7 @@
 # Bug log
 
+> "Step 1, 2, 3" on this page are old names: the model, the first comparison, and the four-method comparison with the thermal filter.
+
 Real problems met while building, with the cause and the fix.
 
 | # | Problem | Status |
@@ -20,8 +22,11 @@ Real problems met while building, with the cause and the fix.
 | 14 | The delayed limit was held to the wrong timer type | Fixed |
 | 15 | Random test hid behind the top of the output | Fixed |
 | 16 | Reset bugs were only caught at power-up | Fixed |
+| 17 | The comparison's limit misses faults from a cold start | Default lowered, still open for the comparison |
+| 18 | Breaking the default limit wasn't noticed | Fixed |
+| 19 | First chip tests never switched the MOSFET on | Fixed |
 
-**No bug was found in the Verilog itself.** It matched Python on the first full run, so I spent the effort on testing the tests (15 and 16).
+**No bug was found in the Verilog itself so far.** Both the filter and the whole chip matched Python on their first full run, so I spent the effort on testing the tests (15, 16, 18, 19). A reviewer who didn't write the code comes next.
 
 ## 1. First MOSFET's values didn't match its own curve
 
@@ -125,3 +130,23 @@ Real problems met while building, with the cause and the fix.
 - **Seen:** when I broke the reset on purpose, the very first test failed instead of the reset tests.
 - **Cause:** in simulation everything is unknown at power-up, so any reset bug shows at once. That says nothing about a reset in the middle of a run.
 - **Fix:** those broken copies now start with clean values. Then the bugs are caught by later resets, and the "reset doesn't stop a calculation" bug by test 12, as it should be.
+
+## 17. The comparison's limit misses faults from a cold start (default lowered)
+
+- **Seen:** while choosing the chip's default limit. At 136.5 °C, a 63 W fault from a cold start gets through on 16.5% of the badly matched boards.
+- **Cause:** the four-method comparison always starts from a warm, healthy board. With a cold heatsink more of the 175 °C is inside the MOSFET, where ThermaGuard's values are least certain. A chip that restarts by itself will meet that case.
+- **Fix:** the default is 120 °C, just below the 120.9 °C that the worst of 1,000 boards needs at 40 °C air. The price is 44.5% false shutdowns from a warm start instead of 24%. The delayed power limit makes 55%.
+- **Still open:** the comparison's own tables don't contain cold starts. At 25 °C air even 120 °C misses 0.6% of the boards at 65 W, and 115 °C is needed.
+- **Lesson:** a threshold is only as good as the starting points it was tuned on.
+
+## 18. Breaking the default limit wasn't noticed
+
+- **Seen:** 37 of 38 bugs that I put in on purpose were caught. A default limit of 120.02 °C instead of 120 °C passed every test.
+- **Cause:** in a fault the estimate jumps over the limit by more than that, so the shutdown came on the same step.
+- **Fix:** test 17 now steers the estimate to exactly one count below the default limit, holds it there, and then puts it exactly on the limit.
+
+## 19. First chip tests never switched the MOSFET on
+
+- **Seen:** my first version of test 1 showed 0 shutdowns and 0 switch-ons.
+- **Cause:** the test script sent 10 W even while the MOSFET was off. The estimate then stays above the 90 °C restart temperature forever. A real MOSFET that is off uses no power.
+- **Fix:** the scripts send 0 W while it is off, and every test now has a minimum number of shutdowns and switch-ons that it must reach.

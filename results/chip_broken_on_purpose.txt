@@ -1,0 +1,44 @@
+$ python3 break_chip.py
+
+What was broken on purpose                                Result      By which test
+
+messages that are too long count                          caught      test 09_lengths: wrong pins
+the number of bits isn't checked                          caught      test 09_lengths: wrong pins
+the check byte is ignored                                 caught      test 10_wrong_bits: wrong pins
+the first byte is ignored for readings                    caught      test 11_first_byte: wrong pins
+the bit counter isn't cleared between messages            caught      test 09_lengths: wrong pins
+the coldest reading is one count too low                  caught      test 12_edges: wrong pins
+the hottest reading is one count too high                 caught      test 12_edges: wrong pins
+the highest limit is one count too high                   caught      test 12_edges: wrong pins
+a restart temperature equal to the limit is accepted      caught      test 07_refused_settings: wrong pins
+the limit is compared without its sign                    caught      test 12_edges: wrong pins
+bad_frame never clears                                    caught      test 09_lengths: wrong pins
+bits are read when sck falls                              caught      test 19_fast_sck: wrong pins
+off only above the limit, not at it                       caught      test 04_exact_limits: wrong pins
+on already at the restart temperature                     caught      test 04_exact_limits: wrong pins
+on again without looking at the restart temperature       caught      test 04_exact_limits: wrong pins
+clipped is ignored                                        caught      test 18_highest_codes: wrong pins
+the wait is one step too short                            caught      test 03_faults: wrong pins
+a hot estimate doesn't restart the wait                   caught      test 05_hovering: wrong pins
+missing readings don't switch off                         caught      test 08_missing: wrong pins
+missing readings don't restart the wait                   caught      test 08_missing: wrong pins
+too_hot stays on after the restart                        caught      test 03_faults: wrong pins
+the reset waits for the clock                             caught      test 16_resets: wrong pins
+default limit is 120.02 C                                 caught      test 17_short_resets: wrong pins
+default restart temperature is 90.02 C                    caught      test 17_short_resets: wrong pins
+a reset doesn't bring the default settings back           caught      test 17_short_resets: wrong pins
+only the limit is changed, not the restart temperature    caught      test 06_new_settings: wrong pins
+a time step is one clock too long                         caught      test 02_safe_bursts: wrong pins
+every message starts a time step                          caught      test 14_sender_speed: wrong pins
+two readings in a step: the last power wins               caught      test 13_around_a_tick: wrong estimate
+the higher power is kept forever                          caught      test 03_faults: wrong estimate
+the higher power is kept across a tick                    caught      test 13_around_a_tick: wrong estimate
+a reading on the same clock as a tick is lost             caught      test 13_around_a_tick: wrong estimate
+one missing reading is enough to switch off               caught      test 08_missing: wrong pins
+three missing readings are needed                         caught      test 08_missing: wrong pins
+old readings count as new ones                            caught      test 08_missing: wrong pins
+settings count as readings                                caught      test 08_missing: wrong pins
+the filter starts before the first reading                caught      test 16_resets: wrong estimate
+the end of a reset isn't lined up with the clock          caught      test 17_short_resets: wrong pins
+
+RESULT: 38 of 38 caught

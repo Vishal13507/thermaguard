@@ -1,5 +1,7 @@
 # Step 3 test plan
 
+> "Step 1, 2, 3" on this page are old names: the model, the first comparison, and the four-method comparison with the thermal filter.
+
 **Written before any step 3 simulation was run.** The git history shows the order: this file and `model/step3_cases.py` were pushed first, the code and results came later. Any later change is logged in section 10.
 
 ## 1. What I already knew when I chose the cases

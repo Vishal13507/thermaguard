@@ -2,7 +2,7 @@
 
 This turns the tested thermal filter into a complete chip: readings come in over three wires, and one pin says whether the MOSFET may be on.
 
-**Written before the Verilog.** The filter itself has its own spec, [SPEC.md](SPEC.md), and isn't changed.
+**Written before the Verilog,** which is now built and passes every test in section 9. Section 10 lists what changed on the way. The filter itself has its own spec, [SPEC.md](SPEC.md), and isn't changed.
 
 | Key number | Default | Can be changed over the serial input |
 |---|---|---|
@@ -73,7 +73,7 @@ It is plain SPI, mode 0, one direction only. Tiny Tapeout's [pin advice](https:/
 
 **Speed:** `sck` up to 2 MHz, so high and low last at least 250 ns each. `cs_n` must go low at least 250 ns before the first rising `sck`, stay low 250 ns after the last falling one, and stay high for at least 500 ns. One message takes about 25 µs, so a reading and a setting both fit into 100 µs.
 
-**Into the chip's clock:** `sck` and `cs_n` can change at any moment, even exactly on the clock edge, where a flip-flop may hesitate. Each line passes through two flip-flops first, the [usual cure](https://people.ece.ubc.ca/edc/7660.jan2018/lec11.pdf). The edges are found after that. `mosi` takes the same path, so it stays in step. A message counts 3 clocks after `cs_n` was first seen high.
+**Into the chip's clock:** `sck` and `cs_n` can change at any moment, even exactly on the clock edge, where a flip-flop may hesitate. Each line passes through two flip-flops first, the [usual cure](https://people.ece.ubc.ca/edc/7660.jan2018/lec11.pdf). The edges are found after that. `mosi` takes the same path, so it stays in step. A message counts 2 clocks after the one that first saw `cs_n` high.
 
 ## 4. The time step belongs to the chip
 
@@ -88,7 +88,7 @@ So the chip counts 1,000 of its own clocks and then steps the filter with the ne
 | Two readings within one step | The **higher power** and the newest temperature are used, so a short spike can't get lost |
 | Slower than one reading every 200 µs | Shutdown |
 
-**Why 2 steps?** One lost message is likely (noise), two in a row means trouble. The MOSFET is then without a fresh reading for at most 300 µs. In that time a 300 W fault adds about 20 °C.
+**Why 2 steps?** One lost message is likely (noise), two in a row means trouble. The MOSFET is then without a fresh reading for at most 300 µs. In that time a 300 W fault adds about 17 °C.
 
 ## 5. When is it on?
 
@@ -100,11 +100,11 @@ So the chip counts 1,000 of its own clocks and then steps the filter with the ne
 | **On again** | All of these are gone for 1.6384 s without a break, **and then** the estimate is below the restart temperature |
 
 - `clipped` means the real value may be higher than the estimate, so the chip assumes the worst.
-- The delay from a tick to a decision is 15 clocks (1.5 µs). Waiting for the tick adds up to 100 µs.
+- The delay from a tick to a decision is 14 clocks (1.4 µs). Waiting for the tick adds up to 100 µs.
 
 **Why wait 1.6 s?** Two reasons:
 
-1. **After a reset the filter doesn't know how hot the MOSFET was.** It starts at the heatsink temperature. With the MOSFET off, that slowly becomes true. In the worst of 1,000 simulated boards, a junction at 175 °C is 135 °C above the heatsink at the reset, and 7.5 °C after 1.6 s. By then it no longer changes which limit is needed.
+1. **After a reset the filter doesn't know how hot the MOSFET was.** It starts at the heatsink temperature. With the MOSFET off, that slowly becomes true. In the worst of 1,000 simulated boards, a junction at 175 °C is 135 °C above the heatsink at the reset, and 7.5 °C after 1.6 s. By then it no longer changes which limit is needed. With almost no wait, a reset during a 300 W fault takes the worst board to 161 °C instead of 136 °C.
 2. **It can't chatter.** Without it, a lasting 300 W fault would switch on and off hundreds of times a second. A real part does the same: TI's [TPS2597](https://www.ti.com/document-viewer/lit/html/SLVSGG5D/GUID-50BE1302-C78B-419E-8E0C-8EB350987AED) waits until it has cooled and then for a fixed delay.
 
 1.6384 s is 16,384 steps, five times the filter's slowest memory (0.33 s), and a 14-bit counter does it.
@@ -120,13 +120,13 @@ These are the values for a chip that nobody has set up. So they have to be safe 
 | Limit | Worst single fault missed from a cold start, 40 °C air | Safe bursts shut down, warm / cold start |
 |---|---|---|
 | 136.5 °C | **16.5% of boards** (63 W) | 24% / 6% |
-| **120 °C** | 0% (the lowest that was needed: 120.9 °C) | 44% / 14% |
+| **120 °C** | 0% (the lowest that was needed: 120.9 °C) | 44.5% / 14% |
 | 115 °C | 0% | 52% / 18% |
 | *Delayed power limit, for comparison* | *0%* | *55% / 59%* |
 
 All with full errors, from `results/default_limits.csv`.
 
-- **The price is real:** more false shutdowns. Someone who measured their board can set a higher limit. The table for that is in the README.
+- **The price is real:** more false shutdowns. Someone who measured their board can set a higher limit. The comparison's values are 136.5, 151.0 and 169.8 °C for full, half and no errors, all for a **warm** start. With half errors, a cold start needs 141 °C or less.
 - **At 25 °C air, 120 °C isn't quite enough:** 0.6% of boards at 65 W. Use 115 °C there.
 
 **90 °C restart:** the hottest healthy heatsink reading of 1,000 boards is 87.7 °C, plus the 2 °C gap that every threshold in this project gets, rounded up. Any lower and a healthy warm board might have to cool down before it may restart. After the restart, a healthy load brings the estimate to at most about 105 °C, well below 120.
@@ -193,3 +193,16 @@ To keep the run short, most tests use a time step of 500 clocks and a wait of 40
 | 25 | Closed loop: the fault goes away | It must come back on, and stay on |
 
 Every test has a minimum number of comparisons, shutdowns and restarts it must reach, so an empty test fails. All 14 filter tests run again, unchanged.
+
+**Result:** all 25 pass, and so do the 14 filter tests. The real output is in `results/chip_test_output.txt` (1 to 20), `results/closed_loop_output.txt` (21 to 25) and `results/verilog_test_output.txt` (filter).
+
+## 10. What changed after the first version of this page
+
+| What | Why |
+|---|---|
+| Three small numbers in sections 3, 4 and 5 (2 clocks, 17 °C, 14 clocks) | I had counted or estimated them slightly wrong. The behaviour is the same |
+| Test 17 also checks the default settings, one count away from each | Breaking the default limit on purpose wasn't noticed (bug 18 in [BUGS.md](BUGS.md)) |
+| Test 8 also sends settings without any readings | Settings must not count as readings |
+| Test 9 stops at 100 bits, tests 22 to 25 use a time step of 300 clocks | Only to save simulation time |
+
+No rule, default or pass mark was changed, and no test was loosened.

@@ -1,0 +1,66 @@
+$ ./run_closed_loop.sh 
+Icarus Verilog version 12.0 (stable) ()
+
+  22a_designed_board      Python says: hottest  120.0 C, switches on@16383 off@17081 on@33466 off@33578
+  22b_worst_board         Python says: hottest  134.8 C, switches on@16383 off@18857 on@35241 off@37193
+  22c_worst_board_300W    Python says: hottest  137.0 C, switches on@16383 off@16512 on@32897 off@32911
+  22d_worst_cold_start    Python says: hottest  152.9 C, switches on@16383 off@22734 on@39118 off@45745
+  23a_reset_when_hot      Python says: hottest  119.7 C, switches on@16383 off@17069 on@33453 off@33565
+  23b_reset_worst_board   Python says: hottest  140.0 C, switches on@16383 off@16531 on@32915 off@32965
+  24_sender_dies          Python says: hottest  132.5 C, switches on@16383 off@16534 on@34674 off@34843
+  25_fault_goes_away      Python says: hottest  120.0 C, switches on@16383 off@17081 on@33466
+  Reset during a 300 W fault, worst board: hottest 135.9 C with the 16,384-step wait, 160.8 C with a wait of 1 step
+
+PASS  21_reset_without_clock  242 checks  0 wrong
+  22a_designed_board
+      step  16383  ON   true junction 81.5 C, heatsink 81.4 C, load 10 W
+      step  17081  OFF  true junction 120.0 C, heatsink 81.4 C, load 100 W
+      step  33466  ON   true junction 81.2 C, heatsink 81.1 C, load 100 W
+      step  33578  OFF  true junction 119.7 C, heatsink 81.1 C, load 100 W
+PASS  22a_designed_board        36000 steps  hottest true junction 119.97 C (limit 175)  4 switches as predicted  0 wrong
+  22b_worst_board
+      step  16383  ON   true junction 79.4 C, heatsink 78.9 C, load 10 W
+      step  18857  OFF  true junction 134.8 C, heatsink 78.9 C, load 45 W
+      step  35241  ON   true junction 79.4 C, heatsink 78.7 C, load 45 W
+      step  37193  OFF  true junction 134.5 C, heatsink 78.7 C, load 45 W
+PASS  22b_worst_board           38000 steps  hottest true junction 134.80 C (limit 175)  4 switches as predicted  0 wrong
+  22c_worst_board_300W
+      step  16383  ON   true junction 79.4 C, heatsink 78.9 C, load 10 W
+      step  16512  OFF  true junction 135.4 C, heatsink 78.9 C, load 300 W
+      step  32897  ON   true junction 78.8 C, heatsink 78.6 C, load 300 W
+      step  32911  OFF  true junction 134.3 C, heatsink 78.6 C, load 300 W
+PASS  22c_worst_board_300W      34000 steps  hottest true junction 137.04 C (limit 175)  4 switches as predicted  0 wrong
+  22d_worst_cold_start
+      step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 62 W
+      step  22734  OFF  true junction 150.5 C, heatsink 40.3 C, load 62 W
+      step  39118  ON   true junction 42.6 C, heatsink 40.7 C, load 62 W
+      step  45745  OFF  true junction 152.9 C, heatsink 41.0 C, load 62 W
+PASS  22d_worst_cold_start      46000 steps  hottest true junction 152.92 C (limit 175)  4 switches as predicted  0 wrong
+  23a_reset_when_hot
+      step  16383  ON   true junction 81.5 C, heatsink 81.4 C, load 10 W
+      step  17069  RESET at a true junction of 118.1 C
+      step  17069  OFF  true junction 118.1 C, heatsink 81.4 C, load 100 W
+      step  33453  ON   true junction 81.2 C, heatsink 81.1 C, load 100 W
+      step  33565  OFF  true junction 119.7 C, heatsink 81.1 C, load 100 W
+PASS  23a_reset_when_hot        36000 steps  hottest true junction 119.70 C (limit 175)  4 switches as predicted  0 wrong
+  23b_reset_worst_board
+      step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 10 W
+      step  16531  RESET at a true junction of 125.7 C
+      step  16531  OFF  true junction 125.7 C, heatsink 40.0 C, load 300 W
+      step  32915  ON   true junction 40.1 C, heatsink 40.0 C, load 300 W
+      step  32965  OFF  true junction 139.9 C, heatsink 40.0 C, load 300 W
+PASS  23b_reset_worst_board     34000 steps  hottest true junction 140.03 C (limit 175)  4 switches as predicted  0 wrong
+  24_sender_dies
+      step  16383  ON   true junction 79.4 C, heatsink 78.9 C, load 10 W
+      step  16533  the sender goes silent at 110.1 C for 1500 steps
+      step  16534  OFF  true junction 110.5 C, heatsink 78.9 C, load 100 W
+      step  34674  ON   true junction 78.7 C, heatsink 78.6 C, load 100 W
+      step  34843  OFF  true junction 132.5 C, heatsink 78.6 C, load 100 W
+PASS  24_sender_dies            36000 steps  hottest true junction 132.53 C (limit 175)  4 switches as predicted  0 wrong
+  25_fault_goes_away
+      step  16383  ON   true junction 81.5 C, heatsink 81.4 C, load 10 W
+      step  17081  OFF  true junction 120.0 C, heatsink 81.4 C, load 100 W
+      step  33466  ON   true junction 81.2 C, heatsink 81.1 C, load 10 W
+PASS  25_fault_goes_away        42000 steps  hottest true junction 119.97 C (limit 175)  3 switches as predicted  0 wrong
+
+RESULT: ALL 9 CLOSED-LOOP AND RESET TESTS PASSED

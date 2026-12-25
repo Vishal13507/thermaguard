@@ -1,6 +1,8 @@
 # SPEC: thermal filter
 
-The first Verilog block of ThermaGuard. It turns power and heatsink readings into an estimated junction temperature. It does **not** decide when to shut down. That is a later block.
+> "Step 1, 2, 3" on this page are old names: the model, the first comparison, and the four-method comparison with the thermal filter.
+
+The first Verilog block of ThermaGuard. It turns power and heatsink readings into an estimated junction temperature. It does **not** decide when to shut down. That is the job of the shutdown logic, which has its own page: [SPEC_CHIP.md](SPEC_CHIP.md).
 
 **Status:** version 2, for the heatsink input. Written and tested in Python before the Verilog. The Verilog is now built (`rtl/thermal_filter.v`) and passes every test in section 9. Section 10 lists what changed from version 1.
 
@@ -91,7 +93,7 @@ The output is the sum of all four.
 |---|---|
 | Delay from `sample_valid` to `out_valid` | Always 13 clocks (1.3 µs): 3 for each section, 1 for the output |
 | New sample before the last one is finished | Not allowed. The block ignores it |
-| No new samples | Everything holds. Noticing missing samples is a later block's job |
+| No new samples | Everything holds. Noticing missing readings is the job of the rest of the chip ([SPEC_CHIP.md](SPEC_CHIP.md), section 4) |
 | Reset | `t_junction`, `out_valid` and `clipped` go to 0. A calculation that was running is dropped |
 | First sample after reset | Every section starts at g × `t_sink`, so the junction is taken to be as warm as the heatsink |
 
@@ -202,7 +204,7 @@ Every test also checks that `out_valid` comes after exactly 13 clocks and lasts 
 
 ## 11. What this spec doesn't cover
 
-- The shutdown decision, its threshold and its latch.
+- The shutdown decision, its limit and the restart. They are in [SPEC_CHIP.md](SPEC_CHIP.md).
 - Reading the sensors, or working out power from voltage and current.
 - A broken or loose heatsink sensor. The filter believes what it is told.
 - Any other MOSFET, or a different grease joint.
