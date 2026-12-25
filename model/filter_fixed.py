@@ -1,6 +1,7 @@
-"""The thermal filter in whole-number (fixed-point) arithmetic, as the chip will do it.
+"""STEP 2'S VERSION, kept for its results. It reads the AIR temperature.
+The Verilog follows filter_heatsink.py instead.
 
-This is the bit-exact reference for SPEC.md. It checks the chosen bit widths
+This was the bit-exact reference for the step 2 SPEC.md. It checks the chosen bit widths
 against the normal floating-point model, and tries wider and narrower ones.
 Takes under a minute on 4 cores. Writes results/filter_*.csv.
 """
