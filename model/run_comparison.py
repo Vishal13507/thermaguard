@@ -137,6 +137,6 @@ fig.text(0.02, 0.945, f"At {P_SHOW} W, the junction overheats long before the ou
 fig.text(0.02, 0.9, f"IRFZ44 on a small heatsink, 40 °C air. Power jumps from 10 W to {P_SHOW} W at 0 s and is never shut off.",
          fontsize=10, color=MUTED)
 fig.legend(loc="lower left", bbox_to_anchor=(0.012, 0.045), ncol=2, frameon=False, fontsize=9.3)
-fig.text(0.02, 0.022, "This is one severe case. For faults below about 53 W the same 5 s alarm trips in time (see README).",
+fig.text(0.02, 0.022, "This is one severe case. For faults below about 53 W the same 5 s alarm trips in time (see MODEL.md).",
          fontsize=9.3, color=MUTED)
 fig.savefig(ROOT / "figures/junction_vs_sensor.png")

@@ -59,6 +59,7 @@ All read on 26 December 2026.
 | The same on the gates, with SkyWater's own gate models | | **Passes** |
 | `run_gates.sh` | The gates against the Verilog on every clock: all outputs and 432 bits of memory inside. One run goes through a switch-on and a shutdown, 16.6 million clocks | 11 of 11 pass, 0 wrong |
 | `run_gates_start.sh` | 200 random start values | 200 of 200 the same |
+| `results/replay_after_reset.txt` | The final comparison's 269,203 runs with today's settings, on the Verilog with the new reset | All identical to the ones from before |
 | `break_gates.py` | 16 gates swapped on purpose, one at a time | 16 of 16 noticed |
 
 ## Warnings, and what they mean

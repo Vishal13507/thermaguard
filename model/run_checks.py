@@ -17,7 +17,7 @@ def add(name, hand, model, unit):
                  f"{100 * err / hand:+.2f}%"])
 
 
-# --- hand calculations: numbers typed in from the README working, not computed
+# --- hand calculations: numbers typed in from the working in MODEL.md, not computed
 m = tm.ThermalModel(1e-3)
 add("1. Steady junction, 10 W, 40 C ambient", 96.68, m.steady(10, 40)[0], "degC")
 

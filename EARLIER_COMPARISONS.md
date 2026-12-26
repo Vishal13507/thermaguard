@@ -1,10 +1,10 @@
 # Earlier comparisons
 
-> **Both are replaced by the [final comparison](README.md#the-final-comparison).** They stay because the final one builds on them. Their numbers are for warm starts at 40 °C air, and ThermaGuard was Python maths with one fixed limit.
+> **Both are replaced by the [final comparison](FINAL_COMPARISON.md).** They stay because the final one builds on them. Their numbers are for warm starts at 40 °C air, and ThermaGuard was Python maths with one fixed limit.
 
 ## Four methods compared
 
-> This comparison is from before the review. It uses one fixed limit for ThermaGuard, and only warm starts at 40 °C air. The chip now has a [margin on the rise](README.md#the-margin-on-the-rise) instead.
+> This comparison is from before the review. It uses one fixed limit for ThermaGuard, and only warm starts at 40 °C air. The chip now has a [margin on the rise](HOW_IT_WORKS.md#the-margin-on-the-rise) instead.
 
 **ThermaGuard wins overall in simulation, by the rule written down before the run.** Like the two power limits, it catches all faults (the fixed limit let 2 of 21,817 through). But it shuts down far fewer harmless bursts.
 

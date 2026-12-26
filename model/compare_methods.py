@@ -1,6 +1,6 @@
 """Compare three ways to protect the MOSFET: outside alarm, ThermaGuard, fixed power limit.
 
-ThermaGuard always believes the README values. The "real" board it protects is
+ThermaGuard always believes the values in MODEL.md. The "real" board it protects is
 different every time (see SPREAD), so ThermaGuard isn't graded against itself.
 
 Takes about a minute on 4 cores. Writes results/method_*.csv and figures/method_tradeoff.png.
@@ -21,7 +21,7 @@ UNIT = {"alarm": "C", "thermaguard": "C", "fixed": "W", "tg_heatsink": "C"}
 MIN_GAP = 2.0      # CHOICE: thresholds sit at least 2 C (or 2 W) above any healthy reading
 
 # How far a real board may differ from what ThermaGuard believes: (low, high).
-# Reasons and sources are in the README.
+# Reasons and sources are in MODEL.md.
 SPREAD = {
     "r_jc": (0.80, 1.20),      # times the Vishay junction-to-case R values
     "c_jc": (0.80, 1.20),      # times the Vishay C values

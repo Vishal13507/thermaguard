@@ -1,0 +1,9 @@
+The final comparison's runs with the settings of today, decided again by the real Verilog after the reset was changed (BUGS.md, 34).
+Compared with the answers saved before the change: status, step, junction, hottest junction, all five pins at every step.
+
+exact 1203 runs, identical in every field: 1203
+full 110000 runs, identical in every field: 110000
+half 110000 runs, identical in every field: 110000
+sudden jumps exact 16000 runs, identical in every field: 16000
+sudden jumps full 16000 runs, identical in every field: 16000
+sudden jumps half 16000 runs, identical in every field: 16000

@@ -13,7 +13,7 @@ Change the power, and see when each of the five methods switches off, and whethe
 | Board | Average, or the two worst corners: hotter and cooler than the chip thinks |
 | Settings of all five methods | Safe for any board, or made only for the average one |
 
-**It is a simulation.** It uses the same circuit, settings and rules as [the final comparison](../README.md#the-final-comparison). The score table on the page is copied from `results/` by the program that builds it.
+**It is a simulation.** It uses the same circuit, settings and rules as [the final comparison](../FINAL_COMPARISON.md). The score table on the page is copied from `results/` by the program that builds it.
 
 ## Is it right?
 

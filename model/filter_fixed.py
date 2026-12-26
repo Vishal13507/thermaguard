@@ -142,7 +142,7 @@ def one(a):
     e = fx - fl
     ok = fl < 2 ** (O_BITS - 1 - O_FRAC) - 1
     trips = []
-    for th in (136.3, 156.8, 167.1):         # the three ThermaGuard thresholds in the README
+    for th in (136.3, 156.8, 167.1):         # the three ThermaGuard thresholds in EARLIER_COMPARISONS.md
         i, j = (np.argmax(q >= th) if (q >= th).any() else -1 for q in (fx, fl))
         trips.append((int(i), int(j)))
     return name, len(p), np.abs(e[ok]).max(), e[ok].mean(), fl.max(), big, trips
