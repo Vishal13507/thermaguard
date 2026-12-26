@@ -5,7 +5,7 @@ What was broken on purpose                                Result      By which t
 messages that are too long count                          caught      test 09_lengths: wrong pins
 the number of bits isn't checked                          caught      test 09_lengths: wrong pins
 the check byte is ignored                                 caught      test 10_wrong_bits: wrong pins
-the first byte is ignored for readings                    caught      test 11_first_byte: wrong pins
+the first byte is ignored for readings                    caught      test 11_first_byte: wrong estimate
 the bit counter isn't cleared between messages            caught      test 09_lengths: wrong pins
 the coldest reading is one count too low                  caught      test 12_edges: wrong pins
 the hottest reading is one count too high                 caught      test 12_edges: wrong pins
@@ -24,8 +24,8 @@ missing readings don't switch off                         caught      test 08_mi
 missing readings don't restart the wait                   caught      test 08_missing: wrong pins
 too_hot stays on after the restart                        caught      test 03_faults: wrong pins
 the reset waits for the clock                             caught      test 16_resets: wrong pins
-default limit is 120.02 C                                 caught      test 17_short_resets: wrong pins
-default restart temperature is 90.02 C                    caught      test 17_short_resets: wrong pins
+default limit is 171.02 C                                 caught      test 17_short_resets: wrong pins
+default restart temperature is 90.25 C                    caught      test 17_short_resets: wrong pins
 a reset doesn't bring the default settings back           caught      test 17_short_resets: wrong pins
 only the limit is changed, not the restart temperature    caught      test 06_new_settings: wrong pins
 a time step is one clock too long                         caught      test 02_safe_bursts: wrong pins
@@ -40,5 +40,40 @@ old readings count as new ones                            caught      test 08_mi
 settings count as readings                                caught      test 08_missing: wrong pins
 the filter starts before the first reading                caught      test 16_resets: wrong estimate
 the end of a reset isn't lined up with the clock          caught      test 17_short_resets: wrong pins
+the margin is never added                                 caught      test 26_margin: wrong pins
+the default margin is 5/8                                 caught      test 17_short_resets: wrong pins
+the default margin is 7/8                                 caught      test 17_short_resets: wrong pins
+the margin setting is ignored                             caught      test 26_margin: wrong pins
+the rise may count below 0                                caught      test 26_margin: wrong pins
+the heatsink reading is taken 4 times too small           caught      test 26_margin: wrong pins
+the margin sum is 1 bit too narrow                        caught      test 20_random: wrong pins   (test 26 missed it)
+the restart ignores the margin                            caught      test 03_faults: wrong pins   (test 26 missed it)
+too_hot is set although the MOSFET was off already        caught      test 28_flags: wrong pins
+clipped waits for the clock in a reset                    caught      test 28_flags: wrong pins
+the old first bytes: 0x01 and 0x02                        caught      test 02_safe_bursts: wrong pins
+the check starts at 0 again                               caught      test 02_safe_bursts: wrong pins
+R: default time step is 100 clocks, not 1,000             caught      test 01_real_numbers: wrong pins
+R: default wait is 1 step, not 16,384                     caught      test 01_real_numbers: wrong pins
+R: bit counter wraps instead of stopping at 49            caught      test 09_lengths: wrong pins
+R: temperature isn't updated when the higher power is keptcaught      test 13_around_a_tick: wrong estimate
+R: too_hot is also set when readings are missing          caught      test 08_missing: wrong pins
+R: 'any' isn't cleared by a reset                         caught      test 04_exact_limits: wrong estimate   (test 02 missed it)
+R: coldest allowed reading refused                        caught      test 12_edges: wrong pins
+R: hottest allowed reading refused                        caught      test 12_edges: wrong pins
+R: 175 C limit refused                                    caught      test 12_edges: wrong pins
+R: wait is one step too long                              caught      test 03_faults: wrong pins
+R: no_data clears as soon as a reading arrives            caught      test 02_safe_bursts: wrong pins
+R: settings ignored while the MOSFET is on                caught      test 06_new_settings: wrong pins
+R: a new limit can only go up                             caught      test 06_new_settings: wrong pins
+R: reset doesn't clear bad_frame                          caught      test 02_safe_bursts: wrong pins
+R: one flip-flop less on sck                              caught      test 15_spikes: wrong pins   (test 19 missed it)
+R: check byte of settings ignored                         caught      test 10_wrong_bits: wrong pins
+R: heatsink range check looks at 13 bits only             caught      test 12_edges: wrong pins
+R: reset ends one clock earlier                           caught      test 02_safe_bursts: wrong pins
+R: clipped only counts while on                           caught      test 18_highest_codes: wrong pins
+R: good-step counter is 13 bits                           caught      test 01_real_numbers: wrong pins
+R: step counter is cleared by an early reading            caught      test 13_around_a_tick: wrong estimate
+R: filter, R of the slowest section 1 count low           caught      test 02_safe_bursts: wrong estimate
+R: filter, clipped not set by power at its top            caught      test 18_highest_codes: wrong pins
 
-RESULT: 38 of 38 caught
+RESULT: 73 of 73 caught

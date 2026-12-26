@@ -2,14 +2,16 @@
 
 This turns the tested thermal filter into a complete chip: readings come in over three wires, and one pin says whether the MOSFET may be on.
 
-**Written before the Verilog,** which is now built and passes every test in section 9. Section 10 lists what changed on the way. The filter itself has its own spec, [SPEC.md](SPEC.md), and isn't changed.
+**Version 2,** after an independent review. Section 10 lists what changed. The Verilog is built and passes every test in section 9. The filter itself has its own spec, [SPEC.md](SPEC.md), and isn't changed.
 
 | Key number | Default | Can be changed over the serial input |
 |---|---|---|
-| Shutdown limit | **120.0 °C** estimated junction | Yes, up to 175 °C |
-| Restart temperature | **90.0 °C** estimated junction | Yes, anything below the limit |
+| Shutdown limit | **171 °C** cautious temperature | Yes, up to 175 °C |
+| Margin | **6/8** of the rise above the heatsink | Yes, 0/8 to 15/8 |
+| Restart temperature | **90 °C** cautious temperature | Yes, anything below the limit |
 | Shortest time off | **1.6384 s** | No |
 | Missing readings | Off after 2 time steps in a row without one | No |
+| Air temperature it is made for | **0 to 40 °C** | |
 
 ## 1. The parts
 
@@ -30,12 +32,12 @@ This turns the tested thermal filter into a complete chip: readings come in over
 | `sck` | in | Serial clock |
 | `mosi` | in | Serial data |
 | `drive_on` | **out** | **1 = the MOSFET may be on. 0 = shut down** |
-| `too_hot` | out | The last shutdown was for temperature. Goes away at the restart |
+| `too_hot` | out | The last time the MOSFET was switched off, it was for temperature (or `clipped`). Goes away at the restart |
 | `no_data` | out | Readings are missing |
 | `bad_frame` | out | The last message was refused |
 | `clipped` | out | From the filter: a reading or the estimate was at its top |
 
-`drive_on` = 0 with `too_hot` = 0 and `no_data` = 0 means the chip is waiting out its 1.6 s after a reset or a data loss.
+`drive_on` = 0 with `too_hot` = 0 and `no_data` = 0 means the chip is waiting after a reset or a data loss.
 
 **Does it fit Tiny Tapeout?** Yes for pins. [Tiny Tapeout's own page](https://tinytapeout.com/specs/gpio) (read 25 Dec 2026) gives every design 8 inputs, 8 outputs, 8 two-way pins, plus `clk` and `rst_n`. This chip needs 3 inputs and 5 outputs. Without the serial input the readings alone would need 29 inputs. Whether the *area* fits is a separate, later question.
 
@@ -52,10 +54,17 @@ It is plain SPI, mode 0, one direction only. Tiny Tapeout's [pin advice](https:/
 
 | Bits | 8 | 16 | 16 | 8 |
 |---|---|---|---|---|
-| **Reading** | `0x01` | Power, 1/64 W | Heatsink, 1/16 °C, signed | Check byte |
-| **Settings** | `0x02` | Limit, 1/64 °C, signed | Restart temperature, 1/64 °C, signed | Check byte |
+| **Reading** | `0xCA` | Power, 1/64 W | Heatsink, 1/16 °C, signed | Check byte |
+| **Settings** | `0xF4` | Limit, 1/64 °C, signed | 4 bits margin in eighths, then 12 bits restart temperature, 1/4 °C, signed | Check byte |
 
-**The check byte** is CRC-8 with polynomial 0x07, starting from 0, the one [SMBus](https://www.analog.com/en/resources/design-notes/how-to-use-packeterror-checking-to-secure-your-temperature-reading.html) uses. It is a remainder of a division, so a changed bit changes it. For messages this short it catches every error of up to 3 wrong bits ([Koopman's table](https://users.ece.cmu.edu/%7Ekoopman/crc/crc8.html): good up to 119 data bits, this has 40). Random rubbish of exactly 48 bits still gets past it 1 time in 256, and then the first byte must match too.
+**The check byte** is CRC-8 with polynomial 0x07, the one [SMBus](https://www.analog.com/en/resources/design-notes/how-to-use-packeterror-checking-to-secure-your-temperature-reading.html) uses, but starting from 0xFF instead of 0. It is a remainder of a division, so a changed bit changes it. For messages this short it catches every error of up to 3 wrong bits ([Koopman's table](https://users.ece.cmu.edu/%7Ekoopman/crc/crc8.html): good up to 119 data bits, this has 40). Random rubbish of exactly 48 bits still gets past it 1 time in 256, and then the first byte must match too.
+
+**Why 0xCA and 0xF4?** If the chip misses a clock pulse and sees an extra one later, all bits arrive one place too far. With the first version's `0x01` and `0x02`, a slipped reading could become valid settings and raise the limit. The review found that. The new pair is chosen so that:
+
+- after a slip of 1 to 7 bits, either way, neither byte can look like itself or the other one, whatever the data is
+- at least 3 bits must be lost or added inside the byte to turn one into the other
+
+`model/slip_check.py` tries every possible reading. Slips of 8 bits or more can still pass by luck, about 1 in 700,000.
 
 **A message counts only if everything is right:**
 
@@ -63,13 +72,13 @@ It is plain SPI, mode 0, one direction only. Tiny Tapeout's [pin advice](https:/
 |---|---|
 | Too few or too many bits, or broken off | Refused |
 | Check byte wrong (noise) | Refused |
-| Unknown first byte. A wire stuck at 0 or 1 gives `0x00` or `0xFF` | Refused |
+| Unknown first byte, such as `0x00` or `0xFF` from a stuck wire | Refused |
 | Heatsink reading outside −55 to 150 °C | Refused. That is the [sensor's rated range](https://www.vishay.com/docs/29092/ntcalug01a.pdf), so a broken wire or a short must be the reason |
 | Limit above 175 °C | Refused. It is the [MOSFET's absolute maximum](https://www.vishay.com/docs/91291/irfz44.pdf) |
-| Restart temperature at or above the limit | Refused, both values |
+| Restart temperature at or above the limit | Refused, all three values |
 
 - **Refused means nothing changes** except `bad_frame` = 1. A refused reading counts as a missing one. `bad_frame` clears with the next good message.
-- **Settings always arrive as a pair,** so the chip can never hold a new limit with an old restart temperature.
+- **Settings always arrive together,** so the chip can never hold a new limit with an old margin.
 
 **Speed:** `sck` up to 2 MHz, so high and low last at least 250 ns each. `cs_n` must go low at least 250 ns before the first rising `sck`, stay low 250 ns after the last falling one, and stay high for at least 500 ns. One message takes about 25 µs, so a reading and a setting both fit into 100 µs.
 
@@ -88,48 +97,69 @@ So the chip counts 1,000 of its own clocks and then steps the filter with the ne
 | Two readings within one step | The **higher power** and the newest temperature are used, so a short spike can't get lost |
 | Slower than one reading every 200 µs | Shutdown |
 
-**Why 2 steps?** One lost message is likely (noise), two in a row means trouble. The MOSFET is then without a fresh reading for at most 300 µs. In that time a 300 W fault adds about 17 °C.
+**Why 2 steps?** One lost message is likely (noise), two in a row means trouble. The MOSFET is then without a fresh reading for at most 300 µs. In that time a 300 W fault adds about 19 °C (0.0634 °C/W at 0.283 ms, read from the datasheet curve).
 
 ## 5. When is it on?
+
+**The cautious temperature.** The filter gives the most likely junction temperature. The chip doesn't compare that with the limit. It first adds a margin:
+
+> rise = estimate − newest heatsink reading (never below 0)
+>
+> **cautious temperature = estimate + margin × rise**
+
+The heatsink is measured. Only the rise above it is calculated from R and C values, which may be wrong for this board. So the margin belongs on the rise. It is **not** what the junction most likely has. It is what the junction could have if the values are wrong.
+
+| | Heatsink | Estimate | Rise | Cautious, 6/8 |
+|---|---|---|---|---|
+| Healthy, warm | 82 °C | 97 °C | 15 °C | 108 °C |
+| Fault from a cold start | 30 °C | 110 °C | 80 °C | **170 °C** |
+| Same estimate, warm heatsink | 90 °C | 110 °C | 20 °C | 125 °C |
+
+The chip calculates in steps of 1/512 °C, so the eighths need no rounding. The largest possible sum is about 1,950 °C and fits.
 
 **One rule for off, one for on.** After each step:
 
 | | Condition |
 |---|---|
-| **Off** | Estimate at or above the limit, **or** `clipped`, **or** readings missing, **or** reset |
-| **On again** | All of these are gone for 1.6384 s without a break, **and then** the estimate is below the restart temperature |
+| **Off** | Cautious temperature at or above the limit, **or** `clipped`, **or** readings missing, **or** reset |
+| **On again** | None of these for 16,384 steps (1.6384 s) in a row, **and then** the cautious temperature is below the restart temperature |
 
 - `clipped` means the real value may be higher than the estimate, so the chip assumes the worst.
+- "Readings missing" always means two steps in a row. A single lost reading doesn't restart the wait.
+- While the sender is silent the filter goes on with the last reading, although the MOSFET is off. The estimate can then be far too high, so the chip may stay off longer. That is the safe side.
 - The delay from a tick to a decision is 14 clocks (1.4 µs). Waiting for the tick adds up to 100 µs.
 
 **Why wait 1.6 s?** Two reasons:
 
-1. **After a reset the filter doesn't know how hot the MOSFET was.** It starts at the heatsink temperature. With the MOSFET off, that slowly becomes true. In the worst of 1,000 simulated boards, a junction at 175 °C is 135 °C above the heatsink at the reset, and 7.5 °C after 1.6 s. By then it no longer changes which limit is needed. With almost no wait, a reset during a 300 W fault takes the worst board to 161 °C instead of 136 °C.
+1. **After a reset the filter doesn't know how hot the MOSFET was.** It starts at the heatsink temperature. With the MOSFET off, that slowly becomes true. In the worst of 1,000 simulated boards, a junction at 175 °C is 135 °C above the heatsink at the reset, and 7.5 °C after 1.6 s. By then it no longer changes which limit is needed. With almost no wait, a reset during a 300 W fault takes a bad board to 170 °C instead of 147 °C.
 2. **It can't chatter.** Without it, a lasting 300 W fault would switch on and off hundreds of times a second. A real part does the same: TI's [TPS2597](https://www.ti.com/document-viewer/lit/html/SLVSGG5D/GUID-50BE1302-C78B-419E-8E0C-8EB350987AED) waits until it has cooled and then for a fixed delay.
 
 1.6384 s is 16,384 steps, five times the filter's slowest memory (0.33 s), and a 14-bit counter does it.
 
 **Want it to stay off after one shutdown?** Set the restart temperature to −512 °C. It then stays off until a reset.
 
-## 6. Why 120 °C and 90 °C
+## 6. Why 171 °C, 6/8 and 90 °C
 
-These are the values for a chip that nobody has set up. So they have to be safe for a board whose real values differ a lot from the filter's ("full errors" in [TEST_PLAN.md](TEST_PLAN.md)).
+The first version had one fixed limit of 120 °C. The review showed that it isn't safe: some boards passed 175 °C from a cold start, more of them in cool air. Two fixes were compared by a plan saved before the first run, [TEST_PLAN_COLD_START.md](TEST_PLAN_COLD_START.md): a lower fixed limit, or the margin on the rise. **The margin won clearly.**
 
-**The comparison's own limit, 136.5 °C, is not safe enough here.** I found this while choosing the default. The comparison always starts from a warm board. This chip restarts by itself and may also start cold. With a cold heatsink, more of the 175 °C sits inside the MOSFET, where the filter's values are least certain.
+| Full errors, 2,000 new boards, 0 to 40 °C air | Setting | Faults missed | Safe bursts shut down, warm / cold / average |
+|---|---|---|---|
+| Lower fixed limit | 97.5 °C | 0 of 1.9 million | 56% / 24% / **40%**, and it also switches off 4.5% of the healthy boards |
+| **Margin on the rise** | **171 °C, 6/8** | 0 of 1.9 million | 23% / 14% / **18%** |
 
-| Limit | Worst single fault missed from a cold start, 40 °C air | Safe bursts shut down, warm / cold start |
-|---|---|---|
-| 136.5 °C | **16.5% of boards** (63 W) | 24% / 6% |
-| **120 °C** | 0% (the lowest that was needed: 120.9 °C) | 44.5% / 14% |
-| 115 °C | 0% | 52% / 18% |
-| *Delayed power limit, for comparison* | *0%* | *55% / 59%* |
+"Safe" was tested on random boards **and** on all 512 corners, where every error sits at one end of its range. It covers warm starts, cold starts and hot restarts.
 
-All with full errors, from `results/default_limits.csv`.
+**Settings for a better known board**, all safe from a cold start and for 0 to 40 °C air:
 
-- **The price is real:** more false shutdowns. Someone who measured their board can set a higher limit. The comparison's values are 136.5, 151.0 and 169.8 °C for full, half and no errors, all for a **warm** start. With half errors, a cold start needs 141 °C or less.
-- **At 25 °C air, 120 °C isn't quite enough:** 0.6% of boards at 65 W. Use 115 °C there.
+| How well do the chip's values fit? | Limit | Margin | Safe bursts shut down |
+|---|---|---|---|
+| Unknown (the default) | 171 °C | 6/8 | 18% |
+| Errors half as big | 171 °C | 3/8 | 11% |
+| Exact | 165 °C | 0/8 | 4% |
 
-**90 °C restart:** the hottest healthy heatsink reading of 1,000 boards is 87.7 °C, plus the 2 °C gap that every threshold in this project gets, rounded up. Any lower and a healthy warm board might have to cool down before it may restart. After the restart, a healthy load brings the estimate to at most about 105 °C, well below 120.
+**Why 0 to 40 °C air?** 0 °C is where commercial-grade parts usually start. 40 °C is the warm enclosure that the whole project uses. Colder than 0 °C is not tested.
+
+**90 °C restart:** with every error at its worst, a healthy 10 W board has a heatsink reading of up to 88.8 °C. Any lower and it might have to cool down before it may restart. In a place warmer than 40 °C that can still happen.
 
 ## 7. Reset
 
@@ -138,8 +168,8 @@ All with full errors, from `results/default_limits.csv`.
 | `rst_n` goes low | `drive_on` goes to 0 **at once, even if the clock has stopped** |
 | While it is low | `drive_on` = 0, `no_data` = 1, everything else 0 |
 | `rst_n` goes high | The chip wakes up two clock edges later, so all parts start together |
-| After that | Off until 1.6384 s of unbroken good readings are in, and the estimate is below the restart temperature |
-| Settings | Back to 120 °C and 90 °C. **The sender must send its own again.** `no_data` after a reset is the hint |
+| After that | Off until 16,384 steps have passed without two missing readings in a row, and the cautious temperature is below the restart temperature |
+| Settings | Back to 171 °C, 6/8 and 90 °C. **The sender should repeat its own settings regularly,** for example once a second. No pin says reliably that a reset happened: `no_data` is only 1 until the next reading |
 
 So a reset can only ever turn the MOSFET off. A reset pulse too short for the clock to see still counts.
 
@@ -153,16 +183,17 @@ So a reset can only ever turn the MOSFET off. A reset pulse too short for the cl
 | Its own clock stopping while the MOSFET is on | Nothing inside moves any more, so `drive_on` stays 1. Only an outside watchdog can catch that |
 | Its own clock at the wrong speed | The filter then runs too fast or too slow |
 | A MOSFET that is broken and stays on | Pulling its gate low no longer helps |
-| Settings that are valid but wrong for the board | A limit of 175 °C is accepted |
+| Settings that are valid but wrong for the board | A limit of 175 °C with no margin is accepted |
+| Air below 0 °C, or a board with larger errors than assumed | The margin was chosen for the ranges in [TEST_PLAN.md](TEST_PLAN.md) section 4 |
 
-## 9. How it is tested, listed before the Verilog
+## 9. How it is tested
 
 **Two judges, both going through the real pins:**
 
 1. **`model/chip_model.py`**, the whole chip in Python, written from this page. It gets the same wire changes, in nanoseconds, and says when each output pin must change. The testbench compares all five outputs **on every clock**, and the filter's estimate at every step.
 2. **A simulated MOSFET in the testbench.** It really heats up when `drive_on` is 1 and really cools when it is 0. Here the pass mark is physical: the junction must stay below 175 °C.
 
-To keep the run short, most tests use a time step of 500 clocks and a wait of 40 steps. Tests marked **R** use the real 1,000 and 16,384.
+To keep the run short, most tests use a time step of 600 clocks and a wait of 40 steps. Tests marked **R** use the chip exactly as it gets built, with no parameter overridden: 1,000 clocks and 16,384 steps.
 
 | # | Test | What it could catch |
 |---|---|---|
@@ -174,7 +205,7 @@ To keep the run short, most tests use a time step of 500 clocks and a wait of 40
 | 6 | Settings changed while running: lower, higher, lowest possible | Old or half-changed settings |
 | 7 | Settings that must be refused | Restart at or above the limit, limit above 175 °C |
 | 8 | 1, 2, 3 or many readings missing | A shutdown too early, too late or never |
-| 9 | Messages of 0 to 100 bits | A wrong length that counts |
+| 9 | Messages of 0 to 100, 111 to 113, 127 and 128 bits | A wrong length that counts |
 | 10 | Every single wrong bit, and random double and triple ones | Check byte |
 | 11 | Unknown first bytes, all 256 | Same |
 | 12 | Heatsink and settings at the edges of their ranges | Comparisons, signs |
@@ -186,23 +217,46 @@ To keep the run short, most tests use a time step of 500 clocks and a wait of 40
 | 18 | Highest codes: `clipped` | A too-low estimate that is believed |
 | 19 | Fastest allowed `sck`, at random moments between clock edges | Timing between the two clocks |
 | 20 | Everything at random, fixed seed | What the others miss |
-| 21 | Reset with the clock stopped, and power-up with no clock yet | A MOSFET that stays on |
+| 21 | Reset with the clock stopped, and power-up with no clock yet. All five pins | A MOSFET that stays on |
 | 22 | Closed loop: healthy, then a fault that never goes away. Designed board and worst boards, warm and cold | Anything that matters in the end |
 | 23 | Closed loop: a reset at the hottest moment | Filter that reads low after a reset |
 | 24 | Closed loop: the sender dies in the middle of a fault | Missing readings |
 | 25 | Closed loop: the fault goes away | It must come back on, and stay on |
+| 26 | Every margin from 0/8 to 15/8, cautious temperature just below the limit and exactly on it. Heatsink reading above the estimate | The margin sum |
+| 27 | Readings and settings that slip by 1 to 7 bits, both ways | A slipped reading that becomes settings |
+| 28 | Silence after a high reading, `clipped` in a reset | Pins that say the wrong thing |
+| 29 | Closed loop, up to 37 s: cold starts at 40, 25 and 0 °C air, with the review's cases B to F and the two closest calls. Each review case also runs with the old limit and must then overheat | The mistake that the review found |
+| 30 | **R** Closed loop: test 22a on the chip as it gets built | Wrong default numbers |
 
-Every test has a minimum number of comparisons, shutdowns and restarts it must reach, so an empty test fails. All 14 filter tests run again, unchanged.
+Tests 1 to 25 were listed before the first Verilog, 26 to 30 came after the review. Every test has a minimum number of comparisons, shutdowns and restarts it must reach, so an empty test fails. All 14 filter tests run again, unchanged.
 
-**Result:** all 25 pass, and so do the 14 filter tests. The real output is in `results/chip_test_output.txt` (1 to 20), `results/closed_loop_output.txt` (21 to 25) and `results/verilog_test_output.txt` (filter).
+**Result:** all pass. The real output is in `results/chip_test_output.txt` (1 to 20, 26 to 28), `results/closed_loop_output.txt` (21 to 25), `results/cold_start_output.txt` (29, 30) and `results/verilog_test_output.txt` (filter).
 
-## 10. What changed after the first version of this page
+## 10. What changed
+
+**After the review** (version 2)
 
 | What | Why |
 |---|---|
-| Three small numbers in sections 3, 4 and 5 (2 clocks, 17 °C, 14 clocks) | I had counted or estimated them slightly wrong. The behaviour is the same |
-| Test 17 also checks the default settings, one count away from each | Breaking the default limit on purpose wasn't noticed (bug 18 in [BUGS.md](BUGS.md)) |
-| Test 8 also sends settings without any readings | Settings must not count as readings |
-| Test 9 stops at 100 bits, tests 22 to 25 use a time step of 300 clocks | Only to save simulation time |
+| Margin on the rise. Default 171 °C with 6/8 instead of 120 °C | 120 °C let some boards overheat from a cold start |
+| First bytes `0xCA` and `0xF4`, check byte starts at 0xFF | A slipped reading could become settings |
+| Settings carry the margin. The restart temperature has steps of 1/4 °C | The message has no spare bits |
+| `too_hot` only changes when the MOSFET is really switched off or on | It could be 1 after a shutdown for missing readings |
+| `clipped` drops at once in a reset | It waited for the clock, against section 7 |
+| Test 1 overrides nothing, test 9 goes up to 128 bits, tests 26 to 30 are new | Three planted bugs had passed every test |
 
-No rule, default or pass mark was changed, and no test was loosened.
+**Old tests whose expected values changed, only because the chip's behaviour did:**
+
+| Tests | Why |
+|---|---|
+| All of 1 to 21 | New message format. The files are made again by the Python judge. Test 21 also checks more pins |
+| 1, 17, 22 to 25 | They use the defaults, so the MOSFET now switches off at another temperature. Test 17 checks the new defaults one count away |
+| 2 | Uses the setting for an exact board (165 °C, 0/8). With the default margin these bursts are too much |
+| 3 | Uses the default limit and margin, with longer faults, so there are more shutdowns than before |
+| 4, 5, 6, 13 | Restart temperatures are now rounded to 1/4 °C |
+| 20 | Settings now carry random margins |
+| 28 | `too_hot` and `clipped`, new rules above |
+
+No tolerance, minimum count or pass mark was loosened.
+
+**While building version 1:** three small numbers were corrected, tests 8 and 17 got stricter, and tests 22 to 25 use a time step of 300 clocks to save time.

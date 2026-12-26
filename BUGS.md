@@ -22,11 +22,19 @@ Real problems met while building, with the cause and the fix.
 | 14 | The delayed limit was held to the wrong timer type | Fixed |
 | 15 | Random test hid behind the top of the output | Fixed |
 | 16 | Reset bugs were only caught at power-up | Fixed |
-| 17 | The comparison's limit misses faults from a cold start | Default lowered, still open for the comparison |
+| 17 | The comparison's limit misses faults from a cold start | Fixed with bug 20 |
 | 18 | Breaking the default limit wasn't noticed | Fixed |
 | 19 | First chip tests never switched the MOSFET on | Fixed |
+| **20** | **The 120 °C default lets some boards overheat** (review 1) | Fixed |
+| 21 | The suggested limits for measured boards overheat too (review 2) | Fixed |
+| 22 | A slipped reading becomes valid settings (review 3) | Fixed |
+| 23 | Three planted bugs passed every test (review 4) | Fixed |
+| 24 | `clipped` waits for the clock in a reset (review 5) | Fixed |
+| 25 | `too_hot` after a shutdown that wasn't for temperature (review 6) | Fixed |
+| 26 | README left out the air temperature and a bad result (review 7) | Fixed |
+| 27 | Three loose lines in the spec (review 8) | Fixed |
 
-**No bug was found in the Verilog itself so far.** Both the filter and the whole chip matched Python on their first full run, so I spent the effort on testing the tests (15, 16, 18, 19). A reviewer who didn't write the code comes next.
+**Bugs 20 to 27 were found by an independent reviewer** who didn't write the code. In the Verilog, 24 and 25 were small mistakes and 22 was a weak message format. The serious one, 20, was not a coding mistake: the Verilog did what the spec said, but the spec's number was wrong.
 
 ## 1. First MOSFET's values didn't match its own curve
 
@@ -131,7 +139,9 @@ Real problems met while building, with the cause and the fix.
 - **Cause:** in simulation everything is unknown at power-up, so any reset bug shows at once. That says nothing about a reset in the middle of a run.
 - **Fix:** those broken copies now start with clean values. Then the bugs are caught by later resets, and the "reset doesn't stop a calculation" bug by test 12, as it should be.
 
-## 17. The comparison's limit misses faults from a cold start (default lowered)
+## 17. The comparison's limit misses faults from a cold start (see 20)
+
+- **Update:** lowering the default to 120 °C was not enough. Bug 20 has the real fix. The text below is from before the review.
 
 - **Seen:** while choosing the chip's default limit. At 136.5 °C, a 63 W fault from a cold start gets through on 16.5% of the badly matched boards.
 - **Cause:** the four-method comparison always starts from a warm, healthy board. With a cold heatsink more of the 175 °C is inside the MOSFET, where ThermaGuard's values are least certain. A chip that restarts by itself will meet that case.
@@ -150,3 +160,53 @@ Real problems met while building, with the cause and the fix.
 - **Seen:** my first version of test 1 showed 0 shutdowns and 0 switch-ons.
 - **Cause:** the test script sent 10 W even while the MOSFET was off. The estimate then stays above the 90 °C restart temperature forever. A real MOSFET that is off uses no power.
 - **Fix:** the scripts send 0 W while it is off, and every test now has a minimum number of shutdowns and switch-ons that it must reach.
+
+## 20. The 120 °C default lets some boards overheat (review, problem 1)
+
+- **Seen by the reviewer:** a cold start in 25 °C air and a 64 W fault. The junction reached 180.6 °C. In 40 °C air the worst corner reached 179.7 °C.
+- **Cause:** three mistakes of mine. I chose the number for 40 °C air only, although cool air is worse. I knew that 25 °C air failed and wrote it down instead of fixing it. And I trusted 1,000 random boards, which never include the worst corner.
+- **Fix, Sai's idea:** put the safety margin on the junction's rise above the heatsink instead of lowering the limit. On new boards it makes 18% false shutdowns, a lower fixed limit 40%. The plan was saved before the first run.
+- **Test:** test 29 runs the reviewer's cases B to F on the real Verilog. With the old limits they reach the same 176.5 to 180.7 °C as in the review. With the new settings the hottest is 171.4 °C. The three closest calls I could find reach 172.7 to 173.6 °C.
+- **Lesson:** "0 of 1,000 random boards failed" is not "safe". Try the corners and the whole temperature range, and never pick and check a number on the same boards.
+
+## 21. The suggested limits for measured boards overheat too (review, problem 2)
+
+- **Seen by the reviewer:** 169.8 °C on a perfectly matched board gave 176.5 °C. The spec's 141 °C and 115 °C failed as well.
+- **Cause:** 169.8 °C was tuned for warm starts. For the other two I had not tried the corners.
+- **Fix:** the spec now has settings for exact, half and full errors, each safe from a cold start between 0 and 40 °C air. Test 29 runs them.
+
+## 22. A slipped reading becomes valid settings (review, problem 3)
+
+- **Seen by the reviewer:** if the chip misses the first clock pulse and sees an extra one at the end, an 80 W reading became "limit 160 °C".
+- **Cause:** the first bytes were `0x01` and `0x02`, one shift apart. And a check byte that starts from 0 often stays right when everything shifts.
+- **Fix:** first bytes `0xCA` and `0xF4`, which can't look like each other after a slip of 1 to 7 bits, and a check that starts at 0xFF.
+- **Test:** `slip_check.py` tries every possible reading, and test 27 sends slipped messages to the Verilog.
+
+## 23. Three planted bugs passed every test (review, problem 4)
+
+- **Seen by the reviewer:** a default wait of 1 step, a default time step of 100 clocks, and a bit counter that wraps around.
+- **Cause:** every testbench overrode the two defaults, so the numbers that get built were never tested. Test 9 stopped at 100 bits.
+- **Fix:** tests 1 and 30 override nothing, and test 9 goes up to 128 bits. `break_chip.py` now contains 23 of the reviewer's 24 bugs. The last one changes nothing at the pins, so no test could see it.
+- **Found again while fixing:** my first new test 9 still missed the bit counter bug, because the check byte refused the long message anyway. Now the check byte of those messages is right too, so only the counter can refuse them. Test 18 also missed one of the reviewer's bugs (`clipped` ignored while off) and got three more cases. And one line of the new `too_hot` rule could be left out without any change, so I removed it.
+- **Lesson:** test what you ship, not a convenient version of it.
+
+## 24. `clipped` waits for the clock in a reset (review, problem 5)
+
+- **Cause:** the pin came straight from the filter, whose reset waits for the clock.
+- **Fix:** one AND gate with the reset. Tests 21 and 28 check it.
+
+## 25. `too_hot` after a shutdown that wasn't for temperature (review, problem 6)
+
+- **Seen by the reviewer:** a high reading, then silence. The chip switched off for missing data. When the sender came back, `too_hot` was 1.
+- **Cause:** the filter goes on with the last reading, so the estimate climbed although the MOSFET was off. `too_hot` was set for any hot estimate.
+- **Fix:** `too_hot` only changes when the MOSFET is really switched off or on. Test 28.
+
+## 26. README left out the air temperature and a bad result (review, problem 7)
+
+- **Fix:** the README names the air range, and has the row for safe loads of 25 to 30 W that the test plan promised. All methods do badly on it.
+
+## 27. Three loose lines in the spec (review, problem 8)
+
+- "Unbroken good readings" now says what is really counted.
+- The hint about `no_data` after a reset was useless. The spec now asks the sender to repeat its settings.
+- 17 °C for 300 µs came from the model, which reads low there. The datasheet curve gives 19 °C.

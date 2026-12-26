@@ -11,15 +11,23 @@ import itertools
 import filter_heatsink as fh
 
 CLK = 100                      # ns
-READING, SETTINGS = 0x01, 0x02
-LIMIT_0, RESTART_0 = 120 * 64, 90 * 64
+READING, SETTINGS = 0xCA, 0xF4
+LIMIT_0, RESTART_0, MARGIN_0 = 171 * 64, 90 * 4, 6         # 1/64 C, 1/4 C, eighths
 COLDEST, HOTTEST, T_MAX = -55 * 16, 150 * 16, 175 * 64
 CS, SCK, MOSI, RST = range(4)  # wire numbers
 
 
+def crc_bits(value, n):
+    """The same check for a message of any number of bits."""
+    c = 0xFF
+    for k in range(n - 1, -1, -1):
+        c = (c << 1) & 0xFF ^ (0x07 if c >> 7 ^ value >> k & 1 else 0)
+    return c
+
+
 def crc8(data):
-    """CRC-8, polynomial 0x07, start value 0. A plain byte-wise division."""
-    c = 0
+    """CRC-8, polynomial 0x07, start value 0xFF. A plain byte-wise division."""
+    c = 0xFF
     for byte in data:
         c ^= byte
         for _ in range(8):
@@ -33,12 +41,22 @@ def message(kind, a, b):
     return int.from_bytes(body + bytes([crc8(body)]), "big")
 
 
-def signed(v):
-    return v - 0x10000 if v & 0x8000 else v
+def signed(v, bits=16):
+    return v - (1 << bits) if v >> (bits - 1) & 1 else v
+
+
+def settings(limit, restart, margin):
+    """The two 16-bit values of a settings message. limit in 1/64 C, restart in 1/4 C, margin in eighths."""
+    return limit & 0xFFFF, (margin & 15) << 12 | restart & 0xFFF
+
+
+def cautious(est, sink, margin):
+    """The number that is compared with the limit, in 1/512 C."""
+    return 8 * est + margin * max(est - 4 * sink, 0)
 
 
 def judge(bits):
-    """What a finished message means: ("reading", a, b), ("settings", a, b) or None = refused."""
+    """What a finished message means: ("reading", power, sink), ("settings", limit, restart, margin) or None = refused."""
     if len(bits) != 48:
         return None
     raw = int("".join(map(str, bits)), 2).to_bytes(6, "big")
@@ -47,8 +65,10 @@ def judge(bits):
     a, b = int.from_bytes(raw[1:3], "big"), signed(int.from_bytes(raw[3:5], "big"))
     if raw[0] == READING and COLDEST <= b <= HOTTEST:
         return "reading", a, b
-    if raw[0] == SETTINGS and signed(a) <= T_MAX and b < signed(a):
-        return "settings", signed(a), b
+    if raw[0] == SETTINGS:
+        limit, restart, margin = signed(a), signed(b & 0xFFF, 12), b >> 12 & 15
+        if limit <= T_MAX and 16 * restart < limit:
+            return "settings", limit, restart, margin
     return None
 
 
@@ -130,7 +150,7 @@ def run(frames, toggles, end, step=1000, wait=16384):
             cs, sck = c, s
         # ---- everything that happens, in order. Same edge: decide first, then tick, then the message
         st = dict(drive=0, hot=0, nodata=1, bad=0, clip=0)
-        limit, restart, power, sink = LIMIT_0, RESTART_0, 0, 0
+        limit, restart, margin, power, sink = LIMIT_0, RESTART_0, MARGIN_0, 0, 0
         any_, fresh, missing, good = False, False, 2, 0
         filt, result = Filter(), None
         q = [(k, 3, j) for j, (k, _) in enumerate(inbox)]
@@ -151,13 +171,16 @@ def run(frames, toggles, end, step=1000, wait=16384):
                 st["clip"] = int(result[1]); est.append((k, result[0]))
             elif kind == 1:                                # decide
                 if missing == 2:
+                    if st["drive"]: st["hot"] = 0          # this shutdown isn't for temperature
                     st["drive"], good = 0, 0
                 elif j:                                    # j = 1: with a new estimate
-                    if result[0] >= limit or result[1]:
-                        st["drive"], st["hot"], good = 0, 1, 0
+                    value = cautious(result[0], sink, margin)
+                    if value >= 8 * limit or result[1]:
+                        if st["drive"]: st["hot"] = 1
+                        st["drive"], good = 0, 0
                     elif not st["drive"]:
                         good += 1
-                        if good >= wait and result[0] < restart:
+                        if good >= wait and value < 128 * restart:
                             st["drive"], st["hot"] = 1, 0
             elif kind == 2:                                # tick: every step the chip makes for itself
                 missing = 0 if fresh else min(missing + 1, 2)
@@ -173,23 +196,22 @@ def run(frames, toggles, end, step=1000, wait=16384):
                 what = inbox[j][1]
                 st["bad"] = int(what is None)
                 if what and what[0] == "settings":
-                    _, limit, restart = what
+                    _, limit, restart, margin = what
                 elif what:
                     power = max(power, what[1]) if fresh else what[1]
                     sink, any_, fresh = what[2], True, True
             show(k)
-        if died is not None:                               # reset: at once, only "clipped" waits for the clock
-            c = (died - 1) // CLK                          # first check after the reset
-            clip = st["clip"] if stop > c else 0
-            st = dict(drive=0, hot=0, nodata=1, bad=0, clip=clip); show(c)
-            st["clip"] = 0; show(stop)
+        if died is not None:                               # reset: every pin at once
+            st = dict(drive=0, hot=0, nodata=1, bad=0, clip=0)
+            show((died - 1) // CLK)                        # first check after the reset
     assert all(a[0] < b[0] for a, b in zip(out, out[1:]))
     return out, est
 
 
 if __name__ == "__main__":                                 # the model's own checks
     import numpy as np
-    assert crc8(b"123456789") == 0xF4                      # the published test value of this CRC
+    from_zero = lambda d: crc8(bytes([d[0] ^ 0xFF]) + d[1:])   # starting from 0xFF is the same as flipping the first byte
+    assert from_zero(b"123456789") == 0xF4                 # the published test value for this polynomial, start value 0
     good = message(READING, 640, 1312)                     # every message with 1, 2 or 3 wrong bits must be refused
     n = 0
     for k in (1, 2, 3):

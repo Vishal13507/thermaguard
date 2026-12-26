@@ -1,4 +1,4 @@
-"""Writes the test files for tb/tb_thermaguard.v into build/chip: tests 1 to 20 of SPEC_CHIP.md.
+"""Writes the test files for tb/tb_thermaguard.v into build/chip: tests 1 to 20 and 26 to 29 of SPEC_CHIP.md.
 
 Each test is a script of messages, spikes and resets in nanoseconds. What the chip must do
 comes from chip_model.py, never from the Verilog. The seed is fixed.
@@ -56,7 +56,7 @@ class Script:
             self.est = self.filt.step(int(p), int(t))[0]
 
     def aim(self, target, c):
-        """One reading with just the power that brings the estimate exactly to the target."""
+        """One reading with just the power that brings the estimate exactly to the target (1/64 C)."""
         lo, hi = 0, 65534
         while lo < hi:
             mid = (lo + hi) // 2; f = cm.Filter(); f.y = list(self.filt.y)
@@ -65,9 +65,11 @@ class Script:
         self.est = self.filt.step(lo, c)[0]
         assert self.est == target
 
-    def set(self, limit, restart, **kw):
-        """A settings message, in codes, in the second half of the current step's slot."""
-        self.send(cm.SETTINGS, limit, restart, at=self.t + 30500 + 2 * int(self.g.integers(0, 50)), **kw)
+    def set(self, limit, restart, margin=0, at=None, **kw):
+        """A settings message in the second half of the current step's slot. Limit and restart temperature in
+        1/64 C; the restart temperature only has steps of 1/4 C and is rounded down."""
+        a, b = cm.settings(limit, restart // 16, margin)
+        self.send(cm.SETTINGS, a, b, at=self.t + 30500 + 2 * int(self.g.integers(0, 50)) if at is None else at, **kw)
 
     def tick(self, n):
         """Clock edge of tick number n (1, 2, ...) since the last reset."""
@@ -92,26 +94,26 @@ def t01(s):
 
 
 def t02(s):
-    s.warm_up(restart=None)                                # with the default limit and restart temperature
+    s.set(165 * 64, 90 * 64); s.warm_up(restart=None)      # the setting for a board that matches the chip's values
     for w, n in ((30, 100), (75, 10), (150, 10), (200, 5), (60, 30), (20, 1500), (100, 10)):
         s.read(w, 82, n); s.read(10, 82, 700)
 
 
 def t03(s):
-    s.warm_up(restart=112)
-    for w, n in ((40, 3500), (60, 1300), (100, 600), (150, 150), (200, 80), (300, 60)):
-        s.read(w, 80, n)                                   # the fault, longer than needed
-        s.read(0, 120, 60); s.read(0, 80, 900)             # off: first the heatsink stays hot, then it cools
+    s.set(171 * 64, 150 * 64, 6); s.warm_up(restart=None)  # the default limit and margin, a higher restart temperature
+    for w, n in ((40, 5500), (60, 1300), (100, 600), (150, 150), (200, 80), (300, 60)):
+        s.read(w, 88 if w == 40 else 80, n)                # the fault, longer than needed
+        s.read(0, 150, 60); s.read(0, 80, 900)             # off: first the heatsink reads hot, then cool
         s.read(10, 80, 200)
 
 
 def t04(s):
     """With no power the estimate is exactly the heatsink reading, so limits can be put right on it."""
-    for c in (80 * 16 + 3, 25 * 16, -30 * 16 - 7):
+    for c in (80 * 16 + 4, 25 * 16, -30 * 16 - 8):
         s.toggles += [(s.t + 1, cm.RST), (s.t + 1001, cm.RST)]; s.next()
         e = 4 * c                                          # the estimate, in 1/64 C
         keep = lambda n: [(s.send(cm.READING, 0, c), s.next()) for _ in range(n)]
-        for limit, restart in ((e + 1, e), (e + 1, e - 1), (e + 2, e + 1), (e + 1, e), (e, e - 1), (e + 1, e - 5), (e + 9, e), (e + 9, e + 1), (e - 1, e - 2)):
+        for limit, restart in ((e + 1, e), (e + 1, e - 16), (e + 17, e + 16), (e + 1, e), (e, e - 16), (e + 1, e - 80), (e + 25, e), (e + 25, e + 16), (e - 1, e - 16)):
             s.send(cm.READING, 0, c); s.set(limit, restart); s.next(); keep(s.wait + 6)
 
 
@@ -119,7 +121,7 @@ def t05(s):
     """The estimate swings around a limit that sits right on it, with the restart temperature close below."""
     s.warm_up(restart=None)
     for i in range(12):
-        s.set(11000, 10900); s.read(20, 82, 60); s.set(s.est + 40, s.est + 10 + i)
+        s.set(11000, 10900); s.read(20, 82, 60); s.set(s.est + 40, s.est + 16 + i)
         for j in range(400): s.read(20 + 12 * np.sin(j / 15) + s.g.normal(0, 2), 82)
 
 
@@ -127,17 +129,17 @@ def t06(s):
     s.warm_up(); s.read(10, 82, 500)
     for i in range(12):                                    # below the estimate: off. Above it: on again
         s.set(s.est - (1, 64, 640)[i % 3], -32768); s.read(10, 82, 20)
-        s.set(s.est + 640, s.est + (2, 64, 320)[i % 3]); s.read(10, 82, 60 + i)
+        s.set(s.est + 640, s.est + (17, 64, 320)[i % 3]); s.read(10, 82, 60 + i)
     s.set(110 * 64, -32768); s.read(10, 82, 50)            # lowest restart temperature: stays off after a shutdown
     s.read(150, 82, 200); s.read(0, -50, 4000)
     s.set(120 * 64, 90 * 64); s.read(0, 60, 60)
-    s.set(175 * 64, 175 * 64 - 1); s.read(100, 82, 400)    # highest limit
+    s.set(175 * 64, 175 * 64 - 16); s.read(100, 82, 400)    # highest limit
     s.set(-100 * 64, -200 * 64); s.read(0, 0, 60)
 
 
 def t07(s):
     s.warm_up(); s.set(110 * 64, 100 * 64)
-    bad = [(0, 0), (100, 100), (100, 101), (-5, 3), (175.015625, 90), (300, 20), (511.98, -512), (-512, -512), (-512, 511.98), (-511, 200), (176, 175)]
+    bad = [(0, 0), (100, 100), (100, 100.25), (100, 101), (-5, 3), (175.015625, 90), (300, 20), (511.98, -512), (-512, -512), (-512, 511.98), (-511, 200), (176, 175)]
     for limit, restart in bad:
         s.read(10, 82, 3); s.set(round(limit * 64), round(restart * 64)); s.read(10, 82, 6)
     for n in range(48):                                    # half a setting
@@ -158,7 +160,11 @@ def t08(s):
 
 def t09(s):
     s.warm_up()
-    for n in [*range(48), *range(49, 101)]:
+    for n in [*range(48), *range(49, 101), 111, 112, 113, 127, 128]:
+        if n > 100:      # rubbish, then a perfect message as the last 48 bits, and a check byte that is right for all bits together
+            front = int.from_bytes(s.g.bytes(10), "big") % 2 ** (n - 56) << 8
+            front += next(k for k in range(256) if cm.crc_bits(front + k, n - 48) == 0xFF)
+            s.next(2); s.raw(front << 48 | cm.message(cm.READING, 60000, 2400), n); s.next(2); s.read(10, 82, 2); continue
         s.send(cm.READING, 60000, 2400, n=n)               # would be 937 W and 150 C
         s.send(cm.READING, 640, 1312, at=s.t + 57000 if n > 56 else s.t + 32000) if n <= 56 else None
         s.next()
@@ -170,7 +176,7 @@ def t10(s):
     pairs = [(f,) for f in range(48)] * 2
     pairs += [tuple(s.g.choice(48, k, replace=False)) for k in (2, 3) for _ in range(300)]
     for i, f in enumerate(pairs):                          # each would do damage if it counted
-        kind, a, b = ((cm.READING, 65000, 2400), (cm.SETTINGS, 20 * 64, 10 * 64))[i // 48 % 2 if i < 96 else i % 2]
+        kind, a, b = ((cm.READING, 65000, 2400), (cm.SETTINGS, *cm.settings(20 * 64, 10 * 4, 9)))[i // 48 % 2 if i < 96 else i % 2]
         s.send(kind, a, b, flips=[int(q) for q in f])
         s.send(cm.READING, 640, 1312, at=s.t + 32000); s.next()
 
@@ -178,7 +184,7 @@ def t10(s):
 def t11(s):
     s.warm_up()
     for kind in range(256):
-        if kind in (1, 2): continue
+        if kind in (cm.READING, cm.SETTINGS): continue
         s.send(kind, 65000, 2000); s.send(cm.READING, 640, 1312, at=s.t + 32000); s.next()
     for v in (0, 2 ** 48 - 1):                             # a wire stuck low or high
         for _ in range(5): s.raw(v); s.next()
@@ -196,7 +202,7 @@ def t12(s):
 
 def t13(s):
     n = 1
-    s.send(cm.SETTINGS, 11000, 10000, at=s.ends_at(s.tick(1) - 200))
+    s.set(11000, 10000, at=s.ends_at(s.tick(1) - 200))
     def both(first, second, e):
         """Two readings that end on chosen clocks of the same or neighbouring steps."""
         nonlocal n
@@ -212,9 +218,9 @@ def t13(s):
             n += 1; s.send(cm.READING, 640 + e, 1312, at=s.ends_at(s.tick(n) + e))
     for e in range(-20, 21):                               # a new limit that arrives around the decision
         n += 1; s.send(cm.READING, 0, 1280, at=s.ends_at(s.tick(n) - 280))
-        s.send(cm.SETTINGS, 5000, -100, at=s.ends_at(s.tick(n) + e))
+        s.set(5000, -112, at=s.ends_at(s.tick(n) + e))
         n += 1; s.send(cm.READING, 0, 1280, at=s.ends_at(s.tick(n) - 280))
-        s.send(cm.SETTINGS, 9000, 8999, at=s.ends_at(s.tick(n) + 60))
+        s.set(9000, 8992, at=s.ends_at(s.tick(n) + 60))
         for _ in range(s.wait + 2):
             n += 1; s.send(cm.READING, 0, 1280, at=s.ends_at(s.tick(n) - 200))
     s.t = s.tick(n) * cm.CLK + 40001
@@ -275,8 +281,11 @@ def t17(s):
     s.next(); s.filt = cm.Filter()                         # last: one step below the default limit, then exactly on it
     s.toggles += [(s.t - 9000, cm.RST), (s.t - 8000, cm.RST)]
     s.read(0, 80, s.wait + 5); s.read(150, 80, 30)
-    for target in [120 * 64 - 1] * 20 + [120 * 64]:
-        s.aim(target, 80 * 16)
+    top = 8 * cm.LIMIT_0                                   # the limit in 1/512 C, and a heatsink that allows to hit it exactly
+    c = next(c for c in range(1280, 1400) if any(cm.cautious(e, c, cm.MARGIN_0) == top for e in range(7000, 10000)))
+    e = next(e for e in range(7000, 10000) if cm.cautious(e, c, cm.MARGIN_0) == top)
+    for target in [e - 1] * 20 + [e]:
+        s.aim(target, c)
     s.read(0, 80, 30)
 
 
@@ -284,6 +293,9 @@ def t18(s):
     s.warm_up()
     for p, c in ((65535, 1312), (65534, 1312), (65535, -880), (640, 2400)):
         s.send(cm.READING, p, c); s.next(); s.read(0, 82, s.wait + 300)
+    for k in (5, 20, 38):                                  # once more while off and cool: the wait must start again
+        s.send(cm.READING, 65535, 1312); s.next(); s.read(0, 82, k)
+        s.send(cm.READING, 65535, 1312); s.next(); s.read(0, 82, s.wait + 20)
     s.set(175 * 64, 90 * 64); s.read(0, 82, 5)
     s.send(cm.READING, 65535, -880); s.next(); s.read(0, -50, 300)   # far below the limit, still off
     for _ in range(1500): s.send(cm.READING, 65534, 2400); s.next()
@@ -300,17 +312,17 @@ def t19(s):
 
 def t20(s):
     g = s.g
-    s.set(130 * 64, 100 * 64)
+    s.set(140 * 64, 120 * 64, 4)
     w, c = 10.0, 70.0
     for i in range(14000):
         r = g.random()
-        if r < .004: w = float(g.choice([0, 5, 10, 30, 60, 100, 300, 1023.99]))
+        if r < .005: w = float(g.choice([0, 5, 10, 30, 60, 100, 300, 1023.99]))
         if r > .998: c = float(g.uniform(-60, 155))
         if i % 1500 > 900: w = min(w, 12); c = min(c, 85)
         q = g.random()
         if q < .012: s.next(int(g.integers(1, 4))); continue
         if q < .02: s.raw(int(g.integers(0, 2 ** 48)), int(g.integers(40, 53)), at=s.t + 30500)
-        elif q < .024: s.set(int(g.integers(60 * 64, 180 * 64)), int(g.integers(20 * 64, 130 * 64)))
+        elif q < .024: s.set(int(g.integers(60 * 64, 180 * 64)), int(g.integers(60 * 64, 150 * 64)), int(g.integers(0, 16)))
         elif q < .0245: s.reset(s.t + 2 * int(g.integers(0, 25000)), 2 * int(g.integers(3, 2000)))
         elif q < .035:
             t = s.t + 2 * int(g.integers(0, 25000)); k = int(g.integers(0, 3))
@@ -318,11 +330,60 @@ def t20(s):
         s.read(max(0, w + g.normal(0, .3)), c + g.normal(0, .1))
 
 
+def t26(s):
+    """The margin on the rise: every margin, exactly at the limit and one step of 1/512 C or more below it."""
+    s.warm_up(restart=None)
+    for m in range(16):
+        for c in (300, 1200, -200):                        # 18.75, 75 and -12.5 C
+            s.toggles += [(s.t + 1, cm.RST), (s.t + 1001, cm.RST)]; s.next(); s.filt = cm.Filter()
+            s.set(175 * 64, 174 * 64, 0); s.read(0, c / 16, s.wait + 6)          # on
+            s.read(60, c / 16, 30 + m)
+            e = next(e for e in range(s.est + 1, s.est + 9) if cm.cautious(e, c, m) % 8 == 0)
+            s.set(cm.cautious(e, c, m) // 8, -200 * 64, m)
+            for target in (e - 1, e - 1, e):               # just below the limit, then exactly on it
+                s.aim(target, c)
+    s.set(171 * 64, 100 * 64, 15); s.read(0, 60, 1500)
+    s.read(0, 99, 60)                                      # the heatsink reading jumps above the estimate: the rise counts as 0
+    s.read(0, 60, 60)
+    for m in (0, 5, 15):                                   # restart: the margin counts there too
+        s.set(120 * 64, 100 * 64, m); s.read(100, 80, 200); s.read(0, 80, 900)
+
+
+def t27(s):
+    """Readings that slip by 1 to 7 bits, either way, at real powers and temperatures. None may count."""
+    s.warm_up()
+    ones = (1 << 48) - 1
+    for w, c in ((80, 60), (200, 35), (30, 82), (300, 100), (100, 40.5)):
+        p, t = map(int, fh.to_codes(w, c)); v = cm.message(cm.READING, p, t)
+        for n in range(1, 8):
+            for fill in (0, (1 << n) - 1):
+                for x in ((v << n | fill) & ones, v >> n | fill << (48 - n)):
+                    s.raw(x); s.send(cm.READING, 640, 1312, at=s.t + 32000); s.next()
+    for limit, restart, m in ((171, 90, 6), (120, 40, 3), (60, -512, 15)):                # settings that slip
+        v = cm.message(cm.SETTINGS, *cm.settings(limit * 64, restart * 4, m))
+        for n in range(1, 8):
+            for x in ((v << n) & ones, v >> n):
+                s.raw(x); s.send(cm.READING, 640, 1312, at=s.t + 32000); s.next()
+
+
+def t28(s):
+    """too_hot must only speak about the last shutdown, and clipped must behave like the other pins in a reset."""
+    s.warm_up()
+    for i in range(4):
+        s.read(0, 60, s.wait + 5); s.read(300, 60, 1); s.next(4 + i)             # missing readings after a 300 W reading
+        s.read(0, 60, 60); s.read(0, 60, 5000 if i == 3 else 200)                # the estimate is still high from that
+    s.read(200, 60, 100); s.next(3); s.read(0, 60, 4000)                         # too hot first, then silence: too_hot stays
+    for i in range(6):
+        s.send(cm.READING, 65535, 960); s.next(); s.send(cm.READING, 65535, 960); s.next()
+        s.reset(s.t - 9000 + 20 * i, 30); s.read(0, 60, 4)
+
+
 TESTS = {
     "01_real_numbers": t01, "02_safe_bursts": t02, "03_faults": t03, "04_exact_limits": t04, "05_hovering": t05,
     "06_new_settings": t06, "07_refused_settings": t07, "08_missing": t08, "09_lengths": t09, "10_wrong_bits": t10,
     "11_first_byte": t11, "12_edges": t12, "13_around_a_tick": t13, "14_sender_speed": t14, "15_spikes": t15,
-    "16_resets": t16, "17_short_resets": t17, "18_highest_codes": t18, "19_fast_sck": t19, "20_random": t20}
+    "16_resets": t16, "17_short_resets": t17, "18_highest_codes": t18, "19_fast_sck": t19, "20_random": t20,
+    "26_margin": t26, "27_slipped": t27, "28_flags": t28}
 
 
 def one(name):

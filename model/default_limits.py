@@ -1,4 +1,7 @@
-"""Where the chip's default shutdown limit, restart temperature and waiting time come from.
+"""OLD: where the first version's default limit (120 C) came from. Replaced by cold_start_fix.py.
+
+The review showed that 120 C isn't safe: this file only looks at random boards, and chose the number
+for 40 C air. It stays because BUGS.md 17 uses its numbers, and SPEC_CHIP.md those on the 1.6 s wait.
 
 The four-method comparison always starts from a warm, healthy board. A chip that restarts
 by itself also has to survive a COLD start: the heatsink is cool, so more of the 175 C is

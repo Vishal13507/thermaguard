@@ -1,0 +1,168 @@
+errors,air,version,margin,limit_C,possible,measure,value
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, average",40.08%
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, warm",56.08%
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, cold",24.08%
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, warm start, 0 C",31.71%
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, warm start, 20 C",50.88%
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, warm start, 40 C",85.66%
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, cold start, 0 C",15.56%
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, cold start, 20 C",19.25%
+full,0 to 40 C,F,0/8,97.5,False,"false shutdowns, cold start, 40 C",37.44%
+full,0 to 40 C,F,0/8,97.5,False,"faults missed, all",0.0000%
+full,0 to 40 C,F,0/8,97.5,False,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+full,0 to 40 C,F,0/8,97.5,False,healthy 10 W boards switched off,4.53%
+full,0 to 40 C,F,0/8,97.5,False,safe lasting 25 and 30 W loads shut down,6742 of 6742
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, average",18.39%
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, warm",22.77%
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, cold",14.02%
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, warm start, 0 C",16.86%
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, warm start, 20 C",23.63%
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, warm start, 40 C",27.81%
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, cold start, 0 C",15.56%
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, cold start, 20 C",11.57%
+full,0 to 40 C,R,6/8,171.0,True,"false shutdowns, cold start, 40 C",14.93%
+full,0 to 40 C,R,6/8,171.0,True,"faults missed, all",0.0000%
+full,0 to 40 C,R,6/8,171.0,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+full,0 to 40 C,R,6/8,171.0,True,healthy 10 W boards switched off,0.00%
+full,0 to 40 C,R,6/8,171.0,True,safe lasting 25 and 30 W loads shut down,3979 of 6742
+full,0 to 40 C,delayed power limit,,22.5 W for 2.1 ms,,"false shutdowns, average",59.28%
+full,0 to 40 C,delayed power limit,,22.5 W for 2.1 ms,,"false shutdowns, warm",57.38%
+full,0 to 40 C,delayed power limit,,22.5 W for 2.1 ms,,"false shutdowns, cold",61.18%
+full,25 to 40 C,F,0/8,107.5,False,"false shutdowns, average",38.18%
+full,25 to 40 C,F,0/8,107.5,False,"false shutdowns, warm",54.01%
+full,25 to 40 C,F,0/8,107.5,False,"false shutdowns, cold",22.35%
+full,25 to 40 C,F,0/8,107.5,False,"false shutdowns, warm start, 25 C",43.32%
+full,25 to 40 C,F,0/8,107.5,False,"false shutdowns, warm start, 40 C",64.69%
+full,25 to 40 C,F,0/8,107.5,False,"false shutdowns, cold start, 25 C",16.15%
+full,25 to 40 C,F,0/8,107.5,False,"false shutdowns, cold start, 40 C",28.54%
+full,25 to 40 C,F,0/8,107.5,False,"faults missed, all",0.0000%
+full,25 to 40 C,F,0/8,107.5,False,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+full,25 to 40 C,F,0/8,107.5,False,healthy 10 W boards switched off,0.00%
+full,25 to 40 C,F,0/8,107.5,False,safe lasting 25 and 30 W loads shut down,2937 of 2937
+full,25 to 40 C,R,6/8,171.0,True,"false shutdowns, average",19.94%
+full,25 to 40 C,R,6/8,171.0,True,"false shutdowns, warm",26.24%
+full,25 to 40 C,R,6/8,171.0,True,"false shutdowns, cold",13.64%
+full,25 to 40 C,R,6/8,171.0,True,"false shutdowns, warm start, 25 C",24.66%
+full,25 to 40 C,R,6/8,171.0,True,"false shutdowns, warm start, 40 C",27.81%
+full,25 to 40 C,R,6/8,171.0,True,"false shutdowns, cold start, 25 C",12.34%
+full,25 to 40 C,R,6/8,171.0,True,"false shutdowns, cold start, 40 C",14.93%
+full,25 to 40 C,R,6/8,171.0,True,"faults missed, all",0.0000%
+full,25 to 40 C,R,6/8,171.0,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+full,25 to 40 C,R,6/8,171.0,True,healthy 10 W boards switched off,0.00%
+full,25 to 40 C,R,6/8,171.0,True,safe lasting 25 and 30 W loads shut down,2435 of 2937
+full,25 to 40 C,delayed power limit,,22.5 W for 2.1 ms,,"false shutdowns, average",57.83%
+full,25 to 40 C,delayed power limit,,22.5 W for 2.1 ms,,"false shutdowns, warm",55.87%
+full,25 to 40 C,delayed power limit,,22.5 W for 2.1 ms,,"false shutdowns, cold",59.79%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, average",18.95%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, warm",25.89%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, cold",12.00%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, warm start, 0 C",12.53%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, warm start, 20 C",23.07%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, warm start, 40 C",42.06%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, cold start, 0 C",11.86%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, cold start, 20 C",10.38%
+half,0 to 40 C,F,0/8,125.5,True,"false shutdowns, cold start, 40 C",13.78%
+half,0 to 40 C,F,0/8,125.5,True,"faults missed, all",0.0000%
+half,0 to 40 C,F,0/8,125.5,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+half,0 to 40 C,F,0/8,125.5,True,healthy 10 W boards switched off,0.00%
+half,0 to 40 C,F,0/8,125.5,True,safe lasting 25 and 30 W loads shut down,6123 of 6226
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, average",10.68%
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, warm",12.24%
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, cold",9.12%
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, warm start, 0 C",8.52%
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, warm start, 20 C",7.99%
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, warm start, 40 C",20.21%
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, cold start, 0 C",11.86%
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, cold start, 20 C",8.39%
+half,0 to 40 C,R,3/8,171.0,True,"false shutdowns, cold start, 40 C",7.10%
+half,0 to 40 C,R,3/8,171.0,True,"faults missed, all",0.0000%
+half,0 to 40 C,R,3/8,171.0,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+half,0 to 40 C,R,3/8,171.0,True,healthy 10 W boards switched off,0.00%
+half,0 to 40 C,R,3/8,171.0,True,safe lasting 25 and 30 W loads shut down,2716 of 6226
+half,0 to 40 C,delayed power limit,,22.5 W for 2.6 ms,,"false shutdowns, average",59.75%
+half,0 to 40 C,delayed power limit,,22.5 W for 2.6 ms,,"false shutdowns, warm",57.80%
+half,0 to 40 C,delayed power limit,,22.5 W for 2.6 ms,,"false shutdowns, cold",61.70%
+half,25 to 40 C,F,0/8,132.0,True,"false shutdowns, average",17.48%
+half,25 to 40 C,F,0/8,132.0,True,"false shutdowns, warm",26.56%
+half,25 to 40 C,F,0/8,132.0,True,"false shutdowns, cold",8.39%
+half,25 to 40 C,F,0/8,132.0,True,"false shutdowns, warm start, 25 C",21.13%
+half,25 to 40 C,F,0/8,132.0,True,"false shutdowns, warm start, 40 C",31.99%
+half,25 to 40 C,F,0/8,132.0,True,"false shutdowns, cold start, 25 C",9.67%
+half,25 to 40 C,F,0/8,132.0,True,"false shutdowns, cold start, 40 C",7.11%
+half,25 to 40 C,F,0/8,132.0,True,"faults missed, all",0.0000%
+half,25 to 40 C,F,0/8,132.0,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+half,25 to 40 C,F,0/8,132.0,True,healthy 10 W boards switched off,0.00%
+half,25 to 40 C,F,0/8,132.0,True,safe lasting 25 and 30 W loads shut down,2446 of 2446
+half,25 to 40 C,R,3/8,171.0,True,"false shutdowns, average",11.79%
+half,25 to 40 C,R,3/8,171.0,True,"false shutdowns, warm",15.16%
+half,25 to 40 C,R,3/8,171.0,True,"false shutdowns, cold",8.41%
+half,25 to 40 C,R,3/8,171.0,True,"false shutdowns, warm start, 25 C",10.12%
+half,25 to 40 C,R,3/8,171.0,True,"false shutdowns, warm start, 40 C",20.21%
+half,25 to 40 C,R,3/8,171.0,True,"false shutdowns, cold start, 25 C",9.72%
+half,25 to 40 C,R,3/8,171.0,True,"false shutdowns, cold start, 40 C",7.10%
+half,25 to 40 C,R,3/8,171.0,True,"faults missed, all",0.0000%
+half,25 to 40 C,R,3/8,171.0,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+half,25 to 40 C,R,3/8,171.0,True,healthy 10 W boards switched off,0.00%
+half,25 to 40 C,R,3/8,171.0,True,safe lasting 25 and 30 W loads shut down,1764 of 2446
+half,25 to 40 C,delayed power limit,,22.5 W for 2.6 ms,,"false shutdowns, average",58.35%
+half,25 to 40 C,delayed power limit,,22.5 W for 2.6 ms,,"false shutdowns, warm",56.38%
+half,25 to 40 C,delayed power limit,,22.5 W for 2.6 ms,,"false shutdowns, cold",60.31%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, average",4.03%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, warm",4.31%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, cold",3.74%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, warm start, 0 C",3.03%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, warm start, 20 C",3.23%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, warm start, 40 C",6.67%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, cold start, 0 C",5.26%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, cold start, 20 C",2.94%
+exact,0 to 40 C,F,0/8,165.0,True,"false shutdowns, cold start, 40 C",3.03%
+exact,0 to 40 C,F,0/8,165.0,True,"faults missed, all",0.0000%
+exact,0 to 40 C,F,0/8,165.0,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+exact,0 to 40 C,F,0/8,165.0,True,healthy 10 W boards switched off,0.00%
+exact,0 to 40 C,F,0/8,165.0,True,safe lasting 25 and 30 W loads shut down,1 of 3
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, average",4.03%
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, warm",4.31%
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, cold",3.74%
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, warm start, 0 C",3.03%
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, warm start, 20 C",3.23%
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, warm start, 40 C",6.67%
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, cold start, 0 C",5.26%
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, cold start, 20 C",2.94%
+exact,0 to 40 C,R,0/8,165.0,True,"false shutdowns, cold start, 40 C",3.03%
+exact,0 to 40 C,R,0/8,165.0,True,"faults missed, all",0.0000%
+exact,0 to 40 C,R,0/8,165.0,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+exact,0 to 40 C,R,0/8,165.0,True,healthy 10 W boards switched off,0.00%
+exact,0 to 40 C,R,0/8,165.0,True,safe lasting 25 and 30 W loads shut down,1 of 3
+exact,0 to 40 C,delayed power limit,,22.75 W for 3.2 ms,,"false shutdowns, average",60.58%
+exact,0 to 40 C,delayed power limit,,22.75 W for 3.2 ms,,"false shutdowns, warm",58.45%
+exact,0 to 40 C,delayed power limit,,22.75 W for 3.2 ms,,"false shutdowns, cold",62.72%
+exact,25 to 40 C,F,0/8,166.5,True,"false shutdowns, average",3.16%
+exact,25 to 40 C,F,0/8,166.5,True,"false shutdowns, warm",3.33%
+exact,25 to 40 C,F,0/8,166.5,True,"false shutdowns, cold",2.99%
+exact,25 to 40 C,F,0/8,166.5,True,"false shutdowns, warm start, 25 C",0.00%
+exact,25 to 40 C,F,0/8,166.5,True,"false shutdowns, warm start, 40 C",6.67%
+exact,25 to 40 C,F,0/8,166.5,True,"false shutdowns, cold start, 25 C",2.94%
+exact,25 to 40 C,F,0/8,166.5,True,"false shutdowns, cold start, 40 C",3.03%
+exact,25 to 40 C,F,0/8,166.5,True,"faults missed, all",0.0000%
+exact,25 to 40 C,F,0/8,166.5,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+exact,25 to 40 C,F,0/8,166.5,True,healthy 10 W boards switched off,0.00%
+exact,25 to 40 C,F,0/8,166.5,True,safe lasting 25 and 30 W loads shut down,1 of 1
+exact,25 to 40 C,R,0/8,166.5,True,"false shutdowns, average",3.16%
+exact,25 to 40 C,R,0/8,166.5,True,"false shutdowns, warm",3.33%
+exact,25 to 40 C,R,0/8,166.5,True,"false shutdowns, cold",2.99%
+exact,25 to 40 C,R,0/8,166.5,True,"false shutdowns, warm start, 25 C",0.00%
+exact,25 to 40 C,R,0/8,166.5,True,"false shutdowns, warm start, 40 C",6.67%
+exact,25 to 40 C,R,0/8,166.5,True,"false shutdowns, cold start, 25 C",2.94%
+exact,25 to 40 C,R,0/8,166.5,True,"false shutdowns, cold start, 40 C",3.03%
+exact,25 to 40 C,R,0/8,166.5,True,"faults missed, all",0.0000%
+exact,25 to 40 C,R,0/8,166.5,True,"faults missed, worst group","0.0000% (hot restart, constant fault, 40 C)"
+exact,25 to 40 C,R,0/8,166.5,True,healthy 10 W boards switched off,0.00%
+exact,25 to 40 C,R,0/8,166.5,True,safe lasting 25 and 30 W loads shut down,1 of 1
+exact,25 to 40 C,delayed power limit,,22.75 W for 3.2 ms,,"false shutdowns, average",58.93%
+exact,25 to 40 C,delayed power limit,,22.75 W for 3.2 ms,,"false shutdowns, warm",56.67%
+exact,25 to 40 C,delayed power limit,,22.75 W for 3.2 ms,,"false shutdowns, cold",61.19%
+half,0 to 40 C,R with the full-error default,6/8,171.0,True,"false shutdowns, average",20.05%
+exact,0 to 40 C,R with the full-error default,6/8,171.0,True,"false shutdowns, average",21.89%
+full,0 C,R,6/8,171.0,True,after a reset at 175 C: limit must be below,173.39 C
+full,20 C,R,6/8,171.0,True,after a reset at 175 C: limit must be below,172.94 C
+full,40 C,R,6/8,171.0,True,after a reset at 175 C: limit must be below,172.48 C

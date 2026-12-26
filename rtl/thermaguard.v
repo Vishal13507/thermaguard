@@ -2,7 +2,7 @@
 //
 //   cs_n, sck, mosi -> serial_in -> newest reading -> thermal_filter -> shutdown -> drive_on
 //                          |                                               ^
-//                          +------ limit and restart temperature ----------+
+//                          +------ limit, margin, restart temperature -----+
 //
 // The chip makes its own 100 us step. It never trusts the sender's timing,
 // because the filter's constants are only right for steps of exactly 100 us.
@@ -25,8 +25,9 @@ module thermaguard #(
     output wire clipped                      // a reading or the estimate was at its top
 );
 
-    localparam signed [15:0] LIMIT_0   = 16'sd7680,   // 120 C x 64
-                             RESTART_0 = 16'sd5760;   //  90 C x 64
+    localparam signed [15:0] LIMIT_0   = 16'sd10944;  // 171 C x 64
+    localparam signed [11:0] RESTART_0 = 12'sd360;    //  90 C x 4
+    localparam         [3:0] MARGIN_0  = 4'd6;        // 6/8 of the rise on top
 
     // -------------------------------------------------------------------- reset
     // Goes into effect at once, without needing the clock. Ends in step with the
@@ -48,16 +49,20 @@ module thermaguard #(
         .clk(clk), .rst_n(awake), .cs_n(cs_n), .sck(sck), .mosi(mosi),
         .got_reading(got_reading), .got_settings(got_settings), .a(a), .b(b), .bad_frame(bad_frame));
 
-    // ------------------------------------------------- the settings, always a pair
-    reg signed [15:0] limit, restart;
+    // ------------------------------------------------- the settings, always together
+    reg signed [15:0] limit;
+    reg signed [11:0] restart;
+    reg         [3:0] margin;
 
     always @(posedge clk or negedge awake)
         if (!awake) begin
             limit   <= LIMIT_0;
             restart <= RESTART_0;
+            margin  <= MARGIN_0;
         end else if (got_settings) begin
             limit   <= a;
-            restart <= b;
+            restart <= b[11:0];
+            margin  <= b[15:12];
         end
 
     // ------------------------------------------------------------ our own 100 us
@@ -103,15 +108,18 @@ module thermaguard #(
 
     // ------------------------------------------------------ filter and shutdown
     wire signed [15:0] t_junction;
-    wire               est_valid;
+    wire               est_valid, clipped_inside;
 
     thermal_filter filter (
         .clk(clk), .rst_n(awake), .sample_valid(tick && any), .power_w(power), .t_sink(sink),
-        .t_junction(t_junction), .out_valid(est_valid), .clipped(clipped));
+        .t_junction(t_junction), .out_valid(est_valid), .clipped(clipped_inside));
+
+    // The filter's own reset waits for the clock. This makes the pin drop at once, like all others.
+    assign clipped = clipped_inside && awake;
 
     shutdown #(.WAIT_STEPS(WAIT_STEPS)) decide (
         .clk(clk), .rst_n(awake), .no_data(no_data), .est_valid(est_valid), .t_junction(t_junction),
-        .clipped(clipped), .limit(limit), .restart(restart), .drive_on(drive_on), .too_hot(too_hot));
+        .clipped(clipped), .sink(sink), .limit(limit), .restart(restart), .margin(margin), .drive_on(drive_on), .too_hot(too_hot));
 
 endmodule
 

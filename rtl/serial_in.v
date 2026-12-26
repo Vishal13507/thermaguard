@@ -5,8 +5,12 @@
 //     8 bits what it is | 16 bits value A | 16 bits value B | 8 bits check byte
 //
 //     what it is    A                 B
-//     0x01 reading  power             heatsink temperature
-//     0x02 settings shutdown limit    restart temperature
+//     0xCA reading  power             heatsink temperature
+//     0xF4 settings shutdown limit    4 bits margin, 12 bits restart temperature
+//
+// Why 0xCA and 0xF4? If the chip misses clock pulses, or sees extra ones, every
+// bit lands in the wrong place. These two bytes are chosen so that neither can
+// turn into the other, or into itself, when a message slips by 1 to 7 bits.
 //
 // A message is checked when cs_n goes high again. Only if everything is right
 // does got_reading or got_settings go high, for one clock. Otherwise nothing
@@ -27,7 +31,7 @@ module serial_in (
     output reg                bad_frame      // the last message was refused
 );
 
-    localparam [7:0] READING = 8'h01, SETTINGS = 8'h02;
+    localparam [7:0] READING = 8'hCA, SETTINGS = 8'hF4;
 
     localparam signed [15:0] COLDEST = -16'sd880,    // -55 C x 16: the sensor's rated range
                              HOTTEST =  16'sd2400,   // 150 C x 16
@@ -58,7 +62,7 @@ module serial_in (
     // ----------------------------------------------------------- collect the bits
     reg [39:0] data;                         // the first 40 bits. The check byte isn't stored
     reg  [5:0] count;                        // bits so far. Stops at 49, which means "too many"
-    reg  [7:0] crc;                          // the check: 0 at the end if every bit is right
+    reg  [7:0] crc;                          // the check: starts at 0xFF, 0 at the end if every bit is right
 
     wire       flip = crc[7] ^ mosi_s[1];    // one step of the division by the polynomial 0x07
 
@@ -66,10 +70,10 @@ module serial_in (
         if (!rst_n) begin
             data  <= 40'd0;
             count <= 6'd0;
-            crc   <= 8'd0;
+            crc   <= 8'hFF;
         end else if (idle) begin             // between messages: start clean
             count <= 6'd0;
-            crc   <= 8'd0;
+            crc   <= 8'hFF;
         end else if (new_bit) begin
             if (count < 6'd40) data  <= {data[38:0], mosi_s[1]};
             if (count < 6'd49) count <= count + 6'd1;
@@ -79,11 +83,12 @@ module serial_in (
     // ---------------------------------------------------------- is it a good one?
     assign a = data[31:16];
     assign b = data[15:0];
-    wire signed [15:0] limit = data[31:16];  // the same bits as a, but with a sign
+    wire signed [15:0] limit   = data[31:16];            // the same bits as a, but with a sign
+    wire signed [15:0] restart = {data[11:0], 4'b0000};  // from 1/4 C to 1/64 C, like the limit
 
     wire whole       = (count == 6'd48) && (crc == 8'd0);
     wire reading_ok  = whole && (data[39:32] == READING)  && (b >= COLDEST) && (b <= HOTTEST);
-    wire settings_ok = whole && (data[39:32] == SETTINGS) && (limit <= T_MAX) && (b < limit);
+    wire settings_ok = whole && (data[39:32] == SETTINGS) && (limit <= T_MAX) && (restart < limit);
 
     assign got_reading  = ended && reading_ok;
     assign got_settings = ended && settings_ok;

@@ -2,7 +2,7 @@
 
 ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is about to overheat and shuts it down early.
 
-**Status:** the whole chip is designed in Verilog and passes all its tests in simulation. Next comes a review by someone who didn't write it. No layout has been made, and nothing here has been tested on real hardware.
+**Status:** the whole chip is designed in Verilog and passes all its tests in simulation. An independent review found one serious problem and seven smaller ones, and all are fixed. No layout has been made, and nothing here has been tested on real hardware.
 
 | Part | What it answers |
 |---|---|
@@ -14,6 +14,7 @@ ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is ab
 | [SPEC_CHIP.md](SPEC_CHIP.md) | What the whole chip must do, with its test list |
 | [SPEC.md](SPEC.md) | What the thermal filter must do |
 | [TEST_PLAN.md](TEST_PLAN.md) | The cases and rules of the four-method comparison, written before any run |
+| [TEST_PLAN_COLD_START.md](TEST_PLAN_COLD_START.md) | How the fix for cold starts was chosen, written before any run |
 | [BUGS.md](BUGS.md) | What went wrong on the way |
 
 **About old step numbers:** parts are named by what they are, because the plan was renumbered on the way. In older pages, comments and file names, "step 1" is the model, "step 2" the first comparison, and "step 3" the four-method comparison with the thermal filter.
@@ -23,7 +24,7 @@ ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is ab
 ```
 cs_n, sck, mosi --> serial_in --> newest reading --> thermal_filter --> shutdown --> drive_on
                         |                                                  ^
-                        +-------- limit and restart temperature -----------+
+                        +------ limit, margin, restart temperature --------+
 ```
 
 | Step | What happens |
@@ -31,7 +32,7 @@ cs_n, sck, mosi --> serial_in --> newest reading --> thermal_filter --> shutdown
 | 1 | Another chip measures power and heatsink temperature and sends them over three wires, about every 100 µs |
 | 2 | `serial_in` checks the message. If anything is wrong, it doesn't count |
 | 3 | Every 100 µs, by the chip's own clock, the filter estimates the junction temperature |
-| 4 | `shutdown` switches the MOSFET off if the estimate reaches the limit, or if it can't be trusted |
+| 4 | `shutdown` adds a safety margin to the junction's rise above the heatsink. If the result reaches the limit, or can't be trusted, the MOSFET goes off |
 | 5 | After at least 1.6 s off, and below the restart temperature, it may go on again |
 
 ## Pins
@@ -49,22 +50,37 @@ cs_n, sck, mosi --> serial_in --> newest reading --> thermal_filter --> shutdown
 
 [Tiny Tapeout](https://tinytapeout.com/specs/gpio) gives 8 inputs, 8 outputs and 8 two-way pins besides clock and reset, so the pins fit easily.
 
-## The two temperatures
+## The margin on the rise
 
-| | Default | Why |
+The filter's estimate is the *most likely* junction temperature. The chip compares a **cautious** one with its limit:
+
+> cautious temperature = estimate + 6/8 × (estimate − heatsink reading)
+
+**Why:** the heatsink is measured, but the rise above it is calculated from values that may be wrong. A cold start is nearly all rise, so it needs the most margin.
+
+| Setting | Default | Why |
 |---|---|---|
-| Shutdown limit | **120 °C** | On boards that differ a lot from ThermaGuard's values, a cold start needs 120.9 °C or less |
-| Restart temperature | **90 °C** | The hottest healthy heatsink reading is 87.7 °C, plus the usual 2 °C gap, rounded up |
+| Shutdown limit | **171 °C** (cautious) | The highest that catches every simulated fault in time, minus 1 °C |
+| Margin | **6/8** of the rise | Fewest false shutdowns of all margins from 0/8 to 15/8 |
+| Restart temperature | **90 °C** (cautious) | The hottest healthy heatsink reading is 88.8 °C |
+| Air temperature it is made for | **0 to 40 °C** | Commercial parts start at 0 °C, and the project's enclosure is at 40 °C |
 
-**A weakness I found here:** the comparison below says 136.5 °C, but it always starts from a warm board. From a **cold** start, 136.5 °C misses a 63 W fault on 16.5% of the badly matched boards. So the chip's own default is lower, and that costs more false shutdowns:
+**The first version had a fixed limit of 120 °C, and that was not safe.** The review showed boards that passed 175 °C from a cold start. So the margin was compared with an even lower fixed limit, on 2,000 new boards:
 
-| Full errors | Faults missed, warm / cold start | Safe bursts shut down, warm / cold start |
-|---|---|---|
-| ThermaGuard at 136.5 °C | 0% / **0.8%** | 24% / 6% |
-| **ThermaGuard at 120 °C** | 0% / 0% | 44.5% / 14% |
-| Delayed power limit | 0% / 0% | 55% / 59% |
+| 0 to 40 °C air, warm and cold starts | Lower fixed limit | **Margin on the rise** | Delayed power limit, old setting |
+|---|---|---|---|
+| **Unknown board** (full errors): setting | 97.5 °C | **171 °C, 6/8** | 22.5 W for 2.1 ms |
+| Safe bursts shut down | 40% | **18%** | 59% |
+| Healthy 10 W boards shut down | **4.5%** | 0% | not checked here |
+| **Half errors:** setting | 125.5 °C | **171 °C, 3/8** | 22.5 W for 2.6 ms |
+| Safe bursts shut down | 19% | **11%** | 60% |
+| **Exact board:** setting | 165 °C | 165 °C, 0/8 (the same) | 22.75 W for 3.2 ms |
+| Safe bursts shut down | 4% | 4% | 61% |
+| Faults missed, all three | 0 | 0 | not checked here |
 
-ThermaGuard still makes fewer false shutdowns than the delayed power limit, but from a warm start the gap is much smaller than in the comparison. On a board that matches ThermaGuard's values exactly, the 120 °C default is even a tie there (57% each). **So the default is a safe start, not a good setting.** ThermaGuard pays off once the board has been measured and the limit is raised over the serial input. All numbers are in `results/default_limits.csv`.
+- **The downside:** on a board that matches exactly, the margin only costs. The default then shuts down 22% of the safe bursts instead of 4%. So it pays to measure the board and send a better setting over the serial input.
+- "Safe" includes all 512 corners, where every error is at one end of its range.
+- The full table is in `results/cold_start_fix.csv`.
 
 ## When something goes wrong
 
@@ -75,35 +91,44 @@ ThermaGuard still makes fewer false shutdowns than the delayed power limit, but 
 | 2 in a row missing | Off |
 | Noise, too few or too many bits, broken-off message | Refuses the message |
 | Heatsink reading outside the sensor's −55 to 150 °C | Refuses it, so a broken sensor wire ends in "off" |
-| Restart temperature at or above the limit, or a limit above 175 °C | Refuses both, keeps the old pair |
+| Restart temperature at or above the limit, or a limit above 175 °C | Refuses all three settings, keeps the old ones |
+| A message whose bits slipped by 1 to 7 places | Refuses it, whatever it says |
 | A reading or the estimate at its top | Off, because the real value may be higher |
 
-**What it can't notice:** a loose sensor that still gives a believable temperature, a sender that repeats an old reading forever, its own clock stopping while the MOSFET is on, or a MOSFET that is stuck on. [SPEC_CHIP.md](SPEC_CHIP.md) section 8 has the full list.
+**What it can't notice:** air below 0 °C, a loose sensor that still gives a believable temperature, a sender that repeats an old reading forever, its own clock stopping while the MOSFET is on, or a MOSFET that is stuck on. [SPEC_CHIP.md](SPEC_CHIP.md) section 8 has the full list.
 
 ## Tests
 
 | Check | Result |
 |---|---|
-| Tests 1 to 20, through the real pins, against the whole chip in Python | **20 of 20 pass** |
-| Clocks on which all five outputs were compared | 64,434,986, with **0 wrong** |
-| Shutdowns / switch-ons / refused messages in them | 304 / 314 / 1,736 |
-| Test 21, reset with a stopped clock | **Passes**, 242 checks |
-| Tests 22 to 25, with a simulated MOSFET that really heats and cools | **8 of 8 stories pass.** Hottest junction 152.9 °C, limit 175 °C |
-| Bugs put in on purpose | 38 of 38 caught |
+| Tests 1 to 20 and 26 to 28, through the real pins, against the whole chip in Python | **23 of 23 pass** |
+| Clocks on which all five outputs were compared | 77,599,016, with **0 wrong** |
+| Shutdowns / switch-ons / refused messages in them | 366 / 377 / 1,923 |
+| Test 21, reset with a stopped clock | **Passes**, 328 checks |
+| Tests 22 to 25, with a simulated MOSFET that really heats and cools | **8 of 8 stories pass** |
+| Test 29, cold starts of up to 37 s at 40, 25 and 0 °C air | **8 of 8 pass.** Hottest junction 173.6 °C, limit 175 °C |
+| Six of those boards with the limits from before the review | 6 of 6 overheat (176.5 to 180.7 °C), as they must |
+| Test 30, the chip exactly as it gets built | **Passes** |
+| Bugs put in on purpose, 23 of them from the review | **73 of 73** caught |
+| Every possible reading, slipped by 1 to 7 bits | 0 accepted. With the first message format, 15.9 million slips became settings |
 | The filter's own 14 tests, unchanged | **14 of 14 pass** |
 
-The real output is in [`chip_test_output.txt`](results/chip_test_output.txt), [`closed_loop_output.txt`](results/closed_loop_output.txt) and [`chip_broken_on_purpose.txt`](results/chip_broken_on_purpose.txt).
+The real output is in `results/`: [`chip_test_output.txt`](results/chip_test_output.txt), [`closed_loop_output.txt`](results/closed_loop_output.txt), [`cold_start_output.txt`](results/cold_start_output.txt), [`chip_broken_on_purpose.txt`](results/chip_broken_on_purpose.txt) and [`slip_check.txt`](results/slip_check.txt).
 
 **What the tests don't cover**
 
-- **Real metastability.** The input flip-flops are there for it, but a normal simulation can't show it. Taking one away would not fail a test.
+- **Real metastability.** The input flip-flops are there for it, but a normal simulation can't show it. A test may not notice one taken away.
 - Gates after synthesis, and timing at 10 MHz. No layout yet.
-- The Python chip model and the Verilog come from the same author and the same page. The simulated MOSFET is a more independent judge, but it uses the same kind of circuit as the filter.
-- Most tests use a shorter time step and a shorter wait to save time. Test 1 uses the real 1,000 clocks and 16,384 steps.
+- The Python chip model and the Verilog come from the same author. The reviewer wrote a second, separate judge for the first version and found 0 differences in 80 million clocks. That was not repeated for the version with the margin.
+- Every simulated MOSFET, the reviewer's too, is the same kind of circuit as the filter.
+- The closest call is only 1.4 °C below 175 °C. That is by design: the limit sits just under the worst corner. Errors larger than the assumed ranges are not covered.
+- Most tests use a shorter time step and a shorter wait to save time. Tests 1 and 30 use the real 1,000 clocks and 16,384 steps.
 - Reset release exactly on a clock edge, and bits flipped inside the chip (radiation, supply dips).
-- **Size.** Yosys counts about 7,000 simple cells, of which the filter alone is about 6,000. [Tiny Tapeout says](https://tinytapeout.com/faq/) one tile holds about 1,000 gates, so expect several tiles. The layout step will measure it.
+- **Size.** Yosys counts about 7,450 simple cells, of which the filter alone is about 6,000. [Tiny Tapeout says](https://tinytapeout.com/faq/) one tile holds about 1,000 gates, so expect several tiles. The layout step will measure it.
 
 # Four methods compared
+
+> This comparison is from before the review. It uses one fixed limit for ThermaGuard, and only warm starts at 40 °C air. The chip now has a [margin on the rise](#the-margin-on-the-rise) instead.
 
 **ThermaGuard wins overall in simulation, by the rule written down before the run.** Like the two power limits, it catches all faults (the fixed limit let 2 of 21,817 through). But it shuts down far fewer harmless bursts.
 
@@ -132,6 +157,13 @@ ThermaGuard now reads the **heatsink** temperature instead of the air, through a
 | Faults missed | **85%** | 0% | 0% | 0% |
 | Safe bursts shut down | 3% | **24%** | 79% | 55% |
 | Trip time, 40 / 100 / 300 W | 35 s / 18 s / 12 s | 4.9 s / 20 ms / 1.3 ms | instant | 2.1 ms |
+
+**Safe loads of 25 and 30 W that never end** have their own row, as the test plan promised. Cool boards can hold them forever. **ThermaGuard does badly here, and so do all others:**
+
+| Shut down, though safe | Outside alarm | ThermaGuard | Fixed limit | Delayed limit |
+|---|---|---|---|---|
+| Half errors | 274 of 274 | 274 of 274 | 274 of 274 | 274 of 274 |
+| Full errors | 441 of 441 | 441 of 441 | 439 of 441 | 441 of 441 |
 
 Trip times are for the middle board. As designed, the junction reaches 175 °C after 67 s at 40 W, 104 ms at 100 W and 4.4 ms at 300 W. More detail is in `results/four_table.csv` and `results/four_case_by_case.csv`.
 
@@ -403,16 +435,18 @@ python3 filter_fixed.py
 python3 compare_four.py
 python3 compare_four_repeats.py
 python3 filter_heatsink.py
-python3 default_limits.py
+python3 cold_start_fix.py
+python3 slip_check.py quick
 cd ..
 ./run_tests.sh
 python3 break_it.py
 ./run_chip_tests.sh
 python3 break_chip.py
 ./run_closed_loop.sh
+./run_cold_start.sh
 ```
 
-Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` and `run_chip_tests.sh` a little more, `run_closed_loop.sh` about two). The last five need Icarus Verilog (`apt-get install iverilog`).
+Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` and `run_chip_tests.sh` a little more, `run_closed_loop.sh` about two, `run_cold_start.sh` and `cold_start_fix.py` up to five). The scripts after `cd ..` need Icarus Verilog (`apt-get install iverilog`), and `run_cold_start.sh` also needs Verilator (`apt-get install verilator g++`).
 
 | File | What it does |
 |---|---|
@@ -426,7 +460,9 @@ Each one takes about a minute or less on a 4-core computer (`compare_four_repeat
 | `model/compare_four_repeats.py` | Four methods: repeats and both graphs |
 | `model/filter_heatsink.py` | The filter in whole-number arithmetic, exactly as the Verilog does it |
 | `model/make_vectors.py` | Writes the test files for the Verilog |
-| `model/default_limits.py` | Where the default limit, restart temperature and wait come from |
+| `model/cold_start_fix.py`, `model/cold_start_report.py` | Where the default limit and margin come from |
+| `model/default_limits.py` | The first version's limit, replaced |
+| `model/slip_check.py` | Proves that slipped messages are refused |
 | `model/chip_model.py` | The whole chip in Python, the judge of tests 1 to 20 |
 | `model/make_chip_vectors.py`, `model/make_loop_vectors.py` | Write the test files for the whole chip |
 | `rtl/thermaguard.v` | **The whole chip**: reset, time step, wiring |
@@ -434,7 +470,7 @@ Each one takes about a minute or less on a 4-core computer (`compare_four_repeat
 | `tb/tb_thermal_filter.v` | Checks the filter |
 | `tb/tb_thermaguard.v`, `tb/tb_reset_no_clock.v`, `tb/tb_closed_loop.v` | Check the whole chip |
 | `run_tests.sh`, `break_it.py` | The filter: run its tests, and prove that they can fail |
-| `run_chip_tests.sh`, `break_chip.py`, `run_closed_loop.sh` | The same for the whole chip |
+| `run_chip_tests.sh`, `break_chip.py`, `run_closed_loop.sh`, `run_cold_start.sh` | The same for the whole chip |
 | `data/` | Points read from the datasheet curve |
 | `results/` | All output tables |
 
@@ -558,5 +594,5 @@ All 28 points are in `results/datasheet_curve_check.csv`.
 - The chip exists only as a design, tested only in simulation.
 - The 1,000 boards in both comparisons are simulated. Several error sizes are my choices, and the result depends on them.
 - Every simulated board still has the same kind of circuit as ThermaGuard's model. A real part could differ in ways that no R or C value describes.
-- The healthy load is always 10 W. Air is 40 °C, except for one repeat in the four-method comparison and the cold starts in `default_limits.py`.
+- The healthy load is always 10 W. Air is 40 °C, except for one repeat in the four-method comparison and the cold-start work at the top of this page.
 - The 0.1 s figure depends on the package and grease details, so treat it as "around a tenth of a second".

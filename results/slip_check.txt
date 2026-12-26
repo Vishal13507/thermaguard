@@ -1,0 +1,13 @@
+Readings: 65,536 powers x 3,281 temperatures, extra bits all 0 or all 1: 430,047,232 messages per slip and direction
+
+accepted by mistake                     old format      new format
+slip of 1 bit, as settings              15,879,600               0
+slip of 1 bit, as a reading                      0               0
+slips of 1 to 7 bits, as settings       15,879,600               0
+slips of 1 to 7 bits, as a reading               0               0
+slips of 8 to 47 bits, as settings         163,885          39,046
+slips of 8 to 47 bits, as a reading         394,138          37,089
+
+New format, slips of 8 to 47 bits: 1 in 881,109 is accepted as settings, 1 in 927,601 as a reading
+
+RESULT: PASS, no reading that slips by 1 to 7 bits is accepted as anything

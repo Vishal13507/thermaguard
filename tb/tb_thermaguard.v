@@ -19,7 +19,11 @@ module tb_thermaguard;
     reg [3:0] flip = 4'b0000;                         // spikes on top of it. flip[3] is rst_n
     wire drive_on, too_hot, no_data, bad_frame, clipped;
 
+`ifdef AS_BUILT                                       // exactly the chip that gets built: no parameter is overridden
+    thermaguard dut (
+`else
     thermaguard #(.STEP_CLOCKS(STEP_CLOCKS), .WAIT_STEPS(WAIT_STEPS)) dut (
+`endif
         .clk(clk), .rst_n(flip[3]), .cs_n(cs_base ^ flip[0]), .sck(sck_base ^ flip[1]), .mosi(mosi_base ^ flip[2]),
         .drive_on(drive_on), .too_hot(too_hot), .no_data(no_data), .bad_frame(bad_frame), .clipped(clipped));
 

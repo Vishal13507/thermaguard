@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs tests 1 to 20 of the whole chip (SPEC_CHIP.md, section 9) and saves the full output.
+# Runs tests 1 to 20 and 26 to 28 of the whole chip (SPEC_CHIP.md, section 9) and saves the full output.
 #   ./run_chip_tests.sh
 # Needs Icarus Verilog and Python with numpy. About a minute and a half on 4 cores.
 set -uo pipefail
@@ -28,7 +28,10 @@ TESTS="01_real_numbers 1 1 16500
 17_short_resets 40 40 2000
 18_highest_codes 4 4 9000
 19_fast_sck 0 1 1500
-20_random 30 30 14000"
+20_random 30 30 14000
+26_margin 48 48 9000
+27_slipped 0 1 230
+28_flags 6 6 10000"
 
 {
   echo "\$ ./run_chip_tests.sh"
@@ -40,7 +43,8 @@ TESTS="01_real_numbers 1 1 16500
   FLAGS="-g2005 -Wall -Wno-timescale"
   FILES="rtl/thermaguard.v rtl/serial_in.v rtl/shutdown.v rtl/thermal_filter.v tb/tb_thermaguard.v"
   iverilog $FLAGS -o build/chip_fast $FILES || exit 1
-  iverilog $FLAGS -Ptb_thermaguard.STEP_CLOCKS=1000 -Ptb_thermaguard.WAIT_STEPS=16384 -o build/chip_real $FILES || exit 1
+  iverilog $FLAGS -DAS_BUILT -o build/chip_real $FILES || exit 1
+  # test 1 runs the chip exactly as it gets built, with no parameter overridden
   # four at a time, the longest first
   echo "$TESTS" | sort -k4 -n -r | xargs -P 4 -L 1 bash -c \
     'b=build/chip_fast; [ "$0" = 01_real_numbers ] && b=build/chip_real
@@ -50,6 +54,6 @@ TESTS="01_real_numbers 1 1 16500
   passed=$(cat build/chip_out/*.txt | grep -c "^PASS")
   cat build/chip_out/*.txt | awk '/^(PASS|FAIL)/ {c+=$3; s+=$6; o+=$8; n+=$10; r+=$12; w+=$14}
     END {printf "TOTAL: %d clocks compared, %d time steps, %d shutdowns, %d switch-ons, %d refused messages, %d wrong\n", c, s, o, n, r, w}'
-  if [ "$passed" = 20 ]; then echo "RESULT: ALL 20 CHIP TESTS PASSED"; else echo "RESULT: ONLY $passed OF 20 CHIP TESTS PASSED"; fi
+  if [ "$passed" = 23 ]; then echo "RESULT: ALL 23 CHIP TESTS PASSED"; else echo "RESULT: ONLY $passed OF 23 CHIP TESTS PASSED"; fi
 } 2>&1 | tee "$LOG"
-grep -q "^RESULT: ALL 20 CHIP TESTS PASSED" "$LOG"
+grep -q "^RESULT: ALL 23 CHIP TESTS PASSED" "$LOG"
