@@ -24,7 +24,7 @@ missing readings don't switch off                         caught      test 08_mi
 missing readings don't restart the wait                   caught      test 08_missing: wrong pins
 too_hot stays on after the restart                        caught      test 03_faults: wrong pins
 the reset waits for the clock                             caught      test 16_resets: wrong pins
-default limit is 171.02 C                                 caught      test 17_short_resets: wrong pins
+default limit is 141.52 C                                 caught      test 17_short_resets: wrong pins
 default restart temperature is 90.25 C                    caught      test 17_short_resets: wrong pins
 a reset doesn't bring the default settings back           caught      test 17_short_resets: wrong pins
 only the limit is changed, not the restart temperature    caught      test 06_new_settings: wrong pins
@@ -41,8 +41,8 @@ settings count as readings                                caught      test 08_mi
 the filter starts before the first reading                caught      test 16_resets: wrong estimate
 the end of a reset isn't lined up with the clock          caught      test 17_short_resets: wrong pins
 the margin is never added                                 caught      test 26_margin: wrong pins
-the default margin is 5/8                                 caught      test 17_short_resets: wrong pins
-the default margin is 7/8                                 caught      test 17_short_resets: wrong pins
+the default margin is 4/8                                 caught      test 17_short_resets: wrong pins
+the default margin is 6/8                                 caught      test 17_short_resets: wrong pins
 the margin setting is ignored                             caught      test 26_margin: wrong pins
 the rise may count below 0                                caught      test 26_margin: wrong pins
 the heatsink reading is taken 4 times too small           caught      test 26_margin: wrong pins
@@ -75,5 +75,7 @@ R: good-step counter is 13 bits                           caught      test 01_re
 R: step counter is cleared by an early reading            caught      test 13_around_a_tick: wrong estimate
 R: filter, R of the slowest section 1 count low           caught      test 02_safe_bursts: wrong estimate
 R: filter, clipped not set by power at its top            caught      test 18_highest_codes: wrong pins
+R2: the rise uses the reading that the filter used        caught      test 32_rise_details: wrong pins
+R2: the rise loses its lowest bit                         caught      test 32_rise_details: wrong pins
 
-RESULT: 73 of 73 caught
+RESULT: 75 of 75 caught

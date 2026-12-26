@@ -1,0 +1,88 @@
+$ ./run_growing.sh
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+
+  31a_G1
+      step  16384  ON   hottest so far 1.2 C, heatsink 0.0 C, load 60 W
+      step 179859  THE LOAD JUMPS from 60.0 to 300 W at a true junction of 153.6 C, chip still on, and the next message gets lost
+      step 179862  OFF  hottest so far 173.8 C, heatsink 22.2 C, load 300 W
+      step 196253  ON   hottest so far 173.8 C, heatsink 22.7 C, load 300 W
+      step 196306  OFF  hottest so far 173.8 C, heatsink 22.7 C, load 300 W
+PASS  31a_G1  197359 steps  hottest true junction 173.75 C (limit 175)  4 switches as predicted  0 wrong
+  31a_G1_old_setting
+      step  16384  ON   hottest so far 165.3 C, heatsink 34.3 C, load 60 W
+      step  48108  THE LOAD JUMPS from 60.0 to 300 W at a true junction of 169.0 C, chip still on 
+      step  48110  OFF  hottest so far 185.6 C, heatsink 37.7 C, load 300 W
+      step  64501  ON   hottest so far 185.6 C, heatsink 38.0 C, load 300 W
+      step  64556  OFF  hottest so far 185.6 C, heatsink 38.0 C, load 300 W
+PASS  31a_G1_old_setting  65608 steps  hottest true junction 185.56 C (limit 175)  4 switches as predicted  0 wrong
+  31b_G2
+      step  16384  ON   hottest so far 107.8 C, heatsink 85.6 C, load 30 W
+      step  21233  THE LOAD JUMPS from 30.0 to 300 W at a true junction of 136.8 C, chip still on, and the next message gets lost
+      step  21236  OFF  hottest so far 159.5 C, heatsink 85.6 C, load 300 W
+      step  37632  ON   hottest so far 159.5 C, heatsink 85.4 C, load 300 W
+      step  37643  OFF  hottest so far 159.5 C, heatsink 85.4 C, load 300 W
+PASS  31b_G2  38733 steps  hottest true junction 159.53 C (limit 175)  4 switches as predicted  0 wrong
+  31b_G2_old_setting
+      step  16384  ON   hottest so far 170.4 C, heatsink 104.4 C, load 30 W
+      step  79550  THE LOAD JUMPS from 30.0 to 300 W at a true junction of 172.3 C, chip still on 
+      step  79552  OFF  hottest so far 191.0 C, heatsink 106.5 C, load 300 W
+PASS  31b_G2_old_setting  97050 steps  hottest true junction 190.96 C (limit 175)  2 switches as predicted  0 wrong
+  31c_G3
+      step  16384  ON   hottest so far 41.2 C, heatsink 40.0 C, load 80 W
+      step  23401  THE LOAD JUMPS from 80.0 to 300 W at a true junction of 152.2 C, chip still on, and the next message gets lost
+      step  23404  OFF  hottest so far 167.2 C, heatsink 40.6 C, load 300 W
+      step  39793  ON   hottest so far 167.2 C, heatsink 41.1 C, load 300 W
+      step  39896  OFF  hottest so far 167.2 C, heatsink 41.1 C, load 300 W
+PASS  31c_G3  40901 steps  hottest true junction 167.21 C (limit 175)  4 switches as predicted  0 wrong
+  31c_G3_old_setting
+      step  16384  ON   hottest so far 161.3 C, heatsink 42.7 C, load 80 W
+      step  72913  THE LOAD JUMPS from 80.0 to 300 W at a true junction of 170.3 C, chip still on 
+      step  72915  OFF  hottest so far 182.6 C, heatsink 50.8 C, load 300 W
+      step  89304  ON   hottest so far 182.6 C, heatsink 51.3 C, load 300 W
+      step  89423  OFF  hottest so far 182.6 C, heatsink 51.3 C, load 300 W
+PASS  31c_G3_old_setting  90413 steps  hottest true junction 182.62 C (limit 175)  4 switches as predicted  0 wrong
+  31d_G4
+      step  16384  ON   hottest so far 102.2 C, heatsink 83.5 C, load 40 W
+      step  21193  THE LOAD JUMPS from 40.0 to 300 W at a true junction of 143.6 C, chip still on, and the next message gets lost
+      step  21196  OFF  hottest so far 163.2 C, heatsink 83.5 C, load 300 W
+      step  37589  ON   hottest so far 163.2 C, heatsink 83.4 C, load 300 W
+      step  37606  OFF  hottest so far 163.2 C, heatsink 83.4 C, load 300 W
+PASS  31d_G4  38693 steps  hottest true junction 163.23 C (limit 175)  4 switches as predicted  0 wrong
+  31d_G4_old_setting
+      step  16384  ON   hottest so far 168.8 C, heatsink 95.0 C, load 40 W
+      step  76243  THE LOAD JUMPS from 40.0 to 300 W at a true junction of 171.9 C, chip still on 
+      step  76245  OFF  hottest so far 188.0 C, heatsink 98.1 C, load 300 W
+PASS  31d_G4_old_setting  93743 steps  hottest true junction 187.98 C (limit 175)  2 switches as predicted  0 wrong
+  31e_G5
+      step  16384  ON   hottest so far 97.5 C, heatsink 75.4 C, load 30 W
+      step  26210  THE LOAD JUMPS from 30.0 to 300 W at a true junction of 135.6 C, chip still on, and the next message gets lost
+      step  26213  OFF  hottest so far 157.5 C, heatsink 75.6 C, load 300 W
+      step  42609  ON   hottest so far 157.5 C, heatsink 75.5 C, load 300 W
+      step  42622  OFF  hottest so far 157.5 C, heatsink 75.5 C, load 300 W
+PASS  31e_G5  43710 steps  hottest true junction 157.52 C (limit 175)  4 switches as predicted  0 wrong
+  31e_G5_old_setting
+      step  16384  ON   hottest so far 165.4 C, heatsink 99.8 C, load 30 W
+      step 112460  THE LOAD JUMPS from 30.0 to 300 W at a true junction of 167.2 C, chip still on 
+      step 112462  OFF  hottest so far 185.1 C, heatsink 101.7 C, load 300 W
+PASS  31e_G5_old_setting  129960 steps  hottest true junction 185.13 C (limit 175)  2 switches as predicted  0 wrong
+  31f_worst_default
+      step  16384  ON   hottest so far 146.3 C, heatsink 22.0 C, load 57 W
+      step  49469  THE LOAD JUMPS from 57.0 to 300 W at a true junction of 150.3 C, chip still on, and the next message gets lost
+      step  49472  OFF  hottest so far 170.7 C, heatsink 25.5 C, load 300 W
+      step  65863  ON   hottest so far 170.7 C, heatsink 25.9 C, load 300 W
+      step  65911  OFF  hottest so far 170.7 C, heatsink 25.9 C, load 300 W
+PASS  31f_worst_default  66969 steps  hottest true junction 170.75 C (limit 175)  4 switches as predicted  0 wrong
+  31g_worst_half
+      step  16384  ON   hottest so far 150.7 C, heatsink 104.3 C, load 25 W
+      step 123313  THE LOAD JUMPS from 25.0 to 300 W at a true junction of 152.6 C, chip still on, and the next message gets lost
+      step 123316  OFF  hottest so far 173.3 C, heatsink 106.4 C, load 300 W
+PASS  31g_worst_half  140813 steps  hottest true junction 173.31 C (limit 175)  2 switches as predicted  0 wrong
+  31h_worst_exact
+      step  16384  ON   hottest so far 150.7 C, heatsink 19.7 C, load 88 W
+      step  67486  THE LOAD JUMPS from 88.0 to 300 W at a true junction of 158.8 C, chip still on, and the next message gets lost
+      step  67489  OFF  hottest so far 173.2 C, heatsink 27.3 C, load 300 W
+      step  83878  ON   hottest so far 173.2 C, heatsink 27.7 C, load 300 W
+      step  84027  OFF  hottest so far 173.2 C, heatsink 27.7 C, load 300 W
+PASS  31h_worst_exact  84986 steps  hottest true junction 173.23 C (limit 175)  4 switches as predicted  0 wrong
+
+RESULT: ALL 13 SUDDEN-JUMP TESTS PASSED

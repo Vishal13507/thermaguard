@@ -30,13 +30,16 @@ G5 = dict(r_jc=1.198658, c_jc=.842271, r_cs=.986896, r_sa=.855487, c_sink=1.1247
 OLD = {"default": (171, 90, 6), "exact": (165, 90, 0), "half": (171, 90, 3)}      # the settings before this fix
 NEW = {"default": None, "exact": (152, 90, 0), "half": (151.5, 90, 3)}            # None: the chip's own default
 
-# name: board, start, air, first power, setting, junction at the jump with the old setting (as in the second review), lost message
+# The second review's five cases. name: board, start, air, first power, setting. The load jumps at the last moment at which the chip is on
 STORIES = {
-    "31a_G1": (SLOW, "cold", 0, 60, "default", 172.0, 0),
-    "31b_G2": (SLOW, "warm", 40, 30, "default", 171.5, 0),
-    "31c_G3": (None, "cold", 40, 80, "exact", 170.0, 0),
-    "31d_G4": (HALF, "warm", 40, 40, "half", 172.0, 0),
-    "31e_G5": (G5, "warm", 40, 30, "default", 166.9, 0),
+    "31a_G1": (SLOW, "cold", 0, 60, "default"),
+    "31b_G2": (SLOW, "warm", 40, 30, "default"),
+    "31c_G3": (None, "cold", 40, 80, "exact"),
+    "31d_G4": (HALF, "warm", 40, 40, "half"),
+    "31e_G5": (G5, "warm", 40, 30, "default"),
+    "31f_worst_default": (SLOW, "cold", 0, 57, "default"),      # the three worst cases that the search found
+    "31g_worst_half": (HALF, "warm", 40, 25, "half"),
+    "31h_worst_exact": (None, "cold", 0, 88, "exact"),
 }
 
 
@@ -108,31 +111,31 @@ def play(which, start, air, first, setting, trigger, lost, hold, late, second=30
                     if on > 0 and since < 100: shown += (second - first) * b["r_jc"] * gr.missing_part(since * 5e-6)
                 hottest = max(hottest, shown)
         i += 1
-    if not jumped: raise RuntimeError("the load never jumped")
+    if not jumped: raise RuntimeError(f"the load never jumped: {first} W, {setting}, {trigger}, switches {events[:4]}")
     return dict(events=events, hottest=float(hottest), steps=i, jump=jump_at, A=A5, B=B5, b=b, own=2 if late else int(setting is not None), easy=easy, codes=(limit, restart, margin))
 
 
-def head_start(which, start, air, first, junction=None, setting=None, whole=False):
+def head_start(which, start, air, first, setting=None, whole=False):
     """-> the board at the start of the story, and whether that is late. Most stories begin 5 s before the interesting moment, because
     the chip is off for its first 1.6 s and its filter needs time to settle.
-    The moment: the junction reaches "junction", or (None) the chip's cautious temperature comes within 1 C of its limit."""
+    The moment: the chip's cautious temperature comes within 1 C of its limit."""
     b, step, at, warm = board(which, air); x0 = warm if start == "warm" else np.full(6, float(air))
     limit, _, margin = setting or (cm.LIMIT_0 / 64, cm.RESTART_0 / 4, cm.MARGIN_0)
     g = gr.Grow({k: np.array([v]) for k, v in b.items()}); z0, zs = g.start(start, air), g.steady(float(first), air)
     def there(t):
         z = zs + (z0 - zs) * np.exp(g.lam * t)
-        return (g.C[:, 0] * z).sum() >= junction if junction else g.values(z)[0, margin] >= limit - 1
+        return g.values(z)[0, margin] >= limit - 1
     lo, hi = 0.0, 3000.0
     for _ in range(60):
         mid = (lo + hi) / 2; lo, hi = (lo, mid) if there(mid) else (mid, hi)
-    return (x0, False) if whole else (at(first, x0, hi - 5.0), True)
+    return (x0, False) if whole or hi < 6 else (at(first, x0, hi - 5.0), True)
 
 
 def story(a):
-    name, which, start, air, first, setting, trigger, lost, worst = a
+    name, which, start, air, first, setting, lost = a
     b, step, at, warm = board(which, air)
-    hold, late = head_start(which, start, air, first, trigger, setting, name in WHOLE)
-    if worst: trigger = play(which, start, air, first, setting, None, 0, hold, late) - 1e-5      # the worst moment is the last one with the chip on
+    hold, late = head_start(which, start, air, first, setting, name in WHOLE)
+    trigger = play(which, start, air, first, setting, None, 0, hold, late) - 1e-5      # the worst moment is the last one with the chip on
     r = play(which, start, air, first, setting, trigger, lost, hold, late)
     d = OUT / name; d.mkdir(parents=True, exist_ok=True)
     num = lambda v: " ".join(f"{q:.17g}" for q in np.ravel(v))
@@ -146,9 +149,9 @@ def story(a):
 
 def jobs():
     out = []
-    for name, (which, start, air, first, kind, at, lost) in STORIES.items():
-        out.append((f"{name}_old_setting", which, start, air, first, OLD[kind], at, lost, False))
-        out.append((name, which, start, air, first, NEW[kind], None, 1, True))      # its own worst moment, and with a lost message
+    for name, (which, start, air, first, kind) in STORIES.items():
+        if "worst" not in name: out.append((f"{name}_old_setting", which, start, air, first, OLD[kind], 0))
+        out.append((name, which, start, air, first, NEW[kind], 1))      # with a lost message on top
     return out
 
 

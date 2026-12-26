@@ -11,8 +11,8 @@ DELAYS = np.arange(1, 101) * 1e-4                 # s
 P_TOP = 300.0
 
 
-def pushed(b, L, T, delays):
-    """The two delayed methods: a load just under L watts for as long as it likes (until the alarm says off at T), then 300 W.
+def pushed(b, L, T, delays, top=P_TOP):
+    """The two delayed methods: a load just under L watts for as long as it likes (until the alarm says off at T), then "top" watts.
     -> [board, delay] highest junction at the moment when the method switches off. b: growing.Grow"""
     n = len(b.lam); hottest = np.full((n, len(delays)), -np.inf); r = np.arange(n)
     w1 = (L - b.b["p_offset"]) / b.b["p_gain"]
@@ -26,22 +26,22 @@ def pushed(b, L, T, delays):
             f = np.where(over.any(1) & (i > 0), (T - s[r, lo]) / (s[r, i] - s[r, lo]), 1.0)
         end = np.exp(np.log(t[lo]) + f * (np.log(t[i]) - np.log(t[lo])))
         z = zs + d * np.exp(b.lam * end[:, None])
-        z2 = b.steady(P_TOP, air)
+        z2 = b.steady(top, air)
         J = np.einsum("nj,njh->nh", b.C[:, 0] * (z - z2), np.exp(b.lam[:, :, None] * delays)) + (b.C[:, 0] * z2).sum(1)[:, None]
-        J = J + gr.missing_part(delays) * ((P_TOP - w1) * b.b["r_jc"])[:, None]
+        J = J + gr.missing_part(delays) * ((top - w1) * b.b["r_jc"])[:, None]
         hottest = np.maximum(hottest, np.where((over[:, 0] & (T < ft.NEVER / 2))[:, None], -np.inf, J))
     return hottest
 
 
 def _longest(a):
-    errors, L, T = a
+    errors, L, T, top = a
     global _b
     if "_b" not in globals() or _b[0] != errors: _b = (errors, gr.Grow(fb.boards(errors, "tune")))
-    ok = (pushed(_b[1], L + ft.ROOM_W, T + ft.ROOM_C, DELAYS * ft.ROOM_D) < tm.T_LIMIT).all(0)
+    ok = (pushed(_b[1], L + ft.ROOM_W, T + ft.ROOM_C, DELAYS * ft.ROOM_D, top) < tm.T_LIMIT).all(0)
     return 0.0 if not ok[0] else DELAYS[-1] if ok.all() else DELAYS[ok.argmin() - 1]
 
 
-def delayed(errors, r, healthy, with_alarm):
+def delayed(errors, r, healthy, with_alarm, top_w=P_TOP):
     """The best watts, delay, timer and alarm temperature, or None if nothing is safe."""
     lowest_w = np.ceil((healthy["watts"] + sc.LIMIT_GAP) * 4) / 4; lowest_t = np.ceil((healthy["alarm"] + sc.LIMIT_GAP) * 2) / 2
     f = r.fault; q = r.weight > 0; w, p, sink, timer = r.weight[q], r.p[q], r.sink[q], r.timer[q]
@@ -50,7 +50,7 @@ def delayed(errors, r, healthy, with_alarm):
     def search(pairs):
         pairs = [x for x in pairs if x not in found]
         with ProcessPoolExecutor(4) as ex:
-            grown = list(ex.map(_longest, [(errors, L, T) for L, T in pairs], chunksize=4))
+            grown = list(ex.map(_longest, [(errors, L, T, top_w) for L, T in pairs], chunksize=4))
         for (L, T), top in zip(pairs, grown):
             found[L, T] = None
             rest = f & ~(r.sink >= T + ft.ROOM_C)
@@ -75,18 +75,20 @@ def delayed(errors, r, healthy, with_alarm):
     return good()[1]
 
 
-def tune(errors, r, healthy, need):
-    """r: Runs of the tuning boards, need: growing.needs() of the same boards. -> settings with growing faults."""
+def tune(errors, r, healthy, need, top=P_TOP):
+    """r: Runs of the tuning boards, need: growing.needs() of the same boards. -> settings with growing faults.
+    top: the largest power that the circuit can produce."""
+    need = need[:, [i for i, w in enumerate(gr.SECOND) if w <= top]]
     old = ft.tune(r, healthy); out = {"alarm": dict(old["alarm"], grows=False), "fixed": dict(old["fixed"], grows=True)}
     rows = []
     for m in range(16):
-        n = min(r.value[r.fault, m].min(), need[..., m].min()); limit = min(ft.down(n - ft.ROOM_C, 0.5), 175.0)
+        n = min(r.value[r.fault, m].min(), need[..., m].min(initial=np.inf)); limit = min(ft.down(n - ft.ROOM_C, 0.5), 175.0)
         rows.append(dict(margin=m, limit=float(limit), need=float(n), healthy=float(healthy["tg"][m]), safe=bool(limit >= healthy["tg"][m] + sc.LIMIT_GAP),
                          false=float(r.false(r.value[:, m] >= limit))))
     out["tg_all"] = rows
     out["tg"] = dict(min((q for q in rows if q["safe"]), key=lambda q: (round(q["false"], 6), q["margin"])), grows=True)
     for m, alarm in (("delayed", False), ("both", True)):
-        q = delayed(errors, r, healthy, alarm)
+        q = delayed(errors, r, healthy, alarm, top) if need.size else dict(old[m])
         out[m] = dict(q, grows=True) if q else dict(old[m], grows=False)
         if m == "delayed": out[m].pop("T", None)
     return old, out

@@ -35,6 +35,9 @@ Real problems met while building, with the cause and the fix.
 | 27 | Three loose lines in the spec (review 8) | Fixed |
 | 28 | The fast way to run 512 chips forgot a reset | Fixed |
 | 29 | The Python formula stepped over a short peak | Harmless, explained |
+| 30 | A slow fault that suddenly grows overheats the MOSFET (second review 1, serious) | Fixed |
+| 31 | README claimed too much about slipped messages (second review 2) | Fixed |
+| 32 | Two small planted bugs passed all 23 chip tests (second review 3) | Fixed |
 
 **Bugs 20 to 27 were found by an independent reviewer** who didn't write the code. In the Verilog, 24 and 25 were small mistakes and 22 was a weak message format. The serious one, 20, was not a coding mistake: the Verilog did what the spec said, but the spec's number was wrong.
 
@@ -225,3 +228,25 @@ Real problems met while building, with the cause and the fix.
 - **Seen:** in 22 of 221,203 runs the Verilog and Python disagree, always within 0.04 °C of the limit.
 - **Cause:** in 3 of them Python was wrong. The cautious temperature peaked between two of its moments in time. In the other 19 the Verilog's rounding decides. None of the 22 is a real fault.
 - **Kept as it is:** the final table uses the Verilog, and the tuning leaves 1 °C of room.
+
+## 30. A slow fault that suddenly grows overheats the MOSFET (second review, problem 1, serious)
+
+- **Seen by the reviewer, and seen again here:** a small fault warms the junction to about 170 °C with the chip still on. Then the power jumps to 300 W. The junction reached 184.5 °C on the worst board with the default, and 178.5 °C on the exact board with its 165 °C setting.
+- **Cause:** the chip needs up to 326 µs to react: 100 µs to measure, 126 µs to send and decide, and 100 µs more if one message gets lost. In that time 300 W adds about 20 °C. The limit left no room for that. Every fault in my plans started from a healthy board, so no test showed it.
+- **Fix:** settings only. The default is now **141.5 °C with 5/8** instead of 171 °C with 6/8. The suggested settings for better known boards changed too (SPEC_CHIP.md section 6). The logic is the same.
+- **The price:** more false shutdowns. The numbers are in the README.
+- **Test:** test 31. The reviewer's five cases overheat with the old settings and stay below 175 °C with the new ones, even with a lost message on top. So do the three worst cases that I could find.
+- **Lesson:** a protection must also be safe one moment before it would have switched off.
+
+## 31. README claimed too much about slipped messages (second review, problem 2)
+
+- **The claim:** a message whose bits slip by 1 to 7 places is refused, "whatever it says".
+- **What's true:** that holds when the whole message slips. If a clock pulse is missed in the middle and one bit is read twice later, only the bits in between move. Then only the check byte can notice.
+- **Measured** with `model/partial_slip.py`, for every pair of places in 20,000 random messages: **1 in 619** of the changed settings messages gets through, and 1 in 4,131 raises the limit by more than 1 °C. For readings it is 1 in 848. The reviewer found 1 in 810 and 1 in 5,800 with a different mix of messages. No settings message ever became a reading, or the other way round.
+- **Fix:** the README and the spec now say this. Sending the settings again regularly repairs it.
+
+## 32. Two small planted bugs passed all 23 chip tests (second review, problem 3)
+
+- **The first:** the rise is taken from the heatsink reading that the filter used, not from the newest one. That only matters when a reading arrives in the 14 clocks between a step and its decision.
+- **The second:** the rise loses its lowest bit. That only matters within 15/512 °C of the limit.
+- **Fix:** test 32 sends readings on every clock around the decision, and puts the limit where only the last bit decides. It catches both. Both are in `break_chip.py` now.

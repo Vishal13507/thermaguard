@@ -1,65 +1,66 @@
 $ ./run_closed_loop.sh 
 Icarus Verilog version 12.0 (stable) ()
 
-  22a_designed_board             Python says: hottest  132.6 C, switches on@16383 off@17187 on@33571 off@33791
-  22b_worst_board                Python says: hottest  149.8 C, switches on@16383 off@21044 on@37428
-  22c_worst_board_300W           Python says: hottest  147.1 C, switches on@16383 off@16517 on@32902 off@32922
-  22d_worst_cold_start           Python says: hottest  139.7 C, switches on@16383 off@20663 on@37047 off@41385
-  23a_reset_when_hot             Python says: hottest  132.3 C, switches on@16383 off@17069 on@33453 off@33674
-  23b_reset_worst_board          Python says: hottest  132.7 C, switches on@16383 off@16531 on@32915 off@32956
-  24_sender_dies                 Python says: hottest  144.6 C, switches on@16383 off@16534 on@34559 off@34832
-  25_fault_goes_away             Python says: hottest  132.6 C, switches on@16383 off@17187 on@33571
-  Reset during a 300 W fault, worst board: hottest 147.0 C with the 16,384-step wait, 170.4 C with a wait of 1 step
+  22a_designed_board             Python says: hottest  118.5 C, switches on@16383 off@17071 on@33456 off@33557
+  22b_worst_board                Python says: hottest  129.4 C, switches on@16383 off@18279 on@34663 off@36038
+  22c_worst_board_300W           Python says: hottest  132.2 C, switches on@16383 off@16510 on@32895 off@32907
+  22d_worst_cold_start           Python says: hottest  120.2 C, switches on@16383 off@18595 on@34979 off@37199
+  23a_reset_when_hot             Python says: hottest  118.1 C, switches on@16383 off@17069 on@33453 off@33554
+  23b_reset_worst_board          Python says: hottest  118.2 C, switches on@16383 off@16524 on@32908 off@32935
+  24_sender_dies                 Python says: hottest  127.7 C, switches on@16383 off@16534 on@34737 off@34872
+  25_fault_goes_away             Python says: hottest  118.5 C, switches on@16383 off@17071 on@33456
+  Reset during a 300 W fault, worst board: hottest 131.2 C with the 16,384-step wait, 156.9 C with a wait of 1 step
 
 PASS  21_reset_without_clock  328 checks  0 wrong
   22a_designed_board
       step  16383  ON   true junction 81.5 C, heatsink 81.4 C, load 10 W
-      step  17187  OFF  true junction 132.6 C, heatsink 81.4 C, load 100 W
-      step  33571  ON   true junction 81.2 C, heatsink 81.1 C, load 100 W
-      step  33791  OFF  true junction 132.3 C, heatsink 81.1 C, load 100 W
-PASS  22a_designed_board  36000 steps  hottest true junction 132.61 C (limit 175)  4 switches as predicted  0 wrong
+      step  17071  OFF  true junction 118.5 C, heatsink 81.4 C, load 100 W
+      step  33456  ON   true junction 81.2 C, heatsink 81.1 C, load 100 W
+      step  33557  OFF  true junction 118.1 C, heatsink 81.1 C, load 100 W
+PASS  22a_designed_board  36000 steps  hottest true junction 118.45 C (limit 175)  4 switches as predicted  0 wrong
   22b_worst_board
       step  16383  ON   true junction 79.4 C, heatsink 78.9 C, load 10 W
-      step  21044  OFF  true junction 149.8 C, heatsink 78.9 C, load 45 W
-      step  37428  ON   true junction 80.0 C, heatsink 78.8 C, load 45 W
-PASS  22b_worst_board  38000 steps  hottest true junction 149.77 C (limit 175)  3 switches as predicted  0 wrong
+      step  18279  OFF  true junction 129.4 C, heatsink 78.9 C, load 45 W
+      step  34663  ON   true junction 79.3 C, heatsink 78.7 C, load 45 W
+      step  36038  OFF  true junction 129.0 C, heatsink 78.7 C, load 45 W
+PASS  22b_worst_board  38000 steps  hottest true junction 129.43 C (limit 175)  4 switches as predicted  0 wrong
   22c_worst_board_300W
       step  16383  ON   true junction 79.4 C, heatsink 78.9 C, load 10 W
-      step  16517  OFF  true junction 145.7 C, heatsink 78.9 C, load 300 W
-      step  32902  ON   true junction 78.8 C, heatsink 78.6 C, load 300 W
-      step  32922  OFF  true junction 146.1 C, heatsink 78.6 C, load 300 W
-PASS  22c_worst_board_300W  34000 steps  hottest true junction 147.05 C (limit 175)  4 switches as predicted  0 wrong
+      step  16510  OFF  true junction 130.2 C, heatsink 78.9 C, load 300 W
+      step  32895  ON   true junction 78.7 C, heatsink 78.6 C, load 300 W
+      step  32907  OFF  true junction 129.3 C, heatsink 78.6 C, load 300 W
+PASS  22c_worst_board_300W  34000 steps  hottest true junction 132.21 C (limit 175)  4 switches as predicted  0 wrong
   22d_worst_cold_start
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 62 W
-      step  20663  OFF  true junction 138.2 C, heatsink 40.1 C, load 62 W
-      step  37047  ON   true junction 42.0 C, heatsink 40.5 C, load 62 W
-      step  41385  OFF  true junction 139.7 C, heatsink 40.6 C, load 62 W
-PASS  22d_worst_cold_start  46000 steps  hottest true junction 139.71 C (limit 175)  4 switches as predicted  0 wrong
+      step  18595  OFF  true junction 119.3 C, heatsink 40.0 C, load 62 W
+      step  34979  ON   true junction 41.2 C, heatsink 40.2 C, load 62 W
+      step  37199  OFF  true junction 120.2 C, heatsink 40.3 C, load 62 W
+PASS  22d_worst_cold_start  46000 steps  hottest true junction 120.18 C (limit 175)  4 switches as predicted  0 wrong
   23a_reset_when_hot
       step  16383  ON   true junction 81.5 C, heatsink 81.4 C, load 10 W
       step  17069  RESET at a true junction of 118.1 C
       step  17069  OFF  true junction 118.1 C, heatsink 81.4 C, load 100 W
       step  33453  ON   true junction 81.2 C, heatsink 81.1 C, load 100 W
-      step  33674  OFF  true junction 132.3 C, heatsink 81.1 C, load 100 W
-PASS  23a_reset_when_hot  36000 steps  hottest true junction 132.35 C (limit 175)  4 switches as predicted  0 wrong
+      step  33554  OFF  true junction 118.1 C, heatsink 81.1 C, load 100 W
+PASS  23a_reset_when_hot  36000 steps  hottest true junction 118.15 C (limit 175)  4 switches as predicted  0 wrong
   23b_reset_worst_board
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 10 W
-      step  16531  RESET at a true junction of 125.7 C
-      step  16531  OFF  true junction 125.7 C, heatsink 40.0 C, load 300 W
-      step  32915  ON   true junction 40.1 C, heatsink 40.0 C, load 300 W
-      step  32956  OFF  true junction 132.5 C, heatsink 40.0 C, load 300 W
-PASS  23b_reset_worst_board  34000 steps  hottest true junction 132.73 C (limit 175)  4 switches as predicted  0 wrong
+      step  16524  RESET at a true junction of 117.2 C
+      step  16524  OFF  true junction 117.2 C, heatsink 40.0 C, load 300 W
+      step  32908  ON   true junction 40.1 C, heatsink 40.0 C, load 300 W
+      step  32935  OFF  true junction 117.6 C, heatsink 40.0 C, load 300 W
+PASS  23b_reset_worst_board  34000 steps  hottest true junction 118.23 C (limit 175)  4 switches as predicted  0 wrong
   24_sender_dies
       step  16383  ON   true junction 79.4 C, heatsink 78.9 C, load 10 W
       step  16533  the sender goes silent at 110.1 C for 1500 steps
       step  16534  OFF  true junction 110.5 C, heatsink 78.9 C, load 100 W
-      step  34559  ON   true junction 78.7 C, heatsink 78.6 C, load 100 W
-      step  34832  OFF  true junction 144.6 C, heatsink 78.6 C, load 100 W
-PASS  24_sender_dies  36000 steps  hottest true junction 144.56 C (limit 175)  4 switches as predicted  0 wrong
+      step  34737  ON   true junction 78.7 C, heatsink 78.6 C, load 100 W
+      step  34872  OFF  true junction 127.7 C, heatsink 78.6 C, load 100 W
+PASS  24_sender_dies  36000 steps  hottest true junction 127.68 C (limit 175)  4 switches as predicted  0 wrong
   25_fault_goes_away
       step  16383  ON   true junction 81.5 C, heatsink 81.4 C, load 10 W
-      step  17187  OFF  true junction 132.6 C, heatsink 81.4 C, load 100 W
-      step  33571  ON   true junction 81.2 C, heatsink 81.1 C, load 10 W
-PASS  25_fault_goes_away  42000 steps  hottest true junction 132.61 C (limit 175)  3 switches as predicted  0 wrong
+      step  17071  OFF  true junction 118.5 C, heatsink 81.4 C, load 100 W
+      step  33456  ON   true junction 81.2 C, heatsink 81.1 C, load 10 W
+PASS  25_fault_goes_away  42000 steps  hottest true junction 118.45 C (limit 175)  3 switches as predicted  0 wrong
 
 RESULT: ALL 9 CLOSED-LOOP AND RESET TESTS PASSED

@@ -5,6 +5,8 @@ import numpy as np
 import final_bench as fb
 import final_compare as fc
 import final_tune as ft
+import growing
+import growing_tune
 import step3_cases as sc
 
 M, N = ft.METHODS, ft.NAMES
@@ -73,7 +75,7 @@ def main():
     cases = [["errors", "case", "safe_runs", *(f"{m}_shut_down" for m in M), "faults", *(f"{m}_missed" for m in M)]]
     graph = {}
     for e in fc.ERRORS:
-        t = settings(e); b = fb.boards(e, "score"); pick, grid = fc.draw(e); score = fb.load(e, "score")
+        t, old = settings(e), settings(e, "without"); b = fb.boards(e, "score"); pick, grid = fc.draw(e); score = fb.load(e, "score")
         r = ft.Runs(score, b, pick=pick); answer = np.fromfile(fb.RAW / f"answers_{e}.bin", fc.RESULT)
         assert len(answer) == len(r.fault) == len(grid) and np.isin(answer["status"], (0, 1, 2, 3)).all()
         off = {m: r.off(m, t[m]) for m in M}; formula = off["tg"]
@@ -96,7 +98,12 @@ def main():
         whole = ft.Runs(score, b); woff = {m: whole.off(m, t[m]) for m in M}
         add("check, all mixes in Python: faults missed", lambda m: f"{whole.missed(woff[m])[0]:.3f}%")
         add("check, all mixes in Python: safe bursts shut down", lambda m: f"{whole.false(woff[m]):.1f}%")
-        graph[e] = {m: (r.missed(off[m])[0], r.false(off[m])) for m in M}
+        before = {m: r.off(m, old[m]) for m in M}          # tuned without growing faults. ThermaGuard: by the Python formula
+        add("tuned WITHOUT growing faults: setting", lambda m: ft.text(m, old[m]))
+        add("tuned WITHOUT growing faults: faults missed", lambda m: f"{r.missed(before[m])[0]:.2f}%")
+        add("tuned WITHOUT growing faults: safe bursts shut down", lambda m: f"{r.false(before[m]):.1f}%")
+        for name, sel in (("warm", warm), ("cold", cold)): add(f"tuned WITHOUT growing faults: safe bursts, {name} start", lambda m: f"{part(r, before[m], sel):.1f}%")
+        graph[e] = {m: (r.false(before[m]), r.false(off[m])) for m in M}
 
         for burst, names in ((True, fb.BURSTS), (False, [f"{p} W forever" for p in fb.WATTS])):
             for c, name in enumerate(names):
@@ -140,24 +147,22 @@ def main():
     write("final_table.csv", table); write("final_trip_times.csv", times); write("final_checks.csv", checks); write("final_case_by_case.csv", cases)
 
     # section 7: circuits that can't produce so much power
-    rows = [["largest_power_W", "what", *(N[m] for m in M)]]
+    rows = [["largest_power_W", "tuned", "what", *(N[m] for m in M)]]
     e = "full"; T, S = fb.load(e, "tune"), fb.load(e, "score"); bt, bs, h = fb.boards(e, "tune"), fb.boards(e, "score"), ft.healthy(e)
     for p in POWERS:
-        t = ft.tune(ft.Runs(T, bt, p), h); r = ft.Runs(S, bs, p)
-        off = {m: r.off(m, t[m]) for m in M}
-        rows += [[p, "setting", *(ft.text(m, t[m]) for m in M)], [p, "faults missed", *(f"{r.missed(off[m])[0]:.2f}%" for m in M)],
-                 [p, "safe bursts shut down", *(f"{r.false(off[m]):.1f}%" for m in M)]]
-    say("\nSMALLER CIRCUITS: full errors, tuned and scored again without everything above this power (Python only)")
-    for q in rows[1:]: say(f"  {q[0]:>4} W  {q[1]:<24}" + " | ".join(q[2:]))
+        name = fb.RAW / f"by_power_{p}.json"
+        if p == 300: both = settings(e, "without"), settings(e)
+        elif name.exists(): both = json.loads(name.read_text())
+        else:
+            both = growing_tune.tune(e, ft.Runs(T, bt, p), h, growing.needs(e, "tune"), p); name.write_text(json.dumps(both, default=float))
+        r = ft.Runs(S, bs, p)
+        for kind, t in zip(("without growing faults", "with growing faults"), both):
+            t["tg"]["margin"] = int(t["tg"]["margin"]); off = {m: r.off(m, t[m]) for m in M}
+            rows += [[p, kind, "setting", *(ft.text(m, t[m]) for m in M)], [p, kind, "faults missed", *(f"{r.missed(off[m])[0]:.2f}%" for m in M)],
+                     [p, kind, "safe bursts shut down", *(f"{r.false(off[m]):.1f}%" for m in M)]]
+    say("\nSMALLER CIRCUITS: full errors, tuned and scored again without everything above this power, growing faults included (Python only)")
+    for q in rows[1:]: say(f"  {q[0]:>4} W  {q[1]:<24}{q[2]:<24}" + " | ".join(q[3:]))
     write("final_by_power.csv", rows)
-    say("\nEXTRA, added after the results were known: tuned on the 1,000 random boards only, without the 512 corners (all mixes, Python only)")
-    for e in ("full", "half"):
-        T, bt = fb.load(e, "tune"), fb.boards(e, "tune")
-        pick = [(*k, *np.nonzero(np.broadcast_to(np.arange(d["fault"].shape[1]) < 1000, d["fault"].shape))) for k, d in T.items()]
-        t = ft.tune(ft.Runs(T, bt, pick=pick), ft.healthy(e)); r = ft.Runs(fb.load(e, "score"), fb.boards(e, "score")); off = {m: r.off(m, t[m]) for m in M}
-        extra = [[LABEL[e], "setting", *(ft.text(m, t[m]) for m in M)], [LABEL[e], "faults missed", *(f"{r.missed(off[m])[0]:.4f}%" for m in M)],
-                 [LABEL[e], "safe bursts shut down", *(f"{r.false(off[m]):.1f}%" for m in M)]]
-        for q in extra: say(f"  {q[0]:<13}{q[1]:<24}" + " | ".join(q[2:]))
     (fc.RESULTS / "final_comparison_output.txt").write_text("$ python3 final_compare.py report\n\n" + "\n".join(lines) + "\n")
     import final_graph
     final_graph.draw(graph)

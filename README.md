@@ -2,7 +2,7 @@
 
 ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is about to overheat and shuts it down early.
 
-**Status:** the whole chip is designed in Verilog and passes all its tests in simulation. An independent review found one serious problem and seven smaller ones, and all are fixed. No layout has been made, and nothing here has been tested on real hardware.
+**Status:** the whole chip is designed in Verilog and passes all its tests in simulation. Two rounds of independent review found two serious problems and nine smaller ones, and all are fixed. No layout has been made, and nothing here has been tested on real hardware.
 
 | Part | What it answers |
 |---|---|
@@ -14,6 +14,7 @@ ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is ab
 | [SPEC.md](SPEC.md) | What the thermal filter must do |
 | [EARLIER_COMPARISONS.md](EARLIER_COMPARISONS.md) | The first two comparisons, now replaced |
 | [TEST_PLAN_FINAL.md](TEST_PLAN_FINAL.md) | The rules of the final comparison, written before any run |
+| [TEST_PLAN_GROWING.md](TEST_PLAN_GROWING.md) | The plan for faults that suddenly grow, written before any run |
 | [TEST_PLAN.md](TEST_PLAN.md) | The cases, and why the errors have the sizes they have |
 | [TEST_PLAN_COLD_START.md](TEST_PLAN_COLD_START.md) | How the fix for cold starts was chosen, written before any run |
 | [BUGS.md](BUGS.md) | What went wrong on the way |
@@ -55,33 +56,57 @@ cs_n, sck, mosi --> serial_in --> newest reading --> thermal_filter --> shutdown
 
 The filter's estimate is the *most likely* junction temperature. The chip compares a **cautious** one with its limit:
 
-> cautious temperature = estimate + 6/8 × (estimate − heatsink reading)
+> cautious temperature = estimate + 5/8 × (estimate − heatsink reading)
 
 **Why:** the heatsink is measured, but the rise above it is calculated from values that may be wrong. A cold start is nearly all rise, so it needs the most margin.
 
 | Setting | Default | Why |
 |---|---|---|
-| Shutdown limit | **171 °C** (cautious) | The highest that catches every simulated fault in time, minus 1 °C |
-| Margin | **6/8** of the rise | Fewest false shutdowns of all margins from 0/8 to 15/8 |
+| Shutdown limit | **141.5 °C** (cautious) | The highest that catches every simulated fault in time, minus 1 °C |
+| Margin | **5/8** of the rise | Fewest false shutdowns of all margins from 0/8 to 15/8 |
 | Restart temperature | **90 °C** (cautious) | The hottest healthy heatsink reading is 88.8 °C |
 | Air temperature it is made for | **0 to 40 °C** | Commercial parts start at 0 °C, and the project's enclosure is at 40 °C |
 
-**The first version had a fixed limit of 120 °C, and that was not safe.** The review showed boards that passed 175 °C from a cold start. So the margin was compared with an even lower fixed limit, on 2,000 new boards:
+**The default changed twice, both times because a review found an unsafe case:**
 
-| 0 to 40 °C air, warm and cold starts | Lower fixed limit | **Margin on the rise** | Delayed power limit, old setting |
+| Version | Default | What was wrong |
+|---|---|---|
+| 1 | 120 °C, no margin | Some boards passed 175 °C from a **cold start** |
+| 2 | 171 °C, 6/8 | Safe for any single fault. But a **slow fault that suddenly grew** to 300 W reached up to 184.5 °C |
+| **3, now** | **141.5 °C, 5/8** | |
+
+### Cold starts: why a margin on the rise
+
+It was compared with one even lower fixed limit, on 2,000 new boards. These are the settings of version 2, before faults could grow:
+
+| Safe bursts shut down, 0 to 40 °C air | Lower fixed limit | **Margin on the rise** |
+|---|---|---|
+| Unknown board (full errors) | 40% (97.5 °C), and 4.5% of the healthy boards | **18%** (171 °C, 6/8) |
+| Half errors | 19% (125.5 °C) | **11%** (171 °C, 3/8) |
+| Exact board | 4% (165 °C) | 4% (165 °C, 0/8, the same) |
+
+Both missed no fault. The full table is in `results/cold_start_fix.csv`.
+
+### Sudden jumps: why the limit had to come down
+
+A small fault warms the junction until the chip is just about to switch off. At that moment the power jumps to 300 W.
+
+| The chip needs | |
+|---|---|
+| To measure the new power (average of 100 µs) | 100 µs |
+| To get the message, wait for its next step and decide, at worst | 126 µs |
+| One lost message on top | 100 µs |
+| **Together** | **326 µs, in which 300 W adds about 20 °C** |
+
+No logic can shorten the first part. So the limit must leave room for it. **@LOGIC@**
+
+**Settings for a better known board.** The default is made for an unknown one, so it pays to measure the board and send a better setting over the serial input:
+
+| How well do the chip's values fit? | Limit | Margin | Safe bursts shut down |
 |---|---|---|---|
-| **Unknown board** (full errors): setting | 97.5 °C | **171 °C, 6/8** | 22.5 W for 2.1 ms |
-| Safe bursts shut down | 40% | **18%** | 59% |
-| Healthy 10 W boards shut down | **4.5%** | 0% | not checked here |
-| **Half errors:** setting | 125.5 °C | **171 °C, 3/8** | 22.5 W for 2.6 ms |
-| Safe bursts shut down | 19% | **11%** | 60% |
-| **Exact board:** setting | 165 °C | 165 °C, 0/8 (the same) | 22.75 W for 3.2 ms |
-| Safe bursts shut down | 4% | 4% | 61% |
-| Faults missed, all three | 0 | 0 | not checked here |
+@BETTER@
 
-- **The downside:** on a board that matches exactly, the margin only costs. The default then shuts down 22% of the safe bursts instead of 4%. So it pays to measure the board and send a better setting over the serial input.
-- "Safe" includes all 512 corners, where every error is at one end of its range.
-- The full table is in `results/cold_start_fix.csv`.
+"Safe" always includes all 512 corners, where every error is at one end of its range.
 
 ## When something goes wrong
 
@@ -93,10 +118,11 @@ The filter's estimate is the *most likely* junction temperature. The chip compar
 | Noise, too few or too many bits, broken-off message | Refuses the message |
 | Heatsink reading outside the sensor's −55 to 150 °C | Refuses it, so a broken sensor wire ends in "off" |
 | Restart temperature at or above the limit, or a limit above 175 °C | Refuses all three settings, keeps the old ones |
-| A message whose bits slipped by 1 to 7 places | Refuses it, whatever it says |
+| A whole message that slipped by 1 to 7 places | Refuses it, whatever it says |
+| A message of which only a part slipped (one bit missed, another read twice) | Refuses it nearly always. **1 in 619** changed settings and 1 in 848 changed readings get through. The sender should repeat its settings regularly, which repairs it |
 | A reading or the estimate at its top | Off, because the real value may be higher |
 
-**What it can't notice:** air below 0 °C, a loose sensor that still gives a believable temperature, a sender that repeats an old reading forever, its own clock stopping while the MOSFET is on, or a MOSFET that is stuck on. [SPEC_CHIP.md](SPEC_CHIP.md) section 8 has the full list.
+**What it can't notice:** a jump to more than 300 W or two lost messages right at a jump, air below 0 °C, a loose sensor that still gives a believable temperature, a sender that repeats an old reading forever, its own clock stopping while the MOSFET is on, or a MOSFET that is stuck on. [SPEC_CHIP.md](SPEC_CHIP.md) section 8 has the full list.
 
 ## Tests
 

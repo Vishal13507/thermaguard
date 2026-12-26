@@ -1,0 +1,1 @@
+These are the results of the final comparison as they were **before** faults could suddenly grow (commit 0fcb04d). All five methods were tuned without such faults, on other boards. ThermaGuard's old setting, 171 °C with 6/8, turned out to be unsafe for them. The results that count are one folder up.

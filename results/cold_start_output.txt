@@ -3,26 +3,28 @@ Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
 
   29a_review_B
       step  16383  ON   true junction 25.0 C, heatsink 25.0 C, load 64 W
-      step  22463  OFF  true junction 137.7 C, heatsink 25.3 C, load 64 W
-      step  38847  ON   true junction 27.6 C, heatsink 25.7 C, load 64 W
-      step  45070  OFF  true junction 139.6 C, heatsink 26.0 C, load 64 W
-      step  61454  ON   true junction 28.3 C, heatsink 26.3 C, load 64 W
-      step  67732  OFF  true junction 140.6 C, heatsink 26.6 C, load 64 W
-      step  84116  ON   true junction 29.0 C, heatsink 27.0 C, load 64 W
-      step  90372  OFF  true junction 141.2 C, heatsink 27.3 C, load 64 W
-      step 106756  ON   true junction 29.7 C, heatsink 27.7 C, load 64 W
-      step 112940  OFF  true junction 141.5 C, heatsink 28.0 C, load 64 W
-      step 129324  ON   true junction 30.3 C, heatsink 28.4 C, load 64 W
-      step 135401  OFF  true junction 141.6 C, heatsink 28.6 C, load 64 W
-      step 151785  ON   true junction 31.0 C, heatsink 29.0 C, load 64 W
-      step 157743  OFF  true junction 141.6 C, heatsink 29.3 C, load 64 W
-      step 174127  ON   true junction 31.6 C, heatsink 29.6 C, load 64 W
-      step 179963  OFF  true junction 141.6 C, heatsink 29.9 C, load 64 W
-      step 196347  ON   true junction 32.1 C, heatsink 30.2 C, load 64 W
-      step 202061  OFF  true junction 141.5 C, heatsink 30.5 C, load 64 W
-      step 218445  ON   true junction 32.7 C, heatsink 30.8 C, load 64 W
-      step 224042  OFF  true junction 141.5 C, heatsink 31.1 C, load 64 W
-PASS  29a_review_B  230000 steps  hottest true junction 141.63 C (limit 175)  20 switches as predicted  0 wrong
+      step  19599  OFF  true junction 117.4 C, heatsink 25.1 C, load 64 W
+      step  35983  ON   true junction 26.7 C, heatsink 25.3 C, load 64 W
+      step  39224  OFF  true junction 118.6 C, heatsink 25.4 C, load 64 W
+      step  55608  ON   true junction 27.0 C, heatsink 25.7 C, load 64 W
+      step  58867  OFF  true junction 119.2 C, heatsink 25.8 C, load 64 W
+      step  75251  ON   true junction 27.4 C, heatsink 26.1 C, load 64 W
+      step  78512  OFF  true junction 119.5 C, heatsink 26.2 C, load 64 W
+      step  94896  ON   true junction 27.8 C, heatsink 26.4 C, load 64 W
+      step  98145  OFF  true junction 119.8 C, heatsink 26.5 C, load 64 W
+      step 114529  ON   true junction 28.1 C, heatsink 26.8 C, load 64 W
+      step 117759  OFF  true junction 120.0 C, heatsink 26.9 C, load 64 W
+      step 134143  ON   true junction 28.5 C, heatsink 27.1 C, load 64 W
+      step 137348  OFF  true junction 120.1 C, heatsink 27.2 C, load 64 W
+      step 153732  ON   true junction 28.8 C, heatsink 27.4 C, load 64 W
+      step 156911  OFF  true junction 120.2 C, heatsink 27.5 C, load 64 W
+      step 173295  ON   true junction 29.1 C, heatsink 27.8 C, load 64 W
+      step 176446  OFF  true junction 120.2 C, heatsink 27.9 C, load 64 W
+      step 192830  ON   true junction 29.4 C, heatsink 28.1 C, load 64 W
+      step 195950  OFF  true junction 120.3 C, heatsink 28.2 C, load 64 W
+      step 212334  ON   true junction 29.7 C, heatsink 28.4 C, load 64 W
+      step 215421  OFF  true junction 120.3 C, heatsink 28.5 C, load 64 W
+PASS  29a_review_B  230000 steps  hottest true junction 120.26 C (limit 175)  22 switches as predicted  0 wrong
   29a_review_B_old_limit
       step  16383  ON   true junction 25.0 C, heatsink 25.0 C, load 64 W
       step 200098  OFF  true junction 180.6 C, heatsink 44.2 C, load 64 W
@@ -31,26 +33,30 @@ PASS  29a_review_B  230000 steps  hottest true junction 141.63 C (limit 175)  20
 PASS  29a_review_B_old_limit  230000 steps  hottest true junction 180.57 C (limit 175)  4 switches as predicted  0 wrong
   29b_review_C
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 56 W
-      step  24808  OFF  true junction 138.8 C, heatsink 40.3 C, load 56 W
-      step  41192  ON   true junction 45.8 C, heatsink 40.7 C, load 56 W
-      step  50265  OFF  true junction 143.0 C, heatsink 41.1 C, load 56 W
-      step  66649  ON   true junction 47.0 C, heatsink 41.5 C, load 56 W
-      step  76040  OFF  true junction 144.8 C, heatsink 41.9 C, load 56 W
-      step  92424  ON   true junction 47.9 C, heatsink 42.3 C, load 56 W
-      step 101825  OFF  true junction 145.7 C, heatsink 42.7 C, load 56 W
-      step 118209  ON   true junction 48.7 C, heatsink 43.2 C, load 56 W
-      step 127348  OFF  true junction 145.7 C, heatsink 43.5 C, load 56 W
-      step 143732  ON   true junction 49.4 C, heatsink 43.9 C, load 56 W
-      step 152549  OFF  true junction 145.6 C, heatsink 44.3 C, load 56 W
-      step 168933  ON   true junction 50.1 C, heatsink 44.7 C, load 56 W
-      step 177375  OFF  true junction 145.1 C, heatsink 45.0 C, load 56 W
-      step 193759  ON   true junction 50.7 C, heatsink 45.4 C, load 56 W
-      step 201845  OFF  true junction 144.7 C, heatsink 45.7 C, load 56 W
-      step 218229  ON   true junction 51.3 C, heatsink 46.1 C, load 56 W
-      step 225984  OFF  true junction 144.2 C, heatsink 46.4 C, load 56 W
-      step 242368  ON   true junction 51.8 C, heatsink 46.7 C, load 56 W
-      step 249805  OFF  true junction 143.7 C, heatsink 47.0 C, load 56 W
-PASS  29b_review_C  250000 steps  hottest true junction 145.74 C (limit 175)  20 switches as predicted  0 wrong
+      step  19863  OFF  true junction 114.5 C, heatsink 40.1 C, load 56 W
+      step  36247  ON   true junction 43.2 C, heatsink 40.3 C, load 56 W
+      step  39778  OFF  true junction 116.8 C, heatsink 40.4 C, load 56 W
+      step  56162  ON   true junction 43.7 C, heatsink 40.6 C, load 56 W
+      step  59732  OFF  true junction 117.5 C, heatsink 40.7 C, load 56 W
+      step  76116  ON   true junction 44.0 C, heatsink 40.9 C, load 56 W
+      step  79705  OFF  true junction 118.0 C, heatsink 41.0 C, load 56 W
+      step  96089  ON   true junction 44.3 C, heatsink 41.2 C, load 56 W
+      step  99669  OFF  true junction 118.2 C, heatsink 41.3 C, load 56 W
+      step 116053  ON   true junction 44.7 C, heatsink 41.5 C, load 56 W
+      step 119620  OFF  true junction 118.5 C, heatsink 41.6 C, load 56 W
+      step 136004  ON   true junction 45.0 C, heatsink 41.8 C, load 56 W
+      step 139548  OFF  true junction 118.6 C, heatsink 41.9 C, load 56 W
+      step 155932  ON   true junction 45.2 C, heatsink 42.2 C, load 56 W
+      step 159445  OFF  true junction 118.7 C, heatsink 42.2 C, load 56 W
+      step 175829  ON   true junction 45.5 C, heatsink 42.5 C, load 56 W
+      step 179309  OFF  true junction 118.8 C, heatsink 42.5 C, load 56 W
+      step 195693  ON   true junction 45.8 C, heatsink 42.7 C, load 56 W
+      step 199132  OFF  true junction 118.8 C, heatsink 42.8 C, load 56 W
+      step 215516  ON   true junction 46.1 C, heatsink 43.0 C, load 56 W
+      step 218926  OFF  true junction 118.9 C, heatsink 43.1 C, load 56 W
+      step 235310  ON   true junction 46.3 C, heatsink 43.3 C, load 56 W
+      step 238684  OFF  true junction 118.9 C, heatsink 43.4 C, load 56 W
+PASS  29b_review_C  250000 steps  hottest true junction 118.90 C (limit 175)  24 switches as predicted  0 wrong
   29b_review_C_old_limit
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 56 W
       step 233495  OFF  true junction 179.7 C, heatsink 58.2 C, load 56 W
@@ -58,78 +64,140 @@ PASS  29b_review_C  250000 steps  hottest true junction 145.74 C (limit 175)  20
 PASS  29b_review_C_old_limit  250000 steps  hottest true junction 179.70 C (limit 175)  3 switches as predicted  0 wrong
   29c_review_D
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 77 W
-      step 132072  OFF  true junction 171.4 C, heatsink 56.3 C, load 77 W
-      step 148456  ON   true junction 57.2 C, heatsink 56.7 C, load 77 W
-      step 158614  OFF  true junction 169.8 C, heatsink 57.7 C, load 77 W
-      step 174998  ON   true junction 58.5 C, heatsink 58.0 C, load 77 W
-PASS  29c_review_D  180000 steps  hottest true junction 171.39 C (limit 175)  5 switches as predicted  0 wrong
+      step  25955  OFF  true junction 152.5 C, heatsink 40.9 C, load 77 W
+      step  42339  ON   true junction 41.8 C, heatsink 41.4 C, load 77 W
+      step  51447  OFF  true junction 153.3 C, heatsink 42.3 C, load 77 W
+      step  67831  ON   true junction 43.2 C, heatsink 42.8 C, load 77 W
+      step  76337  OFF  true junction 153.8 C, heatsink 43.5 C, load 77 W
+      step  92721  ON   true junction 44.4 C, heatsink 44.0 C, load 77 W
+      step 100642  OFF  true junction 154.0 C, heatsink 44.7 C, load 77 W
+      step 117026  ON   true junction 45.5 C, heatsink 45.1 C, load 77 W
+      step 124427  OFF  true junction 154.0 C, heatsink 45.7 C, load 77 W
+      step 140811  ON   true junction 46.6 C, heatsink 46.2 C, load 77 W
+      step 147764  OFF  true junction 154.0 C, heatsink 46.7 C, load 77 W
+      step 164148  ON   true junction 47.5 C, heatsink 47.1 C, load 77 W
+      step 170718  OFF  true junction 154.0 C, heatsink 47.6 C, load 77 W
+PASS  29c_review_D  180000 steps  hottest true junction 154.04 C (limit 175)  14 switches as predicted  0 wrong
   29c_review_D_old_limit
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 77 W
       step 168451  OFF  true junction 176.5 C, heatsink 61.5 C, load 77 W
 PASS  29c_review_D_old_limit  180000 steps  hottest true junction 176.52 C (limit 175)  2 switches as predicted  0 wrong
   29d_review_E
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 66 W
-      step  32228  OFF  true junction 159.7 C, heatsink 41.3 C, load 66 W
-      step  48612  ON   true junction 44.4 C, heatsink 41.8 C, load 66 W
-      step 101191  OFF  true junction 168.8 C, heatsink 47.2 C, load 66 W
-      step 117575  ON   true junction 50.5 C, heatsink 47.8 C, load 66 W
-      step 128733  OFF  true junction 162.5 C, heatsink 48.5 C, load 66 W
-      step 145117  ON   true junction 51.5 C, heatsink 49.0 C, load 66 W
-      step 154316  OFF  true junction 159.9 C, heatsink 49.5 C, load 66 W
-      step 170700  ON   true junction 52.3 C, heatsink 50.0 C, load 66 W
-      step 178877  OFF  true junction 158.1 C, heatsink 50.4 C, load 66 W
-PASS  29d_review_E  180000 steps  hottest true junction 168.80 C (limit 175)  10 switches as predicted  0 wrong
+      step  20656  OFF  true junction 130.3 C, heatsink 40.1 C, load 66 W
+      step  37040  ON   true junction 42.1 C, heatsink 40.5 C, load 66 W
+      step  41346  OFF  true junction 131.7 C, heatsink 40.6 C, load 66 W
+      step  57730  ON   true junction 42.6 C, heatsink 41.0 C, load 66 W
+      step  62044  OFF  true junction 132.2 C, heatsink 41.1 C, load 66 W
+      step  78428  ON   true junction 43.1 C, heatsink 41.5 C, load 66 W
+      step  82718  OFF  true junction 132.6 C, heatsink 41.6 C, load 66 W
+      step  99102  ON   true junction 43.6 C, heatsink 42.0 C, load 66 W
+      step 103354  OFF  true junction 132.8 C, heatsink 42.1 C, load 66 W
+      step 119738  ON   true junction 44.0 C, heatsink 42.4 C, load 66 W
+      step 123935  OFF  true junction 132.9 C, heatsink 42.6 C, load 66 W
+      step 140319  ON   true junction 44.5 C, heatsink 42.9 C, load 66 W
+      step 144458  OFF  true junction 133.0 C, heatsink 43.0 C, load 66 W
+      step 160842  ON   true junction 44.9 C, heatsink 43.4 C, load 66 W
+      step 164918  OFF  true junction 133.1 C, heatsink 43.5 C, load 66 W
+PASS  29d_review_E  180000 steps  hottest true junction 133.08 C (limit 175)  16 switches as predicted  0 wrong
   29d_review_E_old_limit
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 66 W
       step 172516  OFF  true junction 178.6 C, heatsink 57.0 C, load 66 W
 PASS  29d_review_E_old_limit  180000 steps  hottest true junction 178.62 C (limit 175)  2 switches as predicted  0 wrong
   29e_review_F
       step  16383  ON   true junction 25.0 C, heatsink 25.0 C, load 62 W
-      step  24953  OFF  true junction 135.0 C, heatsink 25.3 C, load 62 W
-      step  41337  ON   true junction 31.5 C, heatsink 25.8 C, load 62 W
-      step  50565  OFF  true junction 139.6 C, heatsink 26.2 C, load 62 W
-      step  66949  ON   true junction 32.8 C, heatsink 26.7 C, load 62 W
-      step  76530  OFF  true junction 141.7 C, heatsink 27.1 C, load 62 W
-      step  92914  ON   true junction 33.8 C, heatsink 27.6 C, load 62 W
-      step 102466  OFF  true junction 142.6 C, heatsink 28.1 C, load 62 W
-      step 118850  ON   true junction 34.7 C, heatsink 28.6 C, load 62 W
-      step 128169  OFF  true junction 142.8 C, heatsink 29.0 C, load 62 W
-      step 144553  ON   true junction 35.6 C, heatsink 29.4 C, load 62 W
-      step 153482  OFF  true junction 142.4 C, heatsink 29.8 C, load 62 W
-      step 169866  ON   true junction 36.3 C, heatsink 30.3 C, load 62 W
-      step 178411  OFF  true junction 142.0 C, heatsink 30.6 C, load 62 W
-      step 194795  ON   true junction 37.0 C, heatsink 31.1 C, load 62 W
-      step 202964  OFF  true junction 141.4 C, heatsink 31.4 C, load 62 W
-      step 219348  ON   true junction 37.6 C, heatsink 31.9 C, load 62 W
-      step 227180  OFF  true junction 140.9 C, heatsink 32.2 C, load 62 W
-      step 243564  ON   true junction 38.2 C, heatsink 32.6 C, load 62 W
-PASS  29e_review_F  250000 steps  hottest true junction 142.81 C (limit 175)  19 switches as predicted  0 wrong
+      step  20292  OFF  true junction 110.7 C, heatsink 25.1 C, load 62 W
+      step  36676  ON   true junction 28.8 C, heatsink 25.4 C, load 62 W
+      step  40651  OFF  true junction 113.5 C, heatsink 25.4 C, load 62 W
+      step  57035  ON   true junction 29.5 C, heatsink 25.7 C, load 62 W
+      step  61059  OFF  true junction 114.3 C, heatsink 25.8 C, load 62 W
+      step  77443  ON   true junction 29.9 C, heatsink 26.1 C, load 62 W
+      step  81486  OFF  true junction 114.9 C, heatsink 26.2 C, load 62 W
+      step  97870  ON   true junction 30.3 C, heatsink 26.5 C, load 62 W
+      step 101908  OFF  true junction 115.2 C, heatsink 26.6 C, load 62 W
+      step 118292  ON   true junction 30.7 C, heatsink 26.9 C, load 62 W
+      step 122311  OFF  true junction 115.5 C, heatsink 27.0 C, load 62 W
+      step 138695  ON   true junction 31.1 C, heatsink 27.3 C, load 62 W
+      step 142681  OFF  true junction 115.6 C, heatsink 27.4 C, load 62 W
+      step 159065  ON   true junction 31.4 C, heatsink 27.7 C, load 62 W
+      step 163007  OFF  true junction 115.7 C, heatsink 27.8 C, load 62 W
+      step 179391  ON   true junction 31.8 C, heatsink 28.1 C, load 62 W
+      step 183294  OFF  true junction 115.8 C, heatsink 28.1 C, load 62 W
+      step 199678  ON   true junction 32.1 C, heatsink 28.4 C, load 62 W
+      step 203531  OFF  true junction 115.8 C, heatsink 28.5 C, load 62 W
+      step 219915  ON   true junction 32.4 C, heatsink 28.8 C, load 62 W
+      step 223722  OFF  true junction 115.8 C, heatsink 28.9 C, load 62 W
+      step 240106  ON   true junction 32.7 C, heatsink 29.1 C, load 62 W
+      step 243872  OFF  true junction 115.9 C, heatsink 29.2 C, load 62 W
+PASS  29e_review_F  250000 steps  hottest true junction 115.87 C (limit 175)  24 switches as predicted  0 wrong
   29e_review_F_old_limit
       step  16383  ON   true junction 25.0 C, heatsink 25.0 C, load 62 W
       step 243326  OFF  true junction 180.7 C, heatsink 46.0 C, load 62 W
 PASS  29e_review_F_old_limit  250000 steps  hottest true junction 180.71 C (limit 175)  2 switches as predicted  0 wrong
   29f_closest_call
       step  16383  ON   true junction 40.0 C, heatsink 40.0 C, load 46 W
-      step 355571  OFF  true junction 173.5 C, heatsink 73.8 C, load 46 W
-PASS  29f_closest_call  370000 steps  hottest true junction 173.53 C (limit 175)  2 switches as predicted  0 wrong
+      step  29143  OFF  true junction 136.5 C, heatsink 40.9 C, load 46 W
+      step  45527  ON   true junction 43.1 C, heatsink 41.4 C, load 46 W
+      step 137896  OFF  true junction 150.4 C, heatsink 50.8 C, load 46 W
+      step 154280  ON   true junction 53.0 C, heatsink 51.2 C, load 46 W
+      step 163534  OFF  true junction 143.0 C, heatsink 51.7 C, load 46 W
+      step 179918  ON   true junction 53.7 C, heatsink 52.1 C, load 46 W
+      step 187333  OFF  true junction 139.6 C, heatsink 52.4 C, load 46 W
+      step 203717  ON   true junction 54.2 C, heatsink 52.7 C, load 46 W
+      step 210217  OFF  true junction 137.4 C, heatsink 53.0 C, load 46 W
+      step 226601  ON   true junction 54.7 C, heatsink 53.3 C, load 46 W
+      step 232541  OFF  true junction 135.9 C, heatsink 53.5 C, load 46 W
+      step 248925  ON   true junction 55.1 C, heatsink 53.8 C, load 46 W
+      step 254504  OFF  true junction 135.0 C, heatsink 54.0 C, load 46 W
+      step 270888  ON   true junction 55.6 C, heatsink 54.2 C, load 46 W
+      step 276188  OFF  true junction 134.3 C, heatsink 54.4 C, load 46 W
+      step 292572  ON   true junction 55.9 C, heatsink 54.7 C, load 46 W
+      step 297654  OFF  true junction 133.7 C, heatsink 54.8 C, load 46 W
+      step 314038  ON   true junction 56.3 C, heatsink 55.0 C, load 46 W
+      step 318957  OFF  true junction 133.3 C, heatsink 55.2 C, load 46 W
+      step 335341  ON   true junction 56.7 C, heatsink 55.4 C, load 46 W
+      step 340120  OFF  true junction 133.0 C, heatsink 55.6 C, load 46 W
+      step 356504  ON   true junction 57.0 C, heatsink 55.8 C, load 46 W
+      step 361168  OFF  true junction 132.8 C, heatsink 55.9 C, load 46 W
+PASS  29f_closest_call  370000 steps  hottest true junction 150.40 C (limit 175)  24 switches as predicted  0 wrong
   29g_freezing_air
       step  16383  ON   true junction 0.0 C, heatsink 0.0 C, load 59 W
-      step 351446  OFF  true junction 172.7 C, heatsink 43.4 C, load 59 W
-      step 367830  ON   true junction 46.2 C, heatsink 43.7 C, load 59 W
-PASS  29g_freezing_air  370000 steps  hottest true junction 172.65 C (limit 175)  3 switches as predicted  0 wrong
+      step 200662  OFF  true junction 153.7 C, heatsink 24.5 C, load 59 W
+      step 217046  ON   true junction 27.4 C, heatsink 25.0 C, load 59 W
+      step 225789  OFF  true junction 142.7 C, heatsink 25.5 C, load 59 W
+      step 242173  ON   true junction 28.0 C, heatsink 25.9 C, load 59 W
+      step 249129  OFF  true junction 137.6 C, heatsink 26.3 C, load 59 W
+      step 265513  ON   true junction 28.5 C, heatsink 26.6 C, load 59 W
+      step 271611  OFF  true junction 134.5 C, heatsink 26.8 C, load 59 W
+      step 287995  ON   true junction 28.9 C, heatsink 27.1 C, load 59 W
+      step 293588  OFF  true junction 132.5 C, heatsink 27.4 C, load 59 W
+      step 309972  ON   true junction 29.3 C, heatsink 27.6 C, load 59 W
+      step 315219  OFF  true junction 131.1 C, heatsink 27.8 C, load 59 W
+      step 331603  ON   true junction 29.7 C, heatsink 28.0 C, load 59 W
+      step 336614  OFF  true junction 130.1 C, heatsink 28.2 C, load 59 W
+      step 352998  ON   true junction 30.1 C, heatsink 28.4 C, load 59 W
+      step 357834  OFF  true junction 129.4 C, heatsink 28.6 C, load 59 W
+PASS  29g_freezing_air  370000 steps  hottest true junction 153.73 C (limit 175)  16 switches as predicted  0 wrong
   29h_exact_freezing
       step  16383  ON   true junction 0.0 C, heatsink 0.0 C, load 99 W
-      step 157542  OFF  true junction 173.6 C, heatsink 25.6 C, load 99 W
-      step 173926  ON   true junction 26.7 C, heatsink 26.1 C, load 99 W
-PASS  29h_exact_freezing  180000 steps  hottest true junction 173.56 C (limit 175)  3 switches as predicted  0 wrong
+      step  72564  OFF  true junction 157.9 C, heatsink 10.0 C, load 99 W
+      step  88948  ON   true junction 11.2 C, heatsink 10.6 C, load 99 W
+      step  99920  OFF  true junction 157.0 C, heatsink 12.0 C, load 99 W
+      step 116304  ON   true junction 13.1 C, heatsink 12.6 C, load 99 W
+      step 125339  OFF  true junction 156.3 C, heatsink 13.6 C, load 99 W
+      step 141723  ON   true junction 14.7 C, heatsink 14.1 C, load 99 W
+      step 149721  OFF  true junction 155.7 C, heatsink 15.0 C, load 99 W
+      step 166105  ON   true junction 16.0 C, heatsink 15.5 C, load 99 W
+      step 173417  OFF  true junction 155.3 C, heatsink 16.2 C, load 99 W
+PASS  29h_exact_freezing  180000 steps  hottest true junction 157.90 C (limit 175)  10 switches as predicted  0 wrong
   29h_exact_freezing_old_limit
       step  16383  ON   true junction 0.0 C, heatsink 0.0 C, load 99 W
 PASS  29h_exact_freezing_old_limit  180000 steps  hottest true junction 177.60 C (limit 175)  1 switches as predicted  0 wrong
   30_as_built
       step  16383  ON   true junction 81.5 C, heatsink 81.4 C, load 10 W
-      step  17187  OFF  true junction 132.6 C, heatsink 81.4 C, load 100 W
-      step  33572  ON   true junction 81.2 C, heatsink 81.1 C, load 100 W
-      step  33792  OFF  true junction 132.3 C, heatsink 81.1 C, load 100 W
-PASS  30_as_built  36000 steps  hottest true junction 132.66 C (limit 175)  4 switches as predicted  0 wrong
+      step  17071  OFF  true junction 118.5 C, heatsink 81.4 C, load 100 W
+      step  33456  ON   true junction 81.2 C, heatsink 81.1 C, load 100 W
+      step  33557  OFF  true junction 118.1 C, heatsink 81.1 C, load 100 W
+PASS  30_as_built  36000 steps  hottest true junction 118.56 C (limit 175)  4 switches as predicted  0 wrong
 
 RESULT: ALL 15 COLD-START AND AS-BUILT TESTS PASSED

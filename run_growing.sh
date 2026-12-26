@@ -20,6 +20,6 @@ xargs -P 4 -L 1 sh -c './build/v/growing/grow +dir=build/growing +test=$0 $1 > b
   cat $OUT/*.txt | grep -v 'Verilog \$finish'
   echo
   want=$(wc -l < $OUT/jobs.list); passed=$(cat $OUT/*.txt | grep -c "^PASS")
-  if [ "$want" -ge 12 ] && [ "$passed" = "$want" ]; then echo "RESULT: ALL $want SUDDEN-JUMP TESTS PASSED"; else echo "RESULT: ONLY $passed OF $want PASSED"; fi
+  if [ "$want" = 13 ] && [ "$passed" = "$want" ]; then echo "RESULT: ALL $want SUDDEN-JUMP TESTS PASSED"; else echo "RESULT: ONLY $passed OF $want PASSED"; fi
 } 2>&1 | tee results/growing_test_output.txt
 grep -q "^RESULT: ALL" results/growing_test_output.txt
