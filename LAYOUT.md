@@ -65,7 +65,7 @@ All read on 26 December 2026.
 
 | Warning | What it means here |
 |---|---|
-| 1,665 slow edges in the slowest corner, 12 at normal conditions | These wires change more slowly than the gate library advises, nearly all in the slowest corner (1.60 V, 100 °C). The timing numbers above already include it. It isn't an error for Tiny Tapeout, but it isn't perfect either |
+| 1,665 pins with slow edges in the slowest corner, at most 12 at normal conditions | The signals there change more slowly than the gate library advises, nearly all in the slowest corner (1.60 V, 100 °C). The timing numbers above already include it. It isn't an error for Tiny Tapeout, but it isn't perfect either |
 | 2 wires drive more gates than advised (11 and 12, the advice is 10) | The same kind of advice |
 | 8 lint warnings | Different bit widths in a calculation or comparison (6), a few unused bits (1), and one register used both as a reset and as a value (1). I looked at each one. They are on purpose |
 | 14 unconnected pins | The inputs that this chip doesn't use |
