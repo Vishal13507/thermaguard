@@ -10,6 +10,7 @@ ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is ab
 | [**The final comparison**](#the-final-comparison) | Does ThermaGuard beat four other ways to protect a MOSFET? |
 | [The thermal filter](#the-thermal-filter-in-verilog) | Does the temperature estimate do what Python says? |
 | [The model](#the-model) | How the temperature model works, and how it was checked |
+| [**The demo page**](demo/README.md) | Change the power yourself and see what all five methods do |
 | [**LAYOUT.md**](LAYOUT.md) | Does it fit on a real chip, and is it fast enough? |
 | [SPEC_CHIP.md](SPEC_CHIP.md) | What the whole chip must do, with its test list |
 | [SPEC.md](SPEC.md) | What the thermal filter must do |
@@ -383,9 +384,11 @@ python3 break_wrapper.py
 ./run_gates.sh
 ./run_gates_start.sh
 python3 break_gates.py
+./run_demo_tests.sh
+python3 demo/check_in_browser.py
 ```
 
-Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` and `run_chip_tests.sh` a little more, `run_closed_loop.sh` about two, `run_cold_start.sh`, `run_growing.sh` and `cold_start_fix.py` up to five). **`final_compare.py` takes about two hours** and needs a processor with AVX-512, Yosys and Verilator. The scripts after `cd ..` need Icarus Verilog (`apt-get install iverilog`), and `run_cold_start.sh`, `run_growing.sh` and the three gate scripts also need Verilator (and Yosys for the gates) (`apt-get install verilator g++`).
+Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` and `run_chip_tests.sh` a little more, `run_closed_loop.sh` about two, `run_cold_start.sh`, `run_growing.sh` and `cold_start_fix.py` up to five). **`final_compare.py` takes about two hours** and needs a processor with AVX-512, Yosys and Verilator. The scripts after `cd ..` need Icarus Verilog (`apt-get install iverilog`), and `run_cold_start.sh`, `run_growing.sh` and the three gate scripts also need Verilator (and Yosys for the gates) (`apt-get install verilator g++`). `run_demo_tests.sh` takes about six minutes and needs Node.js and what `final_compare.py` needs. `check_in_browser.py` needs `webkit2gtk-driver` and `xvfb`.
 
 | File | What it does |
 |---|---|
@@ -420,6 +423,7 @@ Each one takes about a minute or less on a 4-core computer (`compare_four_repeat
 | `tb/tb_tiny_tapeout.v`, `run_tiny_tapeout.sh`, `break_wrapper.py` | Check the wrapper |
 | `run_gates.sh`, `run_gates_start.sh`, `break_gates.py`, `model/look_inside.py` | Check the finished gates |
 | `run_chip_tests.sh`, `break_chip.py`, `run_closed_loop.sh`, `run_cold_start.sh`, `run_growing.sh` | The same for the whole chip |
+| `demo/`, `model/make_demo.py`, `model/test_demo.py`, `run_demo_tests.sh` | The demo page, the program that builds it, and its checks |
 | `data/` | Points read from the datasheet curve |
 | `results/` | All output tables. `results/without_growing_faults/` has those of the comparison before |
 

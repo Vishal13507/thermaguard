@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThermaGuard demo</title>
+<meta name="claude:search" content="An interactive simulation of a power MOSFET. You change its power with a slider and see when five protection methods switch it off, and whether each one was right, too late or a false shutdown. A temperature curve sits above five time bars. Also known as the ThermaGuard demo or MOSFET protection simulator.">
+<style>
+:root{color-scheme:light;--bg:#d5dbe0;--panel:#ffffff;--ink:#111417;--soft:#4d565e;--line:#c3cad0;--on:#257de0;--sensor:#8a5a00;--red:#c9201a;--good:#006c10;--warn:#8f5200;--key:#111417;--keytext:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16191c;--panel:#20252a;--ink:#eef1f3;--soft:#a9b3bb;--line:#3a4249;--on:#338ced;--sensor:#d9a441;--red:#ff6a62;--good:#3fce55;--warn:#f6b73c;--key:#eef1f3;--keytext:#111417}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16191c;--panel:#20252a;--ink:#eef1f3;--soft:#a9b3bb;--line:#3a4249;--on:#338ced;--sensor:#d9a441;--red:#ff6a62;--good:#3fce55;--warn:#f6b73c;--key:#eef1f3;--keytext:#111417}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+.sim{color:var(--soft)}
+section,.box{background:var(--panel);border-radius:10px;padding:16px;margin-top:14px}
+.two{display:grid;gap:14px;margin-top:14px;align-items:start}
+.two>.box{margin:0}
+@media(min-width:900px){.two{grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px}.two>.main{padding-bottom:0;border-radius:10px 10px 0 0}.two>.opts{padding-top:0;border-radius:0 0 10px 10px}.two>.out{grid-area:1/2/3/3}}
+@media(max-width:899px){.two>.main{position:sticky;top:0;z-index:2;padding:10px 16px 4px;box-shadow:0 2px 8px #0003}.main label{float:right;margin:14px 0 0}.main .watts{font-size:44px}.main .slide{margin:2px 0 0}}
+.watts{font-size:64px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.watts small{font-size:24px;font-weight:600;letter-spacing:0}
+.slide{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:8px 0 14px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--on)}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend,label{font-weight:600;padding:0;margin-bottom:6px;display:block}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pick button[aria-pressed=true]{background:var(--key);color:var(--keytext);border-color:var(--key)}
+.try{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.try button{background:var(--panel);border-color:transparent;padding:6px 14px}
+.try button[aria-pressed=true]{outline:2px solid var(--on)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+summary::after{content:"+";margin-left:auto;font-size:22px;padding:0 6px}details[open] summary::after{content:"−"}
+details label{margin-top:8px}
+select{width:100%;padding:0 10px;font-size:16px;background:var(--panel)}
+.say{font-size:20px;line-height:1.3;font-weight:650;margin:0 0 4px}
+.say b{color:var(--red)}.say i{color:var(--good);font-style:normal}
+.hint{color:var(--soft)}
+.plot{position:relative}
+svg{display:block;width:100%;height:230px;touch-action:pan-y}
+svg text{fill:var(--soft);font-size:13px;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lanes{position:relative;padding-top:4px}
+.lane{padding:8px 0 10px;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;align-items:baseline}
+.head strong{font-size:17px}
+.v{font-weight:650}.v.good{color:var(--good)}.v.bad{color:var(--red)}.v.warn{color:var(--warn)}
+.set{color:var(--soft);font-size:14px;line-height:1.35}
+.bar{position:relative;height:12px;margin-top:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar span{position:absolute;inset:0 auto 0 0;background:var(--on)}
+.bar em{position:absolute;inset:0 0 0 auto;background:repeating-linear-gradient(45deg,var(--red) 0 5px,transparent 5px 9px)}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--soft);font-size:14px;margin-top:8px}
+.keys span::before{content:"";display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;background:var(--c)}
+.curves span::before{height:4px;margin-bottom:4px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--key);color:var(--keytext);font-size:13px;line-height:1.35;padding:5px 8px;border-radius:6px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:14px;line-height:1.25;color:var(--soft);border:0;vertical-align:bottom}
+tr.us td{font-weight:700}
+ul{margin:0;padding-left:20px}li{margin:4px 0;max-width:68ch}
+@media(max-width:600px){table{font-size:15px}}
+@media(max-width:350px){table{font-size:13px}thead th{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Change the power. Who switches off?</h1>
+<p class="sim"><strong>This is a simulation.</strong> No real chip or board exists. A MOSFET runs at 10 W, then its power jumps. Its maker allows at most 175 °C inside. Five methods try to switch it off in time, but not without a reason.</p>
+
+<div class="try" id="tries" role="group" aria-label="Examples"></div>
+
+<div class="two">
+<div class="box main">
+  <label for="power">Power after the jump</label>
+  <div class="watts"><output id="shown" for="power">100</output> <small>W</small></div>
+  <div class="slide"><button id="less" aria-label="1 watt less">−</button><input id="power" type="range" min="10" max="300" step="1" value="100"><button id="more" aria-label="1 watt more">+</button></div>
+</div>
+<div class="box opts">
+  <fieldset><legend>How long?</legend><div class="pick" id="times"></div></fieldset>
+  <details><summary>More options</summary>
+    <label for="start">Before the jump</label><select id="start"><option value="warm">Warm: 10 W for a long time</option><option value="cold">Cold: just switched on</option></select>
+    <label for="air">Air</label><select id="air"><option value="0">0 °C</option><option value="20">20 °C</option><option value="40">40 °C</option></select>
+    <label for="board">Board</label><select id="board"><option value="average">Average</option><option value="hot">Gets hotter than the chip thinks</option><option value="cool">Stays cooler than the chip thinks</option></select>
+    <label for="settings">Settings of all five methods</label><select id="settings"><option value="any">Safe for any board</option><option value="exact">Only for the average board</option></select>
+  </details>
+</div>
+<div class="box out">
+  <p class="say" id="say" aria-live="polite"></p>
+  <p class="hint" id="hint"></p>
+  <div class="keys curves"><span style="--c:var(--ink)">inside the MOSFET, if nothing switches off</span><span style="--c:var(--sensor)">heatsink sensor</span></div>
+  <div class="plot" id="plot"><svg id="svg" role="img" aria-label="Temperature over time if nothing switches off"></svg><div class="tip" id="tip" hidden></div></div>
+  <div class="lanes" id="lanes"></div>
+  <div class="keys"><span style="--c:var(--on)">MOSFET still on</span><span style="--c:var(--line)">switched off, or nothing left to do</span><span style="--c:var(--red)">too hot</span></div>
+</div>
+</div>
+
+<section>
+  <h2>One load proves little. This is the score on 2,000 boards</h2>
+  <table><thead><tr><th>Method</th><th>Faults missed</th><th>Sudden jumps missed</th><th>Safe bursts shut down</th></tr></thead><tbody id="score"></tbody></table>
+  <p class="sim" style="margin-top:10px">Lower is better. Settings: "safe for any board". ThermaGuard is best of the methods that miss nothing. But it still shuts down almost 3 in 10 safe bursts, and 93% of the safe 25 and 30 W loads that never end.</p>
+</section>
+
+<section>
+  <h2>Where ThermaGuard isn't the best</h2>
+  <ul>
+    <li><strong>Speed:</strong> a fixed limit switches off at once. ThermaGuard waits until it gets hot.</li>
+    <li><strong>Small circuits:</strong> if the power can't go above 40 W, a delayed limit with an alarm is nearly as good and much simpler.</li>
+    <li><strong>Long loads:</strong> it is careful with loads that last, and often stops safe ones.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What this page doesn't show</h2>
+  <ul>
+    <li>Switching on again. It shows only the first switch-off.</li>
+    <li>A slow fault that suddenly jumps higher. The table has those.</li>
+    <li>Noise, lost messages, or a real MOSFET. All boards are the same kind of circuit as ThermaGuard's own model, which helps it.</li>
+    <li>The Verilog chip reacts up to about 0.3 ms later than this page says. So "in time" here means at least 0.3 ms before 175 °C, for all five.</li>
+  </ul>
+  <p class="sim" style="margin-top:10px">MOSFET: Vishay IRFZ44 on a Wakefield 647 heatsink. AI helped to build ThermaGuard and this page.</p>
+</section>
+</main>
+<script>
+{
+/*ENGINE*/
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const TIMES = [[.001, "1 ms"], [.01, "10 ms"], [.1, "0.1 s"], [1, "1 s"], [10, "10 s"], [0, "For good"]];
+const TRIES = [
+  ["Big fault", {watts: 100, seconds: 0}, "The alarm sits on the heatsink, and the heatsink warms up slowly. So it is far too late."],
+  ["Short safe burst", {watts: 50, seconds: .01}, "The three power limits only see watts, so they switch off for nothing. ThermaGuard works out that it stays cool."],
+  ["ThermaGuard is wrong", {watts: 40, seconds: 1}, "This burst is safe, and ThermaGuard stops it anyway. Its settings are careful enough for the worst board. Here only the slow alarm is right."],
+  ["All five are wrong", {watts: 25, seconds: 0}, "This load could go on forever, but every method stops it. That is the price for never missing a fault."],
+  ["Small fault", {watts: 40, seconds: 0}, "It heats up so slowly that even the simple alarm is in time. A circuit that can't go above 40 W doesn't need ThermaGuard."]];
+const METHODS = [
+  ["guard", "ThermaGuard", s => `Calculated inside temperature${s.margin ? " with a safety margin" : ""}: ${s.limit} °C`],
+  ["alarm", "Outside alarm", s => `Heatsink sensor: ${s.temp} °C`],
+  ["fixed", "Fixed limit", s => `Power: ${s.watts} W, at once`],
+  ["delayed", "Delayed limit", s => `Power: ${s.watts} W for ${+(s.delay * 1e3).toFixed(1)} ms`],
+  ["both", "Delayed + alarm", s => `Power: ${s.watts} W for ${+(s.delay * 1e3).toFixed(1)} ms, or sensor: ${s.temp} °C`]];
+const START = {watts: 100, seconds: 0, cold: false, air: 20, board: "average", settings: "any"};
+let now = {...START}, seenRun = null, axis = null;
+
+const two = x => x >= 100 ? Math.round(x) : +x.toPrecision(2);
+const time = t => t < 1e-3 ? `${+(t * 1e3).toPrecision(1)} ms` : t < .9995 ? `${two(t * 1e3)} ms` : t < 99.5 ? `${two(t)} s` : `${two(t / 60)} min`;
+const deg = t => `${Math.round(t)} °C`;
+
+// ---- the time axis: every step to the right is 10 times longer
+const LOW = 3e-5;
+const place = t => Math.max(0, Math.min(1, Math.log(Math.max(t, LOW) / LOW) / Math.log(axis / LOW)));
+
+function verdict(r, m) {
+  const t = r.off[m], when = t === 0 ? "at once" : `after ${time(t)}`;
+  if (r.fault) return r.inTime[m] ? ["good", `✓ Saved it, off ${when}`] : ["bad", t < Infinity ? `✗ Too late, off ${when}` : "✗ Too late"];
+  return t < Infinity ? ["warn", `! False shutdown ${when}`] : ["good", "✓ Left it on, right"];
+}
+
+function draw() {
+  const r = seenRun, w = $("svg").clientWidth, h = 230, base = h - 24, top = 200;
+  if (!w) return;
+  const y = c => base - Math.max(0, Math.min(c, top)) / top * (base - 6), x = t => place(t) * w;
+  const stop = Math.min(r.burns, r.end), points = f => { let s = ""; for (let i = 0; i <= 240; i++) { const t = LOW * (stop / LOW) ** (i / 240); s += `${i ? "L" : "M"}${x(t).toFixed(1)} ${y(r.value(f, t)).toFixed(1)}`; } return s; };
+  let s = "";
+  for (const c of [50, 100, 150]) s += `<line x1="0" x2="${w}" y1="${y(c)}" y2="${y(c)}" stroke="var(--line)"/><text x="${w}" text-anchor="end" y="${y(c) - 4}">${c} °C</text>`;
+  s += `<line x1="0" x2="${w}" y1="${y(175)}" y2="${y(175)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/><text x="${w}" text-anchor="end" y="${y(175) - 5}" style="fill:var(--red)">175 °C: the limit</text>`;
+  const marks = [[1e-4, "0.1 ms"], [1e-3, "1 ms"], [1e-2, "10 ms"], [.1, "0.1 s"], [1, "1 s"], [10, "10 s"], [100, "100 s"], [1000, "17 min"]];
+  let last = -99;
+  for (const [t, name] of marks) if (t < axis * .7 && x(t) - last > 58) { last = x(t); s += `<line x1="${x(t)}" x2="${x(t)}" y1="${base}" y2="${base + 5}" stroke="var(--soft)"/><text x="${x(t)}" y="${h - 4}" text-anchor="middle">${name}</text>`; }
+  s += `<path d="${points("sensor")}" fill="none" stroke="var(--sensor)" stroke-width="2"/><path d="${points("junction")}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  if (r.fault) s += `<circle cx="${x(r.burns)}" cy="${y(175)}" r="6" fill="var(--red)" stroke="var(--panel)" stroke-width="2"/>`;
+  $("svg").innerHTML = s;
+}
+
+function show() {
+  const r = seenRun = simulate(D, now), set = D.settings[now.settings]; axis = r.end;
+  $("shown").textContent = now.watts; $("power").value = now.watts;
+  $("start").value = now.cold ? "cold" : "warm"; $("air").value = now.air; $("board").value = now.board; $("settings").value = now.settings;
+  for (const b of $("times").children) b.setAttribute("aria-pressed", +b.dataset.s === now.seconds);
+  let hottest = -99; for (let i = 0; i <= 400; i++) hottest = Math.max(hottest, r.value("junction", LOW * (r.end / LOW) ** (i / 400)));
+  if (now.seconds) hottest = Math.max(hottest, r.value("junction", now.seconds * (1 - 1e-9)));
+  $("say").innerHTML = r.fault ? `<b>Dangerous.</b> It passes 175 °C after ${time(r.burns)} if nothing switches off.` : `<i>Safe.</i> It never gets hotter than ${deg(hottest)}, so nothing should switch off.`;
+  const k = TRIES.findIndex(([, c]) => Object.entries({...START, ...c}).every(([q, v]) => now[q] === v));
+  [...$("tries").children].forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+  $("hint").textContent = k >= 0 ? TRIES[k][2] : "Move the slider, or tap an example above.";
+  $("lanes").innerHTML = METHODS.map(([m, name, text]) => {
+    const [kind, words] = verdict(r, m), t = r.off[m], on = r.fault ? Math.min(t, r.burns) : Math.min(t, r.end);
+    return `<div class="lane" data-m="${m}"><div class="head"><strong>${name}</strong><span class="v ${kind}">${words}</span></div><div class="set">${text(set[m])}${r.inTime[m] || !r.fault && t < Infinity ? `. It was ${deg(r.value("junction", t))} inside` : ""}</div>`
+      + `<div class="bar"><span style="width:${Math.max(place(on) * 100, .8)}%"></span>${r.fault && !r.inTime[m] ? `<em style="width:${(1 - place(r.burns)) * 100}%"></em>` : ""}</div></div>`;
+  }).join("");
+  draw();
+}
+
+$("times").innerHTML = TIMES.map(([s, name]) => `<button type="button" data-s="${s}">${name}</button>`).join("");
+$("tries").innerHTML = TRIES.map(([name]) => `<button type="button">${name}</button>`).join("");
+$("score").innerHTML = METHODS.map(([m, name]) => `<tr${m === "guard" ? ' class="us"' : ""}><td>${name}</td><td>${D.score.missed[m]}</td><td>${D.score.jumps[m]}</td><td>${D.score.false[m]}</td></tr>`).join("");
+const change = c => { now = {...now, ...c}; now.watts = Math.max(10, Math.min(300, now.watts)); show(); };
+$("times").onclick = e => { const b = e.target.closest("button"); if (b) change({seconds: +b.dataset.s}); };
+$("tries").onclick = e => { const i = [...$("tries").children].indexOf(e.target.closest("button")); if (i >= 0) change({...START, ...TRIES[i][1]}); };
+$("power").oninput = e => change({watts: +e.target.value});
+$("less").onclick = () => change({watts: now.watts - 1});
+$("more").onclick = () => change({watts: now.watts + 1});
+$("start").onchange = e => change({cold: e.target.value === "cold"});
+$("air").onchange = e => change({air: +e.target.value});
+$("board").onchange = e => change({board: e.target.value});
+$("settings").onchange = e => change({settings: e.target.value});
+const point = e => {
+  const box = $("svg").getBoundingClientRect(), q = (e.clientX - box.left) / box.width, t = LOW * (axis / LOW) ** Math.max(0, Math.min(1, q));
+  if (t > Math.min(seenRun.burns, seenRun.end)) { $("tip").hidden = true; return; }
+  $("tip").hidden = false; $("tip").textContent = `${time(t)}: inside ${deg(seenRun.value("junction", t))}, sensor ${deg(seenRun.value("sensor", t))}`;
+  $("tip").style.left = `${Math.max(0, Math.min(box.width - $("tip").offsetWidth, q * box.width - $("tip").offsetWidth / 2))}px`;
+};
+$("svg").onpointermove = point; $("svg").onpointerdown = point; $("svg").onpointerleave = () => { $("tip").hidden = true; };
+const watcher = new ResizeObserver(() => { if (seenRun) draw(); }); watcher.observe($("svg"));
+// a new version of the page keeps what you had chosen
+const hot = window.claude?.hot; hot?.snapshot(() => now);
+const begin = d => { if (d && d.watts) now = {...START, ...d}; show(); };
+hot?.ready ? hot.ready(begin) : begin();
+}
+</script>
+</body>
+</html>

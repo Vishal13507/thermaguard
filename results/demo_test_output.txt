@@ -1,0 +1,32 @@
+demo/thermaguard_demo.html: 25 KB
+Page against the Python model: 62,856 cases, everything that the page can show
+  Dangerous or safe: 0 differences (31,376 dangerous)
+  Largest difference in the moment of 175 C: 0.0000000%
+  Which methods switch off in time: ThermaGuard 0, alarm 0, fixed 0, delayed 0, delayed + alarm 0 differences
+  5,284 moments put back into the model: at most 0.000000 C away from the limit
+  PASS
+  demo: 954 runs, 22877324 steps of 100 us, 6863197200 clocks (farm)
+Page against the real Verilog: 954 cases, 356 of them right at the edge between on and off
+  Same decision: 953 of 954. Where it differs, ThermaGuard's highest value is at most 0.015 C away from its limit
+  Dangerous loads that the chip lets through with the settings for any board: 0 of 139
+  The same with the settings for the average board: 0 of 53 on the average board, 100 of 100 on the hot board, 0 of 41 on the cool board
+  Loads stopped within 0.1 s: the chip is 0.14 ms later than the page says in the middle case, 99% are between -0.06 and 0.29 ms, all between -0.11 and 0.51 ms
+  PASS
+  noticed  margin / 8  ->  margin / 4
+  noticed  p.sensor(t), 0)  ->  p.junction(t), 0)
+  noticed  + b.error  ->  (nothing)
+  noticed  LATE = 0.3e-3  ->  LATE = 0
+  noticed  T_MAX = 175  ->  T_MAX = 170
+  noticed  HEALTHY = 10  ->  HEALTHY = 0
+  noticed  REST = 60  ->  REST = 0.001
+  noticed  * b.gain + b.offset  ->  (nothing)
+  noticed  [HEALTHY, REST]  ->  [0, REST]
+  noticed  b.ca[k] * what.air  ->  b.ca[k] * 20
+  noticed  b.Za[k] * what.air  ->  b.Za[k] * 20
+  noticed  first("sensor", set.both.temp)  ->  Infinity
+  noticed  r.delay <= what.seconds  ->  0 <= what.seconds
+  noticed  burns - LATE  ->  burns + LATE
+  noticed  i < 500  ->  i < 400
+  noticed  first("sensor", set.alarm.temp)  ->  first("junction", set.alarm.temp)
+  noticed  t0 += dur  ->  t0 += 0
+17 of 17 bugs noticed

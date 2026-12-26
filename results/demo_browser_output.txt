@@ -1,0 +1,26 @@
+WebKitGTK 2.52.6
+  PASS  320 pixels wide: nothing sticks out, 5 methods, 2 curves, every control at least 44 pixels high
+  PASS  360 pixels wide: nothing sticks out, 5 methods, 2 curves, every control at least 44 pixels high
+  PASS  390 pixels wide: nothing sticks out, 5 methods, 2 curves, every control at least 44 pixels high
+  PASS  768 pixels wide: nothing sticks out, 5 methods, 2 curves, every control at least 44 pixels high
+  PASS  1280 pixels wide: nothing sticks out, 5 methods, 2 curves, every control at least 44 pixels high
+  100 W: Dangerous. It passes 175 °C after 243 ms if nothing switches off. guard ✓ Saved it, off after 11 ms; alarm ✗ Too late, off after 23 s; fixed ✓ Saved it, off at once; delayed ✓ Saved it, off after 0.6 ms; both ✓ Saved it, off after 0.1 ms
+  PASS  example 'Big fault': 100 W: Dangerous. It passes 175 °C after 243 ms if nothing switches off. guard ✓ Saved it, off after 11 ms; alarm ✗ Too late, off after 23 s; fixed ✓ Saved it, off at once; delayed ✓ Saved it, off after 0.6 ms; both ✓ Saved it, off after 0.1 ms
+  PASS  example 'Short safe burst': 50 W: Safe. It never gets hotter than 91 °C, so nothing should switch off. guard ✓ Left it on, right; alarm ✓ Left it on, right; fixed ! False shutdown at once; delayed ! False shutdown after 0.6 ms; both ! False shutdown after 0.1 ms
+  PASS  example 'ThermaGuard is wrong': 40 W: Safe. It never gets hotter than 121 °C, so nothing should switch off. guard ! False shutdown after 281 ms; alarm ✓ Left it on, right; fixed ! False shutdown at once; delayed ! False shutdown after 0.6 ms; both ! False shutdown after 0.1 ms
+  PASS  example 'All five are wrong': 25 W: Safe. It never gets hotter than 162 °C, so nothing should switch off. guard ! False shutdown after 83 s; alarm ! False shutdown after 2.4 min; fixed ! False shutdown at once; delayed ! False shutdown after 0.6 ms; both ! False shutdown after 0.1 ms
+  PASS  example 'Small fault': 40 W: Dangerous. It passes 175 °C after 2 min if nothing switches off. guard ✓ Saved it, off after 281 ms; alarm ✓ Saved it, off after 63 s; fixed ✓ Saved it, off at once; delayed ✓ Saved it, off after 0.6 ms; both ✓ Saved it, off after 0.1 ms
+  PASS  the page shows a safe burst that ThermaGuard stops
+  PASS  back to the first example gives the first answer
+  PASS  + adds 1 W
+  PASS  - takes 1 W away
+  PASS  the slider moves with the arrow keys
+  PASS  102 W for good is dangerous, for 1 ms it is safe
+  PASS  option 'air' changes the answer
+  PASS  option 'start' changes the answer
+  PASS  option 'board' changes the answer
+  PASS  option 'settings' changes the answer
+  PASS  light colours: rgb(17, 20, 23) on rgb(213, 219, 224)
+  PASS  dark colours: rgb(238, 241, 243) on rgb(22, 25, 28)
+  PASS  the file loads nothing from anywhere else
+ALL PASS
