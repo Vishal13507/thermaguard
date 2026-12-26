@@ -27,7 +27,7 @@ module tb_tiny_tapeout;
 
     reg [8*200-1:0] dir; reg [8*64-1:0] name; reg [8*280-1:0] path;
     integer f_plan, f_frames, f_flips, f_pins, got, i, w, half, lead, bits, k, checks, next_pins, steps = 0;
-    integer wrong = 0, sent = 0, offs = 0, ons = 0, refused = 0, resets = 0, judged = 0, most = 2147483647;
+    integer wrong = 0, sent = 0, promised, skip, offs = 0, ons = 0, refused = 0, resets = 0, judged = 0, most = 2147483647;
     reg [63:0] t0, t1; reg [127:0] value; reg [4:0] want, coming; reg judge, more, go = 0, was_on = 0, was_bad = 0;
 
     initial begin
@@ -46,7 +46,7 @@ module tb_tiny_tapeout;
     initial begin
         wait (go);
         while ($fscanf(f_flips, "%d %d", t1, w) == 2) begin
-            #(t1 - $time) flip[w] = ~flip[w];
+            #(t1 - $time) flip = flip ^ (4'b0001 << w);   // the simulator Verilator 5.020 loses flip[w] = ~flip[w]
             if (w == 3) resets = resets + 1;
         end
     end
@@ -61,7 +61,8 @@ module tb_tiny_tapeout;
         $sformat(path, "%0s/%0s/toggles.txt", dir, name); f_flips  = $fopen(path, "r");
         $sformat(path, "%0s/%0s/pins.txt", dir, name);    f_pins   = $fopen(path, "r");
         if (f_plan == 0 || f_frames == 0 || f_flips == 0 || f_pins == 0) begin $display("FAIL  %0s: files are missing", name); $finish(0); end
-        got = $fscanf(f_plan, "%d", checks); if (checks > most) checks = most;
+        got = $fscanf(f_plan, "%d %d %d %d %d %d %d %d", checks, skip, skip, skip, skip, skip, skip, promised);
+        if (checks > most) checks = most;
         more = $fscanf(f_pins, "%d %b", next_pins, coming) == 2; want = 5'b00100; go = 1;
         for (k = 0; k <= checks; k = k + 1) begin
             @(negedge clk);
@@ -83,6 +84,10 @@ module tb_tiny_tapeout;
             noise = {noise[30:0], noise[31] ^ noise[21] ^ noise[1] ^ noise[0]};
         end
         if (judge && (more || judged == 0 || ons == 0 || offs == 0)) begin wrong = wrong + 1; $display("      WRONG: not everything that was expected happened"); end
+        // Two sleeping chips agree as well. So the chip alone must have worked through its steps and seen the bad messages.
+        if (steps < checks / 1000 * 9 / 10 || (checks < most && refused != promised)) begin
+            wrong = wrong + 1; $display("      WRONG: %0d steps and %0d refused messages, but %0d were promised", steps, refused, promised);
+        end
         if (sent == 0) begin wrong = wrong + 1; $display("      WRONG: no message was sent"); end
         $display("%0s  %-20s %9d clocks %6d steps %5d messages %4d reset edges %3d on %3d off %4d refused  %0d wrong%0s",
                  wrong == 0 ? "PASS" : "FAIL", name, checks + 1, steps, sent, resets, ons, offs, refused, wrong, judge ? "  (also against Python)" : "");

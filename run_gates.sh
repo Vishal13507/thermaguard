@@ -12,7 +12,7 @@ TESTS="${TESTS:-01_real_numbers 02_safe_bursts 09_lengths 12_edges 13_around_a_t
 mkdir -p "$OUT/out"; rm -f "$OUT"/out/*
 [ -f build/chip/32_rise_details/plan.txt ] || python3 model/make_chip_vectors.py build/chip > /dev/null || exit 1
 yosys -q -p "read_verilog layout/cells.v $NET; hierarchy -check -top tt_um_vishal13507_thermaguard; proc; flatten; opt_clean; write_verilog -noattr $OUT/flat.v" || exit 1
-verilator --binary --timing -O3 -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD --top-module tb_tiny_tapeout -Mdir "$OUT/v" -o gates \
+verilator --binary --timing -O3 --x-initial unique -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD --top-module tb_tiny_tapeout -Mdir "$OUT/v" -o gates \
   "$OUT/flat.v" rtl/*.v tb/tb_tiny_tapeout.v > "$OUT/v.log" 2>&1 || { tail -5 "$OUT/v.log"; exit 1; }
 {
   echo "\$ ./run_gates.sh"

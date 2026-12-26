@@ -24,12 +24,13 @@ jobs:
           gh run download "$RUN" -D /tmp/run
           cd /tmp/run; find . -type f | head -400; du -sh *
           W=GDS_logs/runs/wokwi; O=$GITHUB_WORKSPACE/layout
+          rm -f $O/timing_* $O/limits_*
           cp $W/final/nl/*.v              $O/gates.v
           cp $W/final/metrics.json        $O/metrics.json
           cp $W/*-openroad-stapostpnr/summary.rpt $O/timing_summary.txt
           for c in max_ss_100C_1v60 nom_tt_025C_1v80 min_ff_n40C_1v95; do
             for r in max min; do head -120 $W/*-openroad-stapostpnr/$c/$r.rpt > $O/timing_${c}_$r.txt; done
-            head -150 $W/*-openroad-stapostpnr/$c/checks.rpt > $O/timing_${c}_checks.txt
+            grep -A25 '^max slew\|^max fanout\|^max cap' $W/*-openroad-stapostpnr/$c/checks.rpt | head -90 > $O/limits_$c.txt || true
           done
           cp $W/*-verilator-lint/verilator-lint.log $O/lint.txt
           cp gds_render/gds_render.png    $O/layout.png

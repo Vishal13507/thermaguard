@@ -117,6 +117,18 @@ module thermal_filter (
             t_junction <= 16'sd0;
             out_valid  <= 1'b0;
             clipped    <= 1'b0;
+            // Nothing below is needed for a right answer: each of these is written before it is used.
+            // But a real flip-flop wakes up as 0 or 1 at random, and a simulation of the finished gates
+            // can't work with "unknown". So the reset makes everything known (BUGS.md, 34).
+            power_q    <= 16'd0;
+            sink_q     <= 13'sd0;
+            sum        <= 34'sd0;
+            from_power <= 34'sd0;
+            from_sink  <= 34'sd0;
+            state[0]   <= 34'sd0;
+            state[1]   <= 34'sd0;
+            state[2]   <= 34'sd0;
+            state[3]   <= 34'sd0;
         end else begin
             out_valid <= 1'b0;               // high for one clock only
             case (step)
