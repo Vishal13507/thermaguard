@@ -1,0 +1,43 @@
+errors,settings,check,value
+full,with,runs on the Verilog,16000
+full,with,steps played,332024813
+full,with,Verilog and formula disagree,0
+full,with,of these: farthest from 175 C by the formula,-
+full,with,worst-moment runs in which the chip switched off before the jump,10
+full,with,"junction when switched off after the jump, highest, C",159.13
+full,with,"Verilog minus formula, junction at switch-off after the jump, C, lowest and highest",-10.97 to 4.05
+full,without,runs on the Verilog,16000
+full,without,steps played,386832583
+full,without,Verilog and formula disagree,0
+full,without,of these: farthest from 175 C by the formula,-
+full,without,worst-moment runs in which the chip switched off before the jump,18
+full,without,"junction when switched off after the jump, highest, C",179.26
+full,without,"Verilog minus formula, junction at switch-off after the jump, C, lowest and highest",-14.55 to 3.90
+half,with,runs on the Verilog,16000
+half,with,steps played,423530387
+half,with,Verilog and formula disagree,0
+half,with,of these: farthest from 175 C by the formula,-
+half,with,worst-moment runs in which the chip switched off before the jump,1
+half,with,"junction when switched off after the jump, highest, C",168.27
+half,with,"Verilog minus formula, junction at switch-off after the jump, C, lowest and highest",-6.50 to 4.65
+half,without,runs on the Verilog,16000
+half,without,steps played,532906096
+half,without,Verilog and formula disagree,6
+half,without,of these: farthest from 175 C by the formula,9.89
+half,without,worst-moment runs in which the chip switched off before the jump,1
+half,without,"junction when switched off after the jump, highest, C",179.62
+half,without,"Verilog minus formula, junction at switch-off after the jump, C, lowest and highest",-6.27 to 3.60
+exact,with,runs on the Verilog,16000
+exact,with,steps played,615735836
+exact,with,Verilog and formula disagree,0
+exact,with,of these: farthest from 175 C by the formula,-
+exact,with,worst-moment runs in which the chip switched off before the jump,0
+exact,with,"junction when switched off after the jump, highest, C",173.97
+exact,with,"Verilog minus formula, junction at switch-off after the jump, C, lowest and highest",-2.85 to 3.43
+exact,without,runs on the Verilog,16000
+exact,without,steps played,742428528
+exact,without,Verilog and formula disagree,61
+exact,without,of these: farthest from 175 C by the formula,9.61
+exact,without,worst-moment runs in which the chip switched off before the jump,0
+exact,without,"junction when switched off after the jump, highest, C",180.08
+exact,without,"Verilog minus formula, junction at switch-off after the jump, C, lowest and highest",-1.54 to 3.41

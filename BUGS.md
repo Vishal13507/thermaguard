@@ -38,6 +38,7 @@ Real problems met while building, with the cause and the fix.
 | 30 | A slow fault that suddenly grows overheats the MOSFET (second review 1, serious) | Fixed |
 | 31 | README claimed too much about slipped messages (second review 2) | Fixed |
 | 32 | Two small planted bugs passed all 23 chip tests (second review 3) | Fixed |
+| 33 | Power limits were never tried with a load just below them | Fixed |
 
 **Bugs 20 to 27 were found by an independent reviewer** who didn't write the code. In the Verilog, 24 and 25 were small mistakes and 22 was a weak message format. The serious one, 20, was not a coding mistake: the Verilog did what the spec said, but the spec's number was wrong.
 
@@ -250,3 +251,9 @@ Real problems met while building, with the cause and the fix.
 - **The first:** the rise is taken from the heatsink reading that the filter used, not from the newest one. That only matters when a reading arrives in the 14 clocks between a step and its decision.
 - **The second:** the rise loses its lowest bit. That only matters within 15/512 °C of the limit.
 - **Fix:** test 32 sends readings on every clock around the decision, and puts the limit where only the last bit decides. It catches both. Both are in `break_chip.py` now.
+
+## 33. Power limits were never tried with a load just below them
+
+- **Seen:** while scoring the growing faults. The fixed limit of 20.25 W should have been safe, but 13 of 2,000 boards could still overheat.
+- **Cause:** my list of lasting loads starts at 22 W. On a board with a low power reading, 21.7 W still reads as less than 20.25 W. So the limit never trips, and on the worst boards 21.7 W is already too much. The old delayed limit has the same gap. So the last comparison was a little too kind to both.
+- **Fix:** the watts must now also be safe for a load just below them, for as long as it likes. The fixed limit went from 20.25 to 18.25 W. The delayed ones were already tuned with that check in this round. ThermaGuard doesn't look at watts alone, and its search went down to 12 W.

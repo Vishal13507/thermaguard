@@ -99,8 +99,8 @@ class Growing:
 def verilog(name, g, q, th):
     """Plays every run on the Verilog. -> its answers"""
     d, DT = g.d, fc.DT; jump = np.maximum(np.ceil(q["t"] / DT), 1).astype(int); alone = q["alone"]
-    first_off = np.isfinite(alone) & (alone < q["t"] - 5) & ~d["worst"]
-    begin = np.where(first_off, np.where(first_off, alone, 0) - 1, q["t"]); end = np.where(first_off, np.where(first_off, alone, 0) + fc.WINDOW, jump * DT + np.minimum(q["h"], 1e3) + 1)
+    first_off = np.isfinite(alone) & (alone < q["t"] - 1) & ~d["worst"]    # it should switch off long before the jump
+    begin = np.where(first_off, np.where(first_off, alone, 0), np.minimum(alone, q["t"])); end = np.where(first_off, np.where(first_off, alone, 0) + fc.WINDOW, jump * DT + np.minimum(q["h"], 1e3) + 1)
 
     def play(tag, begin, end, sel):
         p = fb.RAW / tag; p.mkdir(parents=True, exist_ok=True); n = len(sel)

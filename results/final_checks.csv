@@ -1,32 +1,32 @@
 errors,check,value
 Full errors,runs decided by the Verilog,110000
-Full errors,steps of 100 us played on the Verilog,2646111098
-Full errors,Verilog and Python formula disagree,10
-Full errors,"of these: farthest from the limit, C",0.032
-Full errors,of these: still disagree when the formula looks at 50 times more moments,7
+Full errors,steps of 100 us played on the Verilog,2550339874
+Full errors,Verilog and Python formula disagree,16
+Full errors,"of these: farthest from the limit, C",0.067
+Full errors,of these: still disagree when the formula looks at 50 times more moments,15
 Full errors,of these: real faults,0
-Full errors,"closest call: hottest junction when the Verilog switched off in a real fault, C",166.73
-Full errors,runs played a second time around their highest value,7
-Full errors,"Verilog later than the formula, constant faults, middle and 1% to 99%, ms",0.14 (-164.11 to 47.39)
+Full errors,"closest call: hottest junction when the Verilog switched off in a real fault, C",143.70
+Full errors,runs played a second time around their highest value,3
+Full errors,"Verilog later than the formula, constant faults, middle and 1% to 99%, ms",0.15 (-82.33 to 31.64)
 Full errors,"untouched Verilog in Verilator: runs identical in result, step and all five pins on every step",500 of 500
-Full errors,runs played from their very beginning: same decision,"20 of 20, 'off' at most 26 steps apart (5 switched off)"
+Full errors,runs played from their very beginning: same decision,"20 of 20, 'off' at most 23 steps apart (7 switched off)"
 Half errors,runs decided by the Verilog,110000
-Half errors,steps of 100 us played on the Verilog,2792318998
-Half errors,Verilog and Python formula disagree,12
-Half errors,"of these: farthest from the limit, C",0.028
-Half errors,of these: still disagree when the formula looks at 50 times more moments,12
+Half errors,steps of 100 us played on the Verilog,2691645969
+Half errors,Verilog and Python formula disagree,3
+Half errors,"of these: farthest from the limit, C",0.010
+Half errors,of these: still disagree when the formula looks at 50 times more moments,3
 Half errors,of these: real faults,0
-Half errors,"closest call: hottest junction when the Verilog switched off in a real fault, C",169.56
-Half errors,runs played a second time around their highest value,6
-Half errors,"Verilog later than the formula, constant faults, middle and 1% to 99%, ms",0.14 (-155.39 to 81.70)
+Half errors,"closest call: hottest junction when the Verilog switched off in a real fault, C",149.32
+Half errors,runs played a second time around their highest value,2
+Half errors,"Verilog later than the formula, constant faults, middle and 1% to 99%, ms",0.14 (-85.62 to 50.47)
 Half errors,"untouched Verilog in Verilator: runs identical in result, step and all five pins on every step",500 of 500
-Half errors,runs played from their very beginning: same decision,"20 of 20, 'off' at most 29 steps apart (5 switched off)"
+Half errors,runs played from their very beginning: same decision,"20 of 20, 'off' at most 166 steps apart (4 switched off)"
 Exact values,runs decided by the Verilog,1203
-Exact values,steps of 100 us played on the Verilog,30758192
+Exact values,steps of 100 us played on the Verilog,29274725
 Exact values,Verilog and Python formula disagree,0
 Exact values,"of these: farthest from the limit, C",-
 Exact values,of these: still disagree when the formula looks at 50 times more moments,0
 Exact values,of these: real faults,0
-Exact values,"closest call: hottest junction when the Verilog switched off in a real fault, C",173.57
+Exact values,"closest call: hottest junction when the Verilog switched off in a real fault, C",159.89
 Exact values,runs played a second time around their highest value,0
-Exact values,"Verilog later than the formula, constant faults, middle and 1% to 99%, ms",-0.10 (-174.95 to 0.19)
+Exact values,"Verilog later than the formula, constant faults, middle and 1% to 99%, ms",0.03 (-51.01 to 0.19)

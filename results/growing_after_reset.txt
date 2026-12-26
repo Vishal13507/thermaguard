@@ -1,0 +1,14 @@
+$ python3 growing_reset.py
+
+tune 0 growing: limit must be below 142.57, lasting: 164.53
+tune 0 growing: limit must be below 142.88, lasting: 164.53
+tune 20 growing: limit must be below 142.89, lasting: 163.99
+tune 20 growing: limit must be below 142.60, lasting: 163.99
+tune 40 growing: limit must be below 143.32, lasting: 163.66
+tune 40 growing: limit must be below 142.93, lasting: 163.66
+score 0 growing: limit must be below 152.85, lasting: 173.86
+score 0 growing: limit must be below 152.79, lasting: 173.86
+score 20 growing: limit must be below 152.21, lasting: 173.34
+score 20 growing: limit must be below 152.27, lasting: 173.34
+score 40 growing: limit must be below 151.61, lasting: 172.88
+score 40 growing: limit must be below 151.65, lasting: 172.88

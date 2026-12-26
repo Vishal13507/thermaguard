@@ -104,7 +104,9 @@ No logic can shorten the first part. So the limit must leave room for it. **@LOG
 
 | How well do the chip's values fit? | Limit | Margin | Safe bursts shut down |
 |---|---|---|---|
-@BETTER@
+| Unknown (the default) | 141.5 °C | 5/8 | 29.7% |
+| Errors half as big | 151.5 °C | 3/8 | 18.1% |
+| Exact | 152 °C | 0/8 | 8.7% |
 
 "Safe" always includes all 512 corners, where every error is at one end of its range.
 
@@ -128,131 +130,175 @@ No logic can shorten the first part. So the limit must leave room for it. **@LOG
 
 | Check | Result |
 |---|---|
-| Tests 1 to 20 and 26 to 28, through the real pins, against the whole chip in Python | **23 of 23 pass** |
-| Clocks on which all five outputs were compared | 77,599,016, with **0 wrong** |
-| Shutdowns / switch-ons / refused messages in them | 366 / 377 / 1,923 |
+| Tests 1 to 20, 26 to 28 and 32, through the real pins, against the whole chip in Python | **24 of 24 pass** |
+| Clocks on which all five outputs were compared | 81,484,026, with **0 wrong** |
+| Shutdowns / switch-ons / refused messages in them | 450 / 461 / 1,937 |
 | Test 21, reset with a stopped clock | **Passes**, 328 checks |
 | Tests 22 to 25, with a simulated MOSFET that really heats and cools | **8 of 8 stories pass** |
-| Test 29, cold starts of up to 37 s at 40, 25 and 0 °C air | **8 of 8 pass.** Hottest junction 173.6 °C, limit 175 °C |
+| Test 29, cold starts of up to 37 s at 40, 25 and 0 °C air | **8 of 8 pass.** Hottest junction 157.9 °C, limit 175 °C |
 | Six of those boards with the limits from before the review | 6 of 6 overheat (176.5 to 180.7 °C), as they must |
 | Test 30, the chip exactly as it gets built | **Passes** |
-| Bugs put in on purpose, 23 of them from the review | **73 of 73** caught |
+| Test 31, a slow fault that jumps to 300 W at the worst moment, with a lost message | **8 of 8 pass.** Hottest junction 173.8 °C |
+| The second review's five cases with the settings from before | 5 of 5 overheat (182.6 to 191.0 °C), as they must |
+| Bugs put in on purpose, 25 of them from the reviews | **75 of 75** caught |
 | Every possible reading, slipped by 1 to 7 bits | 0 accepted. With the first message format, 15.9 million slips became settings |
 | The filter's own 14 tests, unchanged | **14 of 14 pass** |
 
-The real output is in `results/`: [`chip_test_output.txt`](results/chip_test_output.txt), [`closed_loop_output.txt`](results/closed_loop_output.txt), [`cold_start_output.txt`](results/cold_start_output.txt), [`chip_broken_on_purpose.txt`](results/chip_broken_on_purpose.txt) and [`slip_check.txt`](results/slip_check.txt).
+The real output is in `results/`: [`chip_test_output.txt`](results/chip_test_output.txt), [`closed_loop_output.txt`](results/closed_loop_output.txt), [`cold_start_output.txt`](results/cold_start_output.txt), [`growing_test_output.txt`](results/growing_test_output.txt), [`chip_broken_on_purpose.txt`](results/chip_broken_on_purpose.txt) , [`slip_check.txt`](results/slip_check.txt) and [`partial_slip.txt`](results/partial_slip.txt).
 
 **What the tests don't cover**
 
 - **Real metastability.** The input flip-flops are there for it, but a normal simulation can't show it. A test may not notice one taken away.
-- Gates after synthesis, and timing at 10 MHz. No layout yet.
-- The Python chip model and the Verilog come from the same author. The reviewer wrote a second, separate judge for the first version and found 0 differences in 80 million clocks. That was not repeated for the version with the margin.
+- Timing at 10 MHz. No layout yet.
+- The Python chip model and the Verilog come from the same author. The reviewer wrote a second, separate judge. It found 0 differences in 40 million clocks of version 2, and the gates from Yosys behaved the same. Since then only the two default numbers have changed.
 - Every simulated MOSFET, the reviewer's too, is the same kind of circuit as the filter.
-- The closest call is only 1.4 °C below 175 °C. That is by design: the limit sits just under the worst corner. Errors larger than the assumed ranges are not covered.
-- Most tests use a shorter time step and a shorter wait to save time. Tests 1 and 30 use the real 1,000 clocks and 16,384 steps.
+- The closest call is only 1.2 °C below 175 °C. That is by design: the limit sits just under the worst corner. Errors larger than the assumed ranges are not covered.
+- Most tests use a shorter time step and a shorter wait to save time. Tests 1, 30 and 31 use the real 1,000 clocks and 16,384 steps.
 - Reset release exactly on a clock edge, and bits flipped inside the chip (radiation, supply dips).
-- **Size.** Yosys counts about 7,450 simple cells, of which the filter alone is about 6,000. [Tiny Tapeout says](https://tinytapeout.com/faq/) one tile holds about 1,000 gates, so expect several tiles. The layout step will measure it.
+- **Size.** Yosys counts 7,441 simple cells, of which the filter alone is about 6,000. [Tiny Tapeout says](https://tinytapeout.com/faq/) one tile holds about 1,000 gates, so expect several tiles. The layout step will measure it.
 
 # The final comparison
 
-**ThermaGuard wins in simulation, by the rule written down before the run.** It misses no fault, and it shuts down 18.5% of the safe bursts. The best rival, a delayed limit together with the outside alarm, shuts down 51.4%.
+**ThermaGuard wins in simulation, by the rule written down before the run.** It misses no fault, and it shuts down 29.7% of the safe bursts. The best rival, a delayed limit together with the outside alarm, shuts down 81.4%.
 
-![Faults missed and safe bursts shut down, for all five methods](figures/final_comparison.png)
+![Suddenly growing faults missed and safe bursts shut down, for all five methods](figures/final_comparison.png)
 
+- **New since the second review:** every method must now also survive a slow fault that suddenly grows to 300 W. That made four of them worse, ThermaGuard too: 18.6% before, 29.7% now.
 - **New boards:** all five were tuned on one set of boards and scored on 2,000 others.
-- **Real Verilog:** ThermaGuard's answers in the table come from the Verilog, through its pins, in all 221,203 runs.
+- **Real Verilog:** ThermaGuard's answers in the first table come from the Verilog, through its pins.
 - **Same rule for all:** never miss a fault on the tuning boards or in their 512 worst corners, then make as few false shutdowns as possible.
 
-## The table
+## The table: safe against sudden jumps
 
 | | Outside alarm | **ThermaGuard** | Fixed limit | Delayed limit | Delayed + alarm |
 |---|---|---|---|---|---|
 | **Full errors** | | | | | |
-| *Setting* | *91 °C* | *171 °C, 6/8* | *20.25 W* | *20.25 W for 1.5 ms* | *31 W for 1.5 ms, or 92 °C* |
-| Faults missed | **86.8%** | 0% | 0% | 0% | 0% |
-| Safe bursts shut down | 1.2% | **18.5%** | 88.3% | 68.3% | 51.4% |
-| Same, warm / cold start | 1.3 / 1.1% | **22.7 / 14.4%** | 87.7 / 88.9% | 66.7 / 70.0% | 48.9 / 54.0% |
-| Safe lasting 25 and 30 W loads shut down | 81% | **59%** | 100% | 100% | 80% |
+| *Setting now* | *91 °C* | *141.5 °C, 5/8* | *18.25 W* | *13.25 W for 0.6 ms* | *21.5 W for 0.1 ms, or 101.5 °C* |
+| Ordinary faults missed | 86.78% | **0%** | 0% | 0% | 0% |
+| Suddenly growing faults missed | 77.49% | **0%** | 0% | 0% | 0% |
+| **Safe bursts shut down** | 1.2% | **29.7%** | 100.0% | 100.0% | 81.4% |
+| Same, warm / cold start | 1.4 / 1.1% | **37.5 / 22.0%** | 100.0 / 100.0% | 100.0 / 100.0% | 80.6 / 82.2% |
+| Safe lasting 25 and 30 W loads shut down | 80% | **93%** | 100% | 100% | 100% |
 | **Half errors** | | | | | |
-| *Setting* | *87.5 °C* | *171 °C, 3/8* | *21 W* | *20.75 W for 2.4 ms* | *31 W for 2.4 ms, or 106 °C* |
-| Faults missed | **81.7%** | 0% | 0% | 0% | 0% |
-| Safe bursts shut down | 2.3% | **10.6%** | 81.4% | 59.7% | 47.3% |
-| Same, warm / cold start | 2.8 / 1.8% | **12.0 / 9.1%** | 80.7 / 82.2% | 58.0 / 61.5% | 45.0 / 49.7% |
-| Safe lasting 25 and 30 W loads shut down | 99% | **47%** | 100% | 100% | 71% |
+| *Setting now* | *87.5 °C* | *151.5 °C, 3/8* | *20.5 W* | *12.75 W for 1.3 ms* | *31 W for 0.1 ms, or 97 °C* |
+| Ordinary faults missed | 81.80% | **0%** | 0% | 0% | 0% |
+| Suddenly growing faults missed | 60.62% | **0%** | 0% | 0% | 0% |
+| **Safe bursts shut down** | 2.3% | **18.1%** | 82.5% | 78.4% | 66.5% |
+| Same, warm / cold start | 2.7 / 1.8% | **23.2 / 13.1%** | 81.8 / 83.1% | 77.3 / 79.4% | 65.1 / 67.9% |
+| Safe lasting 25 and 30 W loads shut down | 99% | **82%** | 100% | 100% | 86% |
 | **Exact values** (1 board) | | | | | |
-| *Setting* | *84 °C* | *165 °C, 0/8* | *23.75 W* | *20.25 W for 3.9 ms* | *50.25 W for 3.9 ms, or 90 °C* |
-| Faults missed | **65.9%** | 0% | 0% | 0% | 0% |
-| Safe bursts shut down | 5.3% | **4.0%** | 81.8% | 60.6% | 34.4% |
+| *Setting now* | *84 °C* | *152 °C, 0/8* | *23.5 W* | *12 W for 2.8 ms* | *30.25 W for 1.2 ms, or 85.5 °C* |
+| Ordinary faults missed | 65.91% | **0%** | 0% | 0% | 0% |
+| Suddenly growing faults missed | 53.21% | **0%** | 0% | 0% | 0% |
+| **Safe bursts shut down** | 5.3% | **8.7%** | 81.8% | 75.7% | 52.5% |
 
-The alarm shuts down so little because it does so little: no setting of it is safe. "Delayed + alarm" is off when either one says off, and both were tuned together. The whole table is in `results/final_table.csv`.
+- **The alarm** can't be made safe at any setting. It keeps the one from before.
+- **The delayed limit alone is now useless.** During its delay it is blind, and a jump can come at any moment. So its watts had to go down to 13.25 W, and it trips on every burst.
+- **Delayed + alarm** has a delay of only 0.1 ms left. It is nearly a fixed limit.
+- **The fixed limit** reacts at once, so jumps don't hurt it. But I had never tried it with a load just below its watts (bug 33). Now it is safe for that too, and trips on every burst.
+- **ThermaGuard pays most for loads that last.** It now switches off 93% of the safe 25 and 30 W loads that never end. Before, it was 59%.
+- "Delayed + alarm" is off when either one says off, and both were tuned together. The whole table is in `results/final_table.csv`.
+
+## The same five without sudden jumps
+
+So that nobody has to guess what changed: tuned as in the last comparison, scored on the same new boards.
+
+| | Outside alarm | **ThermaGuard** | Fixed limit | Delayed limit | Delayed + alarm |
+|---|---|---|---|---|---|
+| **Full errors** | | | | | |
+| *Old setting* | *91 °C* | *171 °C, 6/8* | *20.25 W* | *20.25 W for 1.5 ms* | *31 W for 1.5 ms, or 92 °C* |
+| Safe bursts shut down | 1.2% | **18.6%** | 88.4% | 68.5% | 51.5% |
+| Growing faults missed, jump at the worst moment | 62.50% | **0.54%** | 0.00% | 1.03% | 0.33% |
+| Boards that some fault can push over 175 °C | 2000 | **750** | 13 | 1952 | 1994 |
+| **Half errors** | | | | | |
+| *Old setting* | *87.5 °C* | *171 °C, 3/8* | *21 W* | *20.75 W for 2.4 ms* | *31 W for 2.4 ms, or 106 °C* |
+| Safe bursts shut down | 2.3% | **10.9%** | 81.5% | 59.8% | 47.5% |
+| Growing faults missed, jump at the worst moment | 43.38% | **4.64%** | 0.00% | 2.19% | 2.06% |
+| Boards that some fault can push over 175 °C | 2000 | **1964** | 0 | 2000 | 2000 |
+| **Exact values** | | | | | |
+| *Old setting* | *84 °C* | *165 °C, 0/8* | *23.75 W* | *20.25 W for 3.9 ms* | *50.25 W for 3.9 ms, or 90 °C* |
+| Safe bursts shut down | 5.3% | **4.0%** | 81.8% | 60.6% | 34.4% |
+| Growing faults missed, jump at the worst moment | 32.62% | **36.05%** | 0.00% | 2.45% | 0.49% |
+
+- **With these old settings, no method that waits is safe.** The last row counts how many of the 2,000 boards can be pushed over 175 °C by at least one of the growing or ordinary faults.
+- **ThermaGuard was not better here.** On half-error and exact boards its old settings missed more of the worst-moment jumps than the delayed limits did, because they left the least room.
+- Here ThermaGuard's bursts come from the Python formula. Its growing faults come from the Verilog.
+
+**How the growing faults were scored:** 8 per board, first 12 to 80 W, then a jump to 60 to 300 W. Half of the jumps come at the worst moment for the method, half at a random one. Half of them lose a message at the jump. The four rivals react without any delay of their own, which is better than real parts. The plan is in [TEST_PLAN_GROWING.md](TEST_PLAN_GROWING.md), the numbers in `results/growing_table.csv`.
 
 ## How fast?
 
-**ThermaGuard is the slowest of the four safe methods.** That is the price for waiting to see how hot the MOSFET really gets. Middle of the runs, full errors, warm / cold start:
+**ThermaGuard is slower than the power limits.** It waits to see how hot the MOSFET really gets. Middle of the runs, full errors, warm / cold start:
 
 | Fault | Junction at 175 °C after | **ThermaGuard** | Delayed limit | Delayed + alarm | Outside alarm |
 |---|---|---|---|---|---|
-| 25 W | 372 / 464 s | 138 / 238 s | 1.5 ms | 62 / 168 s | 57 / 164 s |
-| 30 W | 264 / 329 s | 94 / 167 s | 1.5 ms | 88 / 160 s | 91 / 161 s |
-| 40 W | 107 / 163 s | 29 / 85 s | 1.5 ms | 1.5 ms | 85 / 144 s |
-| 60 W | 13 / 49 s | 0.18 / 0.89 s | 1.5 ms | 1.5 ms | 50 / 87 s, **too late** |
-| 100 W | 230 / 745 ms | 27 / 101 ms | 1.5 ms | 1.5 ms | 30 / 52 s, **too late** |
-| 150 W | 51 / 186 ms | 9.4 / 29 ms | 1.5 ms | 1.5 ms | 24 / 37 s, **too late** |
-| 200 W | 23 / 66 ms | 4.4 / 15 ms | 1.5 ms | 1.5 ms | 20 / 30 s, **too late** |
-| 300 W | 8.1 / 22 ms | 1.7 / 5.3 ms | 1.5 ms | 1.5 ms | 17 / 23 s, **too late** |
+| 25 W | 411 / 487 s | 15 / 123 s | 0.6 ms | 0.1 ms | 60 / 167 s |
+| 30 W | 257 / 346 s | 18 / 99 s | 0.6 ms | 0.1 ms | 90 / 173 s |
+| 40 W | 110 / 161 s | 411 ms / 46 s | 0.6 ms | 0.1 ms | 85 / 140 s |
+| 60 W | 14 / 49 s | 59 / 398 ms | 0.6 ms | 0.1 ms | 51 / 86 s, **too late** |
+| 100 W | 235 / 754 ms | 13 / 61 ms | 0.6 ms | 0.1 ms | 31 / 53 s, **too late** |
+| 150 W | 53 / 180 ms | 4.5 / 21 ms | 0.6 ms | 0.1 ms | 24 / 37 s, **too late** |
+| 200 W | 23 / 69 ms | 2.1 / 11 ms | 0.6 ms | 0.1 ms | 20 / 30 s, **too late** |
+| 300 W | 8.2 / 23 ms | 1.1 / 3.7 ms | 0.6 ms | 0.1 ms | 16 / 23 s, **too late** |
 
 The fixed limit switches off at once.
 
 ## Who wins where
 
+Full errors, with the settings of today:
+
 | | Winner | Why |
 |---|---|---|
 | Speed | **Fixed limit** | It doesn't wait for anything |
-| Bursts of 1 ms | ThermaGuard, both delayed limits, alarm: tied | Too short for any of them |
-| 20 W bursts, up to 10 s | ThermaGuard, delayed + alarm, alarm: tied | The simpler power limits trip on 38%, because of errors in the power reading |
-| 30 W up to 10 s, 50 to 100 W for 10 ms | **ThermaGuard** | 0 to 1%. Delayed + alarm: 8% at 30 W, 100% above |
-| 50 W for 1 s, 100 W for 0.1 s, 200 W for 10 ms | **ThermaGuard, but not well** | It still trips on 38%, 73% and 52% |
+| 20 W bursts, up to 10 s | ThermaGuard, delayed + alarm, alarm: tied | The two simpler power limits trip on all of them |
+| 30 W up to 0.1 s, 50 to 100 W up to 10 ms | **ThermaGuard** | 0 to 19%. Every safe rival: 100% |
+| 50 W for 1 s, 100 W for 0.1 s, 200 W for 10 ms | **ThermaGuard, but badly** | It still trips on 69%, 88% and 70% |
+| Safe 25 and 30 W loads that never end | Nobody | ThermaGuard trips on 93%, the power limits on all, even the alarm on 80% |
 | Anything that comes really near 175 °C, like 75 W for 1 s | Nobody | Every safe method trips on all of them |
 | Everything together | **ThermaGuard** | Also with half errors and exact values, and for warm and cold starts alone |
 
 ## When is the simple method good enough?
 
-**When the circuit can't produce much power.** Then the delay can be longer. Full errors, all tuned again:
+**When the circuit can't produce much power.** Full errors, all tuned again, sudden jumps up to that power included:
 
 | Largest power | **ThermaGuard** | Delayed + alarm | Delayed limit |
 |---|---|---|---|
-| 40 W | 0.0% | 2.4% (1.0 s) | 12.5% (1.0 s) |
-| 60 W | 10.1% | 24.7% (228 ms) | 40.1% (228 ms) |
-| 100 W | 16.3% | 33.3% (19 ms) | 48.8% (19 ms) |
-| 150 W | 17.7% | 32.1% (11 ms) | 46.3% (11 ms) |
-| 200 W | 18.4% | 48.3% (4.8 ms) | 65.2% (4.8 ms) |
-| 300 W | 18.4% | 51.4% (1.5 ms) | 68.3% (1.5 ms) |
+| 40 W | 0.0% | 2.3% (1.0 s) | 12.6% (1.0 s) |
+| 60 W | 10.4% | 45.6% (11 ms) | 67.0% (35 ms) |
+| 100 W | 18.6% | 62.3% (1.1 ms) | 81.1% (7.5 ms) |
+| 150 W | 22.2% | 62.6% (1.1 ms) | 79.2% (2.3 ms) |
+| 200 W | 25.0% | 78.1% (1.9 ms) | 78.1% (1.2 ms) |
+| 300 W | 29.6% | 81.4% (0.1 ms) | 100.0% (0.6 ms) |
 
-At 40 W, a delayed limit plus an alarm is nearly as good and much simpler. I would use that.
+At 40 W, a delayed limit plus an alarm is nearly as good and much simpler. I would use that. The times are the longest delays that are still safe. (The plan has no jumps to less than 60 W, so the 40 W row has none.)
 
 ## Verilog against Python
 
 | Check | Result |
 |---|---|
-| Runs decided by the Verilog | 221,203, which is 5.5 billion time steps of 100 µs |
-| Faults it missed | **0 of 86,959** |
-| Verilog and the Python formula disagree | **22 runs**, all safe ones, all within 0.04 °C of the limit |
-| The fast way of running it against the untouched Verilog | 1,000 of 1,000 runs identical, all five pins at every step |
+| Ordinary runs decided by the Verilog | 221,203, which is 5.3 billion time steps of 100 µs |
+| Faults it missed | **0 of 86,585** |
+| Verilog and the Python formula disagree | **19 runs**, all safe ones, all within 0.07 °C of the limit |
+| Growing faults decided by the Verilog, settings of today | 48,000. It missed **0**, and the formula agrees every time |
+| The same with the old settings | 48,000. The formula disagrees in 67, where one reading more or less decides |
+| The fast way of running it against the untouched Verilog | 1,000 of 1,000 ordinary runs identical, all five pins at every step |
 | Runs also played from their very beginning | 40 of 40 give the same decision |
 
-To save time, only the part of a run that matters is played. [TEST_PLAN_FINAL.md](TEST_PLAN_FINAL.md) section 6 says how.
+To save time, only the part of a run that matters is played. [TEST_PLAN_FINAL.md](TEST_PLAN_FINAL.md) section 6 says how. In the growing faults the chip runs with its real 1,000 clocks per step, and every message just misses a step.
 
 ## What surprised me
 
-- **The fifth method is worse than I guessed:** 51%, not 45%. The alarm lets the watts go up from 20 to 31, but the delay must stay at 1.5 ms because of the 300 W fault.
-- **The rivals look worse than in the [earlier comparison](EARLIER_COMPARISONS.md)** (delayed limit 55% there). They now have to be safe in the worst corners and from a hot restart too. Without the corners, all improve a little: ThermaGuard 16%, delayed + alarm 50%, delayed 66%. The order stays.
-- **The heatsink sensor can fall when the power rises.** It sits beside the MOSFET, so it reads a bit lower while more heat flows. The Python formula with its coarser time steps missed one such peak. The Verilog didn't.
+- **One moment of blindness costs a lot.** ThermaGuard needs up to 326 µs to react. Leaving room for that took the limit from 171 down to 141.5 °C.
+- **It cost ThermaGuard more than I guessed.** The plan says about 150 °C and 25%. It became 141.5 °C and 29.7%.
+- **It cost the rivals even more,** because the delay is all that the delayed methods have. So the lead grew.
+- **The heatsink sensor can fall when the power rises.** It sits beside the MOSFET, so it reads a bit lower while more heat flows.
 
 ## What it can't show
 
 - **All boards are simulated,** and are the same kind of circuit as ThermaGuard's own model. That helps ThermaGuard most.
 - **The percentages depend on the list of bursts.** Another circuit has other bursts.
-- No noise on the readings. The rivals are ideal: no rounding, no delay.
+- **Jumps to more than 300 W** aren't covered, and neither are two lost messages right at a jump.
+- No noise on the readings. The rivals are ideal: no rounding, no reaction time.
 - A fuse-like limit with several watts-and-time pairs isn't tested. It should do better than one pair.
 
 # The thermal filter in Verilog
@@ -317,6 +363,7 @@ python3 compare_four_repeats.py
 python3 filter_heatsink.py
 python3 cold_start_fix.py
 python3 slip_check.py quick
+python3 partial_slip.py
 python3 final_compare.py
 cd ..
 ./run_tests.sh
@@ -325,9 +372,10 @@ python3 break_it.py
 python3 break_chip.py
 ./run_closed_loop.sh
 ./run_cold_start.sh
+./run_growing.sh
 ```
 
-Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` and `run_chip_tests.sh` a little more, `run_closed_loop.sh` about two, `run_cold_start.sh` and `cold_start_fix.py` up to five). **`final_compare.py` takes about an hour** and needs a processor with AVX-512, Yosys and Verilator. The scripts after `cd ..` need Icarus Verilog (`apt-get install iverilog`), and `run_cold_start.sh` also needs Verilator (`apt-get install verilator g++`).
+Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` and `run_chip_tests.sh` a little more, `run_closed_loop.sh` about two, `run_cold_start.sh`, `run_growing.sh` and `cold_start_fix.py` up to five). **`final_compare.py` takes about two hours** and needs a processor with AVX-512, Yosys and Verilator. The scripts after `cd ..` need Icarus Verilog (`apt-get install iverilog`), and `run_cold_start.sh` and `run_growing.sh` also need Verilator (`apt-get install verilator g++`).
 
 | File | What it does |
 |---|---|
@@ -335,6 +383,8 @@ Each one takes about a minute or less on a 4-core computer (`compare_four_repeat
 | `model/final_bench.py`, `model/final_tune.py` | Its simulated boards, and the tuning rule |
 | `model/final_report.py`, `model/final_graph.py` | Its tables and graph |
 | `sim/make_farm.py`, `sim/chip_farm.cpp` | Play 512 simulated boards at once on the real Verilog |
+| `model/growing.py`, `model/growing_tune.py`, `model/growing_compare.py` | Faults that suddenly grow: what they need, the tuning with them, and the scoring |
+| `model/growing_reset.py`, `model/growing_variants.py` | Extra checks: a jump right after a reset, and what faster logic would buy |
 | `model/thermal_model.py` | The model and every number it uses |
 | `model/run_checks.py` | Hand checks and datasheet curve check |
 | `model/run_comparison.py` | The model: fault sweep, alarm comparison, the graph |
@@ -347,17 +397,17 @@ Each one takes about a minute or less on a 4-core computer (`compare_four_repeat
 | `model/make_vectors.py` | Writes the test files for the Verilog |
 | `model/cold_start_fix.py`, `model/cold_start_report.py` | Where the default limit and margin come from |
 | `model/default_limits.py` | The first version's limit, replaced |
-| `model/slip_check.py` | Proves that slipped messages are refused |
+| `model/slip_check.py`, `model/partial_slip.py` | Whole and partly slipped messages: which ones are refused |
 | `model/chip_model.py` | The whole chip in Python, the judge of tests 1 to 20 |
-| `model/make_chip_vectors.py`, `model/make_loop_vectors.py` | Write the test files for the whole chip |
+| `model/make_chip_vectors.py`, `model/make_loop_vectors.py`, `model/make_growing_vectors.py` | Write the test files for the whole chip |
 | `rtl/thermaguard.v` | **The whole chip**: reset, time step, wiring |
 | `rtl/serial_in.v`, `rtl/thermal_filter.v`, `rtl/shutdown.v` | Its three blocks |
 | `tb/tb_thermal_filter.v` | Checks the filter |
-| `tb/tb_thermaguard.v`, `tb/tb_reset_no_clock.v`, `tb/tb_closed_loop.v` | Check the whole chip |
+| `tb/tb_thermaguard.v`, `tb/tb_reset_no_clock.v`, `tb/tb_closed_loop.v`, `tb/tb_growing.v` | Check the whole chip |
 | `run_tests.sh`, `break_it.py` | The filter: run its tests, and prove that they can fail |
-| `run_chip_tests.sh`, `break_chip.py`, `run_closed_loop.sh`, `run_cold_start.sh` | The same for the whole chip |
+| `run_chip_tests.sh`, `break_chip.py`, `run_closed_loop.sh`, `run_cold_start.sh`, `run_growing.sh` | The same for the whole chip |
 | `data/` | Points read from the datasheet curve |
-| `results/` | All output tables |
+| `results/` | All output tables. `results/without_growing_faults/` has those of the comparison before |
 
 ## Where every number comes from
 

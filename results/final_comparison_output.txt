@@ -3,47 +3,57 @@ $ python3 final_compare.py report
 THE FINAL TABLE. ThermaGuard: decided by the real Verilog in every run.
   errors       row                                                 Outside alarm | ThermaGuard | Fixed limit | Delayed limit | Delayed + alarm
 
-  Full errors  setting                                             91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 1.5 ms, reset | 31.00 W for 1.5 ms, reset, or 92.0 C
+  Full errors  setting                                             91.0 C (can't be safe) | 141.5 C, margin 5/8 | 18.25 W | 13.25 W for 0.6 ms, reset | 21.50 W for 0.1 ms, reset, or 101.5 C
   Full errors  runs                                                110000 | 110000 | 110000 | 110000 | 110000
-  Full errors  FAULTS MISSED                                       86.81% | 0.00% | 0.00% | 0.00% | 0.00%
-  Full errors  faults missed, cold, burst                          8865 of 9480 (93.51%) | 0 of 9480 (0.00%) | 0 of 9480 (0.00%) | 0 of 9480 (0.00%) | 0 of 9480 (0.00%)
-  Full errors  faults missed, cold, constant                       8065 of 10134 (79.58%) | 0 of 10134 (0.00%) | 0 of 10134 (0.00%) | 0 of 10134 (0.00%) | 0 of 10134 (0.00%)
-  Full errors  faults missed, hot, constant                        894 of 1056 (84.66%) | 0 of 1056 (0.00%) | 0 of 1056 (0.00%) | 0 of 1056 (0.00%) | 0 of 1056 (0.00%)
-  Full errors  faults missed, warm, burst                          11732 of 12387 (94.71%) | 0 of 12387 (0.00%) | 0 of 12387 (0.00%) | 0 of 12387 (0.00%) | 0 of 12387 (0.00%)
-  Full errors  faults missed, warm, constant                       7999 of 10203 (78.40%) | 0 of 10203 (0.00%) | 0 of 10203 (0.00%) | 0 of 10203 (0.00%) | 0 of 10203 (0.00%)
-  Full errors  SAFE BURSTS SHUT DOWN                               1.2% | 18.5% | 88.3% | 68.3% | 51.4%
-  Full errors  safe bursts, warm start                             1.3% | 22.7% | 87.7% | 66.7% | 48.9%
-  Full errors  safe bursts, cold start                             1.1% | 14.4% | 88.9% | 70.0% | 54.0%
-  Full errors  safe bursts, air 0 C                                0.8% | 16.1% | 89.0% | 70.0% | 53.4%
-  Full errors  safe bursts, air 20 C                               0.5% | 17.8% | 88.3% | 68.3% | 50.6%
-  Full errors  safe bursts, air 40 C                               2.3% | 21.8% | 87.5% | 66.7% | 50.3%
-  Full errors  safe bursts, single                                 0.0% | 17.2% | 88.3% | 64.3% | 44.8%
-  Full errors  safe bursts, repeated                               7.1% | 24.9% | 88.2% | 88.2% | 84.9%
-  Full errors  safe lasting 25 and 30 W loads shut down            1810 of 2235 | 1320 of 2235 | 2235 of 2235 | 2235 of 2235 | 1783 of 2235
-  Full errors  check, all mixes in Python: faults missed           87.505% | 0.000% | 0.000% | 0.000% | 0.000%
-  Full errors  check, all mixes in Python: safe bursts shut down   1.2% | 18.4% | 88.3% | 68.3% | 51.4%
+  Full errors  FAULTS MISSED                                       86.78% | 0.00% | 0.00% | 0.00% | 0.00%
+  Full errors  faults missed, cold, burst                          8724 of 9325 (93.55%) | 0 of 9325 (0.00%) | 0 of 9325 (0.00%) | 0 of 9325 (0.00%) | 0 of 9325 (0.00%)
+  Full errors  faults missed, cold, constant                       7982 of 10171 (78.48%) | 0 of 10171 (0.00%) | 0 of 10171 (0.00%) | 0 of 10171 (0.00%) | 0 of 10171 (0.00%)
+  Full errors  faults missed, hot, constant                        955 of 1119 (85.34%) | 0 of 1119 (0.00%) | 0 of 1119 (0.00%) | 0 of 1119 (0.00%) | 0 of 1119 (0.00%)
+  Full errors  faults missed, warm, burst                          11753 of 12388 (94.87%) | 0 of 12388 (0.00%) | 0 of 12388 (0.00%) | 0 of 12388 (0.00%) | 0 of 12388 (0.00%)
+  Full errors  faults missed, warm, constant                       7974 of 10082 (79.09%) | 0 of 10082 (0.00%) | 0 of 10082 (0.00%) | 0 of 10082 (0.00%) | 0 of 10082 (0.00%)
+  Full errors  SAFE BURSTS SHUT DOWN                               1.2% | 29.7% | 100.0% | 100.0% | 81.4%
+  Full errors  safe bursts, warm start                             1.4% | 37.5% | 100.0% | 100.0% | 80.6%
+  Full errors  safe bursts, cold start                             1.1% | 22.0% | 100.0% | 100.0% | 82.2%
+  Full errors  safe bursts, air 0 C                                0.9% | 22.8% | 100.0% | 100.0% | 82.7%
+  Full errors  safe bursts, air 20 C                               0.6% | 26.5% | 100.0% | 100.0% | 81.2%
+  Full errors  safe bursts, air 40 C                               2.2% | 39.8% | 100.0% | 100.0% | 80.3%
+  Full errors  safe bursts, single                                 0.0% | 26.0% | 100.0% | 100.0% | 81.2%
+  Full errors  safe bursts, repeated                               7.4% | 48.4% | 100.0% | 100.0% | 82.2%
+  Full errors  safe lasting 25 and 30 W loads shut down            1785 of 2219 | 2063 of 2219 | 2219 of 2219 | 2219 of 2219 | 2219 of 2219
+  Full errors  check, all mixes in Python: faults missed           87.361% | 0.000% | 0.000% | 0.000% | 0.000%
+  Full errors  check, all mixes in Python: safe bursts shut down   1.2% | 29.6% | 100.0% | 100.0% | 81.4%
+  Full errors  tuned WITHOUT growing faults: setting               91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 1.5 ms, reset | 31.00 W for 1.5 ms, reset, or 92.0 C
+  Full errors  tuned WITHOUT growing faults: faults missed         86.78% | 0.00% | 0.00% | 0.00% | 0.00%
+  Full errors  tuned WITHOUT growing faults: safe bursts shut down 1.2% | 18.6% | 88.4% | 68.5% | 51.5%
+  Full errors  tuned WITHOUT growing faults: safe bursts, warm start1.4% | 23.1% | 87.9% | 67.2% | 49.5%
+  Full errors  tuned WITHOUT growing faults: safe bursts, cold start1.1% | 14.2% | 88.8% | 69.8% | 53.6%
 
-  Half errors  setting                                             87.5 C (can't be safe) | 171.0 C, margin 3/8 | 21.00 W | 20.75 W for 2.4 ms, reset | 31.00 W for 2.4 ms, reset, or 106.0 C
+  Half errors  setting                                             87.5 C (can't be safe) | 151.5 C, margin 3/8 | 20.50 W | 12.75 W for 1.3 ms, reset | 31.00 W for 0.1 ms, reset, or 97.0 C
   Half errors  runs                                                110000 | 110000 | 110000 | 110000 | 110000
-  Half errors  FAULTS MISSED                                       81.69% | 0.00% | 0.00% | 0.00% | 0.00%
-  Half errors  faults missed, cold, burst                          8235 of 9073 (90.76%) | 0 of 9073 (0.00%) | 0 of 9073 (0.00%) | 0 of 9073 (0.00%) | 0 of 9073 (0.00%)
-  Half errors  faults missed, cold, constant                       7753 of 10301 (75.26%) | 0 of 10301 (0.00%) | 0 of 10301 (0.00%) | 0 of 10301 (0.00%) | 0 of 10301 (0.00%)
-  Half errors  faults missed, hot, constant                        0 of 1105 (0.00%) | 0 of 1105 (0.00%) | 0 of 1105 (0.00%) | 0 of 1105 (0.00%) | 0 of 1105 (0.00%)
-  Half errors  faults missed, warm, burst                          11235 of 12076 (93.04%) | 0 of 12076 (0.00%) | 0 of 12076 (0.00%) | 0 of 12076 (0.00%) | 0 of 12076 (0.00%)
-  Half errors  faults missed, warm, constant                       7682 of 10176 (75.49%) | 0 of 10176 (0.00%) | 0 of 10176 (0.00%) | 0 of 10176 (0.00%) | 0 of 10176 (0.00%)
-  Half errors  SAFE BURSTS SHUT DOWN                               2.3% | 10.6% | 81.4% | 59.7% | 47.3%
-  Half errors  safe bursts, warm start                             2.8% | 12.0% | 80.7% | 58.0% | 45.0%
-  Half errors  safe bursts, cold start                             1.8% | 9.1% | 82.2% | 61.5% | 49.7%
-  Half errors  safe bursts, air 0 C                                2.1% | 10.0% | 82.3% | 61.9% | 50.2%
-  Half errors  safe bursts, air 20 C                               0.0% | 8.1% | 81.2% | 59.4% | 47.2%
-  Half errors  safe bursts, air 40 C                               4.7% | 13.6% | 80.8% | 57.9% | 44.6%
-  Half errors  safe bursts, single                                 0.2% | 10.7% | 81.5% | 59.2% | 44.4%
-  Half errors  safe bursts, repeated                               12.9% | 9.3% | 81.2% | 62.3% | 62.3%
-  Half errors  safe lasting 25 and 30 W loads shut down            2085 of 2105 | 981 of 2105 | 2105 of 2105 | 2105 of 2105 | 1487 of 2105
-  Half errors  check, all mixes in Python: faults missed           71.656% | 0.000% | 0.000% | 0.000% | 0.000%
-  Half errors  check, all mixes in Python: safe bursts shut down   2.3% | 10.6% | 81.4% | 59.7% | 47.3%
+  Half errors  FAULTS MISSED                                       81.80% | 0.00% | 0.00% | 0.00% | 0.00%
+  Half errors  faults missed, cold, burst                          8156 of 8985 (90.77%) | 0 of 8985 (0.00%) | 0 of 8985 (0.00%) | 0 of 8985 (0.00%) | 0 of 8985 (0.00%)
+  Half errors  faults missed, cold, constant                       7826 of 10352 (75.60%) | 0 of 10352 (0.00%) | 0 of 10352 (0.00%) | 0 of 10352 (0.00%) | 0 of 10352 (0.00%)
+  Half errors  faults missed, hot, constant                        0 of 1044 (0.00%) | 0 of 1044 (0.00%) | 0 of 1044 (0.00%) | 0 of 1044 (0.00%) | 0 of 1044 (0.00%)
+  Half errors  faults missed, warm, burst                          11201 of 12006 (93.30%) | 0 of 12006 (0.00%) | 0 of 12006 (0.00%) | 0 of 12006 (0.00%) | 0 of 12006 (0.00%)
+  Half errors  faults missed, warm, constant                       7608 of 10145 (74.99%) | 0 of 10145 (0.00%) | 0 of 10145 (0.00%) | 0 of 10145 (0.00%) | 0 of 10145 (0.00%)
+  Half errors  SAFE BURSTS SHUT DOWN                               2.3% | 18.1% | 82.5% | 78.4% | 66.5%
+  Half errors  safe bursts, warm start                             2.7% | 23.2% | 81.8% | 77.3% | 65.1%
+  Half errors  safe bursts, cold start                             1.8% | 13.1% | 83.1% | 79.4% | 67.9%
+  Half errors  safe bursts, air 0 C                                2.2% | 15.2% | 83.6% | 79.3% | 68.4%
+  Half errors  safe bursts, air 20 C                               0.0% | 16.7% | 82.3% | 78.1% | 65.4%
+  Half errors  safe bursts, air 40 C                               4.6% | 22.5% | 81.5% | 77.7% | 65.6%
+  Half errors  safe bursts, single                                 0.2% | 16.7% | 82.5% | 74.1% | 63.0%
+  Half errors  safe bursts, repeated                               12.8% | 25.0% | 82.1% | 100.0% | 84.0%
+  Half errors  safe lasting 25 and 30 W loads shut down            2102 of 2119 | 1728 of 2119 | 2119 of 2119 | 2119 of 2119 | 1826 of 2119
+  Half errors  check, all mixes in Python: faults missed           71.602% | 0.000% | 0.000% | 0.000% | 0.000%
+  Half errors  check, all mixes in Python: safe bursts shut down   2.3% | 17.9% | 82.5% | 78.3% | 66.4%
+  Half errors  tuned WITHOUT growing faults: setting               87.5 C (can't be safe) | 171.0 C, margin 3/8 | 21.00 W | 20.75 W for 2.4 ms, reset | 31.00 W for 2.4 ms, reset, or 106.0 C
+  Half errors  tuned WITHOUT growing faults: faults missed         81.80% | 0.00% | 0.00% | 0.00% | 0.00%
+  Half errors  tuned WITHOUT growing faults: safe bursts shut down 2.3% | 10.9% | 81.5% | 59.8% | 47.5%
+  Half errors  tuned WITHOUT growing faults: safe bursts, warm start2.7% | 12.6% | 80.8% | 58.1% | 45.0%
+  Half errors  tuned WITHOUT growing faults: safe bursts, cold start1.8% | 9.3% | 82.1% | 61.6% | 49.9%
 
-  Exact values setting                                             84.0 C (can't be safe) | 165.0 C, margin 0/8 | 23.75 W | 20.25 W for 3.9 ms, reset | 50.25 W for 3.9 ms, reset, or 90.0 C
+  Exact values setting                                             84.0 C (can't be safe) | 152.0 C, margin 0/8 | 23.50 W | 12.00 W for 2.8 ms, reset | 30.25 W for 1.2 ms, reset, or 85.5 C
   Exact values runs                                                1203 | 1203 | 1203 | 1203 | 1203
   Exact values FAULTS MISSED                                       65.91% | 0.00% | 0.00% | 0.00% | 0.00%
   Exact values faults missed, cold, burst                          19 of 24 (79.17%) | 0 of 24 (0.00%) | 0 of 24 (0.00%) | 0 of 24 (0.00%) | 0 of 24 (0.00%)
@@ -51,125 +61,140 @@ THE FINAL TABLE. ThermaGuard: decided by the real Verilog in every run.
   Exact values faults missed, hot, constant                        0 of 133 (0.00%) | 0 of 133 (0.00%) | 0 of 133 (0.00%) | 0 of 133 (0.00%) | 0 of 133 (0.00%)
   Exact values faults missed, warm, burst                          30 of 35 (85.71%) | 0 of 35 (0.00%) | 0 of 35 (0.00%) | 0 of 35 (0.00%) | 0 of 35 (0.00%)
   Exact values faults missed, warm, constant                       294 of 388 (75.77%) | 0 of 388 (0.00%) | 0 of 388 (0.00%) | 0 of 388 (0.00%) | 0 of 388 (0.00%)
-  Exact values SAFE BURSTS SHUT DOWN                               5.3% | 4.0% | 81.8% | 60.6% | 34.4%
-  Exact values safe bursts, warm start                             8.8% | 4.3% | 80.8% | 58.4% | 30.8%
-  Exact values safe bursts, cold start                             1.9% | 3.7% | 82.8% | 62.7% | 37.9%
-  Exact values safe bursts, air 0 C                                2.8% | 4.1% | 83.0% | 63.2% | 37.7%
-  Exact values safe bursts, air 20 C                               0.0% | 3.1% | 81.5% | 59.9% | 32.2%
-  Exact values safe bursts, air 40 C                               13.2% | 4.8% | 80.9% | 58.6% | 33.2%
-  Exact values safe bursts, single                                 1.3% | 3.7% | 81.8% | 60.0% | 31.0%
-  Exact values safe bursts, repeated                               25.2% | 5.2% | 81.5% | 63.0% | 51.2%
-  Exact values safe lasting 25 and 30 W loads shut down            6 of 6 | 2 of 6 | 6 of 6 | 6 of 6 | 6 of 6
+  Exact values SAFE BURSTS SHUT DOWN                               5.3% | 8.7% | 81.8% | 75.7% | 52.5%
+  Exact values safe bursts, warm start                             8.8% | 10.8% | 80.8% | 74.4% | 50.0%
+  Exact values safe bursts, cold start                             1.9% | 6.5% | 82.8% | 77.1% | 55.1%
+  Exact values safe bursts, air 0 C                                2.8% | 8.3% | 83.0% | 77.4% | 54.7%
+  Exact values safe bursts, air 20 C                               0.0% | 4.7% | 81.5% | 75.3% | 50.7%
+  Exact values safe bursts, air 40 C                               13.2% | 13.0% | 80.9% | 74.5% | 52.3%
+  Exact values safe bursts, single                                 1.3% | 8.1% | 81.8% | 74.6% | 45.5%
+  Exact values safe bursts, repeated                               25.2% | 10.9% | 81.5% | 81.5% | 88.2%
+  Exact values safe lasting 25 and 30 W loads shut down            6 of 6 | 4 of 6 | 6 of 6 | 6 of 6 | 6 of 6
   Exact values check, all mixes in Python: faults missed           65.909% | 0.000% | 0.000% | 0.000% | 0.000%
-  Exact values check, all mixes in Python: safe bursts shut down   5.3% | 4.0% | 81.8% | 60.6% | 34.4%
+  Exact values check, all mixes in Python: safe bursts shut down   5.3% | 8.7% | 81.8% | 75.7% | 52.5%
+  Exact values tuned WITHOUT growing faults: setting               84.0 C (can't be safe) | 165.0 C, margin 0/8 | 23.75 W | 20.25 W for 3.9 ms, reset | 50.25 W for 3.9 ms, reset, or 90.0 C
+  Exact values tuned WITHOUT growing faults: faults missed         65.91% | 0.00% | 0.00% | 0.00% | 0.00%
+  Exact values tuned WITHOUT growing faults: safe bursts shut down 5.3% | 4.0% | 81.8% | 60.6% | 34.4%
+  Exact values tuned WITHOUT growing faults: safe bursts, warm start8.8% | 4.3% | 80.8% | 58.4% | 30.8%
+  Exact values tuned WITHOUT growing faults: safe bursts, cold start1.9% | 3.7% | 82.8% | 62.7% | 37.9%
 
 TRIP TIMES, constant faults, middle of the runs (junction at 175 C | Outside alarm | ThermaGuard | Fixed limit | Delayed limit | Delayed + alarm)
-  Full errors  warm   25 W   225 faults  372 s | 57.4 s | 138 s | at once | 1.5 ms | 61.6 s
-  Full errors  warm   30 W   681 faults  264 s | 90.6 s | 93.7 s | at once | 1.5 ms | 88.0 s
-  Full errors  warm   40 W  1034 faults  107 s | 84.8 s | 29.4 s | at once | 1.5 ms | 1.5 ms
-  Full errors  warm   60 W   987 faults  13.4 s | 49.8 s | 181 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  warm  100 W  1004 faults  230 ms | 30.1 s | 26.5 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  warm  150 W  1020 faults  51.0 ms | 24.3 s | 9.4 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  warm  200 W   989 faults  23.3 ms | 20.2 s | 4.4 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  warm  300 W   968 faults  8.1 ms | 16.6 s | 1.7 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  cold   25 W   202 faults  464 s | 164 s | 238 s | at once | 1.5 ms | 168 s
-  Full errors  cold   30 W   657 faults  329 s | 161 s | 167 s | at once | 1.5 ms | 160 s
-  Full errors  cold   40 W   966 faults  163 s | 144 s | 85.2 s | at once | 1.5 ms | 1.5 ms
-  Full errors  cold   60 W  1013 faults  48.5 s | 87.4 s | 888 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  cold  100 W   996 faults  745 ms | 52.1 s | 101 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  cold  150 W   980 faults  186 ms | 36.8 s | 29.4 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  cold  200 W  1011 faults  65.9 ms | 30.3 s | 14.8 ms | at once | 1.5 ms | 1.5 ms
-  Full errors  cold  300 W  1032 faults  22.1 ms | 23.1 s | 5.3 ms | at once | 1.5 ms | 1.5 ms
-  Half errors  warm   25 W   250 faults  440 s | 34.6 s | 228 s | at once | 2.4 ms | 125 s
-  Half errors  warm   30 W   683 faults  274 s | 82.3 s | 179 s | at once | 2.4 ms | 161 s
-  Half errors  warm   40 W  1004 faults  113 s | 64.5 s | 67.6 s | at once | 2.4 ms | 2.4 ms
-  Half errors  warm   60 W   965 faults  20.0 s | 40.0 s | 526 ms | at once | 2.4 ms | 2.4 ms
-  Half errors  warm  100 W   979 faults  240 ms | 24.9 s | 57.7 ms | at once | 2.4 ms | 2.4 ms
-  Half errors  warm  150 W  1025 faults  50.9 ms | 18.5 s | 18.4 ms | at once | 2.4 ms | 2.4 ms
-  Half errors  warm  200 W  1022 faults  23.0 ms | 15.8 s | 8.9 ms | at once | 2.4 ms | 2.4 ms
-  Half errors  warm  300 W  1018 faults  8.2 ms | 12.2 s | 3.0 ms | at once | 2.4 ms | 2.4 ms
-  Half errors  cold   25 W   230 faults  566 s | 142 s | 340 s | at once | 2.4 ms | 234 s
-  Half errors  cold   30 W   732 faults  378 s | 168 s | 273 s | at once | 2.4 ms | 253 s
-  Half errors  cold   40 W   996 faults  167 s | 122 s | 124 s | at once | 2.4 ms | 2.4 ms
-  Half errors  cold   60 W  1035 faults  57.0 s | 78.0 s | 33.7 s | at once | 2.4 ms | 2.4 ms
-  Half errors  cold  100 W  1021 faults  983 ms | 46.8 s | 246 ms | at once | 2.4 ms | 2.4 ms
-  Half errors  cold  150 W   975 faults  194 ms | 32.8 s | 56.7 ms | at once | 2.4 ms | 2.4 ms
-  Half errors  cold  200 W   978 faults  68.9 ms | 26.3 s | 26.3 ms | at once | 2.4 ms | 2.4 ms
-  Half errors  cold  300 W   982 faults  22.9 ms | 20.4 s | 9.9 ms | at once | 2.4 ms | 2.4 ms
-  Exact values warm   25 W     1 faults  480 s | 13.2 s | 289 s | at once | 3.9 ms | 36.1 s
-  Exact values warm   30 W     2 faults  278 s | 41.6 s | 201 s | at once | 3.9 ms | 61.3 s
-  Exact values warm   40 W     3 faults  120 s | 47.6 s | 97.0 s | at once | 3.9 ms | 60.6 s
-  Exact values warm   60 W     3 faults  26.1 s | 29.7 s | 19.8 s | at once | 3.9 ms | 3.9 ms
-  Exact values warm  100 W     3 faults  243 ms | 18.4 s | 164 ms | at once | 3.9 ms | 3.9 ms
-  Exact values warm  150 W     3 faults  49.9 ms | 13.4 s | 37.1 ms | at once | 3.9 ms | 3.9 ms
-  Exact values warm  200 W     3 faults  22.6 ms | 10.9 s | 17.7 ms | at once | 3.9 ms | 3.9 ms
-  Exact values warm  300 W     3 faults  8.0 ms | 8.4 s | 6.2 ms | at once | 3.9 ms | 3.9 ms
-  Exact values cold   25 W     1 faults  590 s | 123 s | 398 s | at once | 3.9 ms | 146 s
-  Exact values cold   30 W     2 faults  364 s | 129 s | 288 s | at once | 3.9 ms | 148 s
-  Exact values cold   40 W     3 faults  182 s | 109 s | 159 s | at once | 3.9 ms | 122 s
-  Exact values cold   60 W     3 faults  65.3 s | 68.9 s | 59.0 s | at once | 3.9 ms | 3.9 ms
-  Exact values cold  100 W     3 faults  3.3 s | 41.2 s | 927 ms | at once | 3.9 ms | 3.9 ms
-  Exact values cold  150 W     3 faults  198 ms | 28.6 s | 155 ms | at once | 3.9 ms | 3.9 ms
-  Exact values cold  200 W     3 faults  68.2 ms | 22.5 s | 55.1 ms | at once | 3.9 ms | 3.9 ms
-  Exact values cold  300 W     3 faults  22.5 ms | 16.5 s | 19.4 ms | at once | 3.9 ms | 3.9 ms
+  Full errors  warm   25 W   210 faults  411 s | 59.7 s | 15.1 s | at once | 0.6 ms | 0.1 ms
+  Full errors  warm   30 W   665 faults  257 s | 89.8 s | 18.0 s | at once | 0.6 ms | 0.1 ms
+  Full errors  warm   40 W   984 faults  110 s | 84.8 s | 411 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  warm   60 W  1014 faults  13.7 s | 50.8 s | 58.8 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  warm  100 W  1020 faults  235 ms | 31.4 s | 13.4 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  warm  150 W   990 faults  53.2 ms | 24.2 s | 4.5 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  warm  200 W   990 faults  22.5 ms | 19.8 s | 2.1 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  warm  300 W  1003 faults  8.2 ms | 16.3 s | 1.1 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  cold   25 W   205 faults  487 s | 167 s | 123 s | at once | 0.6 ms | 0.1 ms
+  Full errors  cold   30 W   701 faults  346 s | 173 s | 99.0 s | at once | 0.6 ms | 0.1 ms
+  Full errors  cold   40 W  1015 faults  161 s | 140 s | 45.8 s | at once | 0.6 ms | 0.1 ms
+  Full errors  cold   60 W   986 faults  49.2 s | 86.0 s | 398 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  cold  100 W   980 faults  754 ms | 53.1 s | 61.3 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  cold  150 W  1010 faults  180 ms | 37.0 s | 20.8 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  cold  200 W  1010 faults  69.5 ms | 30.2 s | 10.6 ms | at once | 0.6 ms | 0.1 ms
+  Full errors  cold  300 W   997 faults  22.6 ms | 23.3 s | 3.7 ms | at once | 0.6 ms | 0.1 ms
+  Half errors  warm   25 W   239 faults  446 s | 35.8 s | 91.3 s | at once | 1.3 ms | 77.0 s
+  Half errors  warm   30 W   711 faults  288 s | 82.5 s | 90.8 s | at once | 1.3 ms | 119 s
+  Half errors  warm   40 W  1015 faults  111 s | 63.2 s | 25.2 s | at once | 1.3 ms | 0.1 ms
+  Half errors  warm   60 W   967 faults  19.7 s | 39.7 s | 201 ms | at once | 1.3 ms | 0.1 ms
+  Half errors  warm  100 W  1019 faults  243 ms | 25.6 s | 30.5 ms | at once | 1.3 ms | 0.1 ms
+  Half errors  warm  150 W   974 faults  51.8 ms | 18.8 s | 10.5 ms | at once | 1.3 ms | 0.1 ms
+  Half errors  warm  200 W  1011 faults  23.5 ms | 16.1 s | 4.8 ms | at once | 1.3 ms | 0.1 ms
+  Half errors  warm  300 W   986 faults  8.2 ms | 12.5 s | 1.9 ms | at once | 1.3 ms | 0.1 ms
+  Half errors  cold   25 W   208 faults  544 s | 142 s | 199 s | at once | 1.3 ms | 183 s
+  Half errors  cold   30 W   723 faults  357 s | 161 s | 169 s | at once | 1.3 ms | 197 s
+  Half errors  cold   40 W   985 faults  169 s | 122 s | 84.5 s | at once | 1.3 ms | 0.1 ms
+  Half errors  cold   60 W  1033 faults  57.6 s | 77.8 s | 15.0 s | at once | 1.3 ms | 0.1 ms
+  Half errors  cold  100 W   981 faults  1.1 s | 47.1 s | 150 ms | at once | 1.3 ms | 0.1 ms
+  Half errors  cold  150 W  1026 faults  199 ms | 33.5 s | 38.3 ms | at once | 1.3 ms | 0.1 ms
+  Half errors  cold  200 W   989 faults  70.7 ms | 26.5 s | 18.9 ms | at once | 1.3 ms | 0.1 ms
+  Half errors  cold  300 W  1014 faults  22.4 ms | 20.0 s | 6.9 ms | at once | 1.3 ms | 0.1 ms
+  Exact values warm   25 W     1 faults  480 s | 13.2 s | 165 s | at once | 2.8 ms | 18.9 s
+  Exact values warm   30 W     2 faults  278 s | 41.6 s | 129 s | at once | 2.8 ms | 46.5 s
+  Exact values warm   40 W     3 faults  120 s | 47.6 s | 65.3 s | at once | 2.8 ms | 1.2 ms
+  Exact values warm   60 W     3 faults  26.1 s | 29.7 s | 2.5 s | at once | 2.8 ms | 1.2 ms
+  Exact values warm  100 W     3 faults  243 ms | 18.4 s | 89.7 ms | at once | 2.8 ms | 1.2 ms
+  Exact values warm  150 W     3 faults  49.9 ms | 13.4 s | 25.0 ms | at once | 2.8 ms | 1.2 ms
+  Exact values warm  200 W     3 faults  22.6 ms | 10.9 s | 12.1 ms | at once | 2.8 ms | 1.2 ms
+  Exact values warm  300 W     3 faults  8.0 ms | 8.4 s | 4.1 ms | at once | 2.8 ms | 1.2 ms
+  Exact values cold   25 W     1 faults  590 s | 123 s | 275 s | at once | 2.8 ms | 129 s
+  Exact values cold   30 W     2 faults  364 s | 129 s | 216 s | at once | 2.8 ms | 134 s
+  Exact values cold   40 W     3 faults  182 s | 109 s | 127 s | at once | 2.8 ms | 1.2 ms
+  Exact values cold   60 W     3 faults  65.3 s | 68.9 s | 45.2 s | at once | 2.8 ms | 1.2 ms
+  Exact values cold  100 W     3 faults  3.3 s | 41.2 s | 511 ms | at once | 2.8 ms | 1.2 ms
+  Exact values cold  150 W     3 faults  198 ms | 28.6 s | 108 ms | at once | 2.8 ms | 1.2 ms
+  Exact values cold  200 W     3 faults  68.2 ms | 22.5 s | 42.0 ms | at once | 2.8 ms | 1.2 ms
+  Exact values cold  300 W     3 faults  22.5 ms | 16.5 s | 15.5 ms | at once | 2.8 ms | 1.2 ms
 
 CHECKS OF THE VERILOG RUNS
   Full errors  runs decided by the Verilog: 110000
-  Full errors  steps of 100 us played on the Verilog: 2646111098
-  Full errors  Verilog and Python formula disagree: 10
-  Full errors  of these: farthest from the limit, C: 0.032
-  Full errors  of these: still disagree when the formula looks at 50 times more moments: 7
+  Full errors  steps of 100 us played on the Verilog: 2550339874
+  Full errors  Verilog and Python formula disagree: 16
+  Full errors  of these: farthest from the limit, C: 0.067
+  Full errors  of these: still disagree when the formula looks at 50 times more moments: 15
   Full errors  of these: real faults: 0
-  Full errors  closest call: hottest junction when the Verilog switched off in a real fault, C: 166.73
-  Full errors  runs played a second time around their highest value: 7
-  Full errors  Verilog later than the formula, constant faults, middle and 1% to 99%, ms: 0.14 (-164.11 to 47.39)
+  Full errors  closest call: hottest junction when the Verilog switched off in a real fault, C: 143.70
+  Full errors  runs played a second time around their highest value: 3
+  Full errors  Verilog later than the formula, constant faults, middle and 1% to 99%, ms: 0.15 (-82.33 to 31.64)
   Full errors  untouched Verilog in Verilator: runs identical in result, step and all five pins on every step: 500 of 500
-  Full errors  runs played from their very beginning: same decision: 20 of 20, 'off' at most 26 steps apart (5 switched off)
+  Full errors  runs played from their very beginning: same decision: 20 of 20, 'off' at most 23 steps apart (7 switched off)
   Half errors  runs decided by the Verilog: 110000
-  Half errors  steps of 100 us played on the Verilog: 2792318998
-  Half errors  Verilog and Python formula disagree: 12
-  Half errors  of these: farthest from the limit, C: 0.028
-  Half errors  of these: still disagree when the formula looks at 50 times more moments: 12
+  Half errors  steps of 100 us played on the Verilog: 2691645969
+  Half errors  Verilog and Python formula disagree: 3
+  Half errors  of these: farthest from the limit, C: 0.010
+  Half errors  of these: still disagree when the formula looks at 50 times more moments: 3
   Half errors  of these: real faults: 0
-  Half errors  closest call: hottest junction when the Verilog switched off in a real fault, C: 169.56
-  Half errors  runs played a second time around their highest value: 6
-  Half errors  Verilog later than the formula, constant faults, middle and 1% to 99%, ms: 0.14 (-155.39 to 81.70)
+  Half errors  closest call: hottest junction when the Verilog switched off in a real fault, C: 149.32
+  Half errors  runs played a second time around their highest value: 2
+  Half errors  Verilog later than the formula, constant faults, middle and 1% to 99%, ms: 0.14 (-85.62 to 50.47)
   Half errors  untouched Verilog in Verilator: runs identical in result, step and all five pins on every step: 500 of 500
-  Half errors  runs played from their very beginning: same decision: 20 of 20, 'off' at most 29 steps apart (5 switched off)
+  Half errors  runs played from their very beginning: same decision: 20 of 20, 'off' at most 166 steps apart (4 switched off)
   Exact values runs decided by the Verilog: 1203
-  Exact values steps of 100 us played on the Verilog: 30758192
+  Exact values steps of 100 us played on the Verilog: 29274725
   Exact values Verilog and Python formula disagree: 0
   Exact values of these: farthest from the limit, C: -
   Exact values of these: still disagree when the formula looks at 50 times more moments: 0
   Exact values of these: real faults: 0
-  Exact values closest call: hottest junction when the Verilog switched off in a real fault, C: 173.57
+  Exact values closest call: hottest junction when the Verilog switched off in a real fault, C: 159.89
   Exact values runs played a second time around their highest value: 0
-  Exact values Verilog later than the formula, constant faults, middle and 1% to 99%, ms: -0.10 (-174.95 to 0.19)
+  Exact values Verilog later than the formula, constant faults, middle and 1% to 99%, ms: 0.03 (-51.01 to 0.19)
 
-SMALLER CIRCUITS: full errors, tuned and scored again without everything above this power (Python only)
-    40 W  setting                 91.0 C (can't be safe) | 171.5 C, margin 6/8 | 20.25 W | 20.25 W for 1011.3 ms, reset | 31.00 W for 1011.3 ms, reset, or 92.0 C
-    40 W  faults missed           3.03% | 0.00% | 0.00% | 0.00% | 0.00%
-    40 W  safe bursts shut down   1.8% | 0.0% | 66.0% | 12.5% | 2.4%
-    60 W  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 227.9 ms, slow drain | 31.00 W for 227.9 ms, slow drain, or 92.0 C
-    60 W  faults missed           48.38% | 0.00% | 0.00% | 0.00% | 0.00%
-    60 W  safe bursts shut down   2.0% | 10.1% | 79.4% | 40.1% | 24.7%
-   100 W  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 18.6 ms, reset | 31.00 W for 18.6 ms, reset, or 92.0 C
-   100 W  faults missed           77.72% | 0.00% | 0.00% | 0.00% | 0.00%
-   100 W  safe bursts shut down   1.4% | 16.3% | 85.8% | 48.8% | 33.3%
-   150 W  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 11.1 ms, reset | 31.00 W for 11.1 ms, reset, or 92.0 C
-   150 W  faults missed           83.66% | 0.00% | 0.00% | 0.00% | 0.00%
-   150 W  safe bursts shut down   1.3% | 17.7% | 87.0% | 46.3% | 32.1%
-   200 W  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 4.8 ms, reset | 31.00 W for 4.8 ms, reset, or 92.0 C
-   200 W  faults missed           85.39% | 0.00% | 0.00% | 0.00% | 0.00%
-   200 W  safe bursts shut down   1.2% | 18.4% | 88.3% | 65.2% | 48.3%
-   300 W  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 1.5 ms, reset | 31.00 W for 1.5 ms, reset, or 92.0 C
-   300 W  faults missed           87.51% | 0.00% | 0.00% | 0.00% | 0.00%
-   300 W  safe bursts shut down   1.2% | 18.4% | 88.3% | 68.3% | 51.4%
-
-EXTRA, added after the results were known: tuned on the 1,000 random boards only, without the 512 corners (all mixes, Python only)
-  Full errors  setting                 91.0 C (can't be safe) | 168.0 C, margin 5/8 | 20.50 W | 20.50 W for 1.8 ms, reset | 31.50 W for 1.8 ms, reset, or 95.5 C
-  Full errors  faults missed           87.5054% | 0.0000% | 0.0000% | 0.0000% | 0.0000%
-  Full errors  safe bursts shut down   1.2% | 16.4% | 85.8% | 66.3% | 50.3%
-  Half errors  setting                 87.5 C (can't be safe) | 174.0 C, margin 3/8 | 22.00 W | 20.75 W for 2.7 ms, reset | 31.00 W for 2.7 ms, reset, or 105.0 C
-  Half errors  faults missed           71.6559% | 0.0000% | 0.0002% | 0.0000% | 0.0000%
-  Half errors  safe bursts shut down   2.3% | 10.0% | 81.4% | 59.7% | 47.3%
+SMALLER CIRCUITS: full errors, tuned and scored again without everything above this power, growing faults included (Python only)
+    40 W  without growing faults  setting                 91.0 C (can't be safe) | 171.5 C, margin 6/8 | 20.25 W | 20.25 W for 1011.3 ms, reset | 31.00 W for 1011.3 ms, reset, or 92.0 C
+    40 W  without growing faults  faults missed           2.84% | 0.00% | 0.00% | 0.00% | 0.00%
+    40 W  without growing faults  safe bursts shut down   1.8% | 0.0% | 66.3% | 12.6% | 2.3%
+    40 W  with growing faults     setting                 91.0 C (can't be safe) | 171.5 C, margin 6/8 | 20.25 W | 20.25 W for 1011.3 ms, reset | 31.00 W for 1011.3 ms, reset, or 92.0 C
+    40 W  with growing faults     faults missed           2.84% | 0.00% | 0.00% | 0.00% | 0.00%
+    40 W  with growing faults     safe bursts shut down   1.8% | 0.0% | 66.3% | 12.6% | 2.3%
+    60 W  without growing faults  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 227.9 ms, slow drain | 31.00 W for 227.9 ms, slow drain, or 92.0 C
+    60 W  without growing faults  faults missed           47.72% | 0.00% | 0.00% | 0.00% | 0.00%
+    60 W  without growing faults  safe bursts shut down   2.0% | 10.1% | 79.6% | 40.2% | 24.8%
+    60 W  with growing faults     setting                 91.0 C (can't be safe) | 161.5 C, margin 5/8 | 18.25 W | 13.25 W for 35.0 ms, reset | 21.50 W for 11.0 ms, reset, or 96.5 C
+    60 W  with growing faults     faults missed           47.72% | 0.00% | 0.00% | 0.00% | 0.00%
+    60 W  with growing faults     safe bursts shut down   2.0% | 10.4% | 100.0% | 67.0% | 45.6%
+   100 W  without growing faults  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 18.6 ms, reset | 31.00 W for 18.6 ms, reset, or 92.0 C
+   100 W  without growing faults  faults missed           77.45% | 0.00% | 0.00% | 0.00% | 0.00%
+   100 W  without growing faults  safe bursts shut down   1.4% | 16.4% | 85.9% | 49.0% | 33.4%
+   100 W  with growing faults     setting                 91.0 C (can't be safe) | 158.0 C, margin 5/8 | 18.25 W | 13.25 W for 7.5 ms, reset | 21.50 W for 1.1 ms, reset, or 100.5 C
+   100 W  with growing faults     faults missed           77.45% | 0.00% | 0.00% | 0.00% | 0.00%
+   100 W  with growing faults     safe bursts shut down   1.4% | 18.6% | 100.0% | 81.1% | 62.3%
+   150 W  without growing faults  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 11.1 ms, reset | 31.00 W for 11.1 ms, reset, or 92.0 C
+   150 W  without growing faults  faults missed           83.46% | 0.00% | 0.00% | 0.00% | 0.00%
+   150 W  without growing faults  safe bursts shut down   1.3% | 17.8% | 87.2% | 46.5% | 32.2%
+   150 W  with growing faults     setting                 91.0 C (can't be safe) | 153.5 C, margin 5/8 | 18.25 W | 13.25 W for 2.3 ms, reset | 21.50 W for 1.1 ms, reset, or 91.5 C
+   150 W  with growing faults     faults missed           83.46% | 0.00% | 0.00% | 0.00% | 0.00%
+   150 W  with growing faults     safe bursts shut down   1.3% | 22.2% | 100.0% | 79.2% | 62.6%
+   200 W  without growing faults  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 4.8 ms, reset | 31.00 W for 4.8 ms, reset, or 92.0 C
+   200 W  without growing faults  faults missed           85.22% | 0.00% | 0.00% | 0.00% | 0.00%
+   200 W  without growing faults  safe bursts shut down   1.2% | 18.5% | 88.4% | 65.3% | 48.4%
+   200 W  with growing faults     setting                 91.0 C (can't be safe) | 149.5 C, margin 5/8 | 18.25 W | 13.25 W for 1.2 ms, reset | 13.25 W for 1.9 ms, reset, or 91.0 C
+   200 W  with growing faults     faults missed           85.22% | 0.00% | 0.00% | 0.00% | 0.00%
+   200 W  with growing faults     safe bursts shut down   1.2% | 25.0% | 100.0% | 78.1% | 78.1%
+   300 W  without growing faults  setting                 91.0 C (can't be safe) | 171.0 C, margin 6/8 | 20.25 W | 20.25 W for 1.5 ms, reset | 31.00 W for 1.5 ms, reset, or 92.0 C
+   300 W  without growing faults  faults missed           87.36% | 0.00% | 0.00% | 0.00% | 0.00%
+   300 W  without growing faults  safe bursts shut down   1.2% | 18.5% | 88.4% | 68.4% | 51.5%
+   300 W  with growing faults     setting                 91.0 C (can't be safe) | 141.5 C, margin 5/8 | 18.25 W | 13.25 W for 0.6 ms, reset | 21.50 W for 0.1 ms, reset, or 101.5 C
+   300 W  with growing faults     faults missed           87.36% | 0.00% | 0.00% | 0.00% | 0.00%
+   300 W  with growing faults     safe bursts shut down   1.2% | 29.6% | 100.0% | 100.0% | 81.4%

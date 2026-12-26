@@ -29,7 +29,7 @@ def draw(false):
         for lab, m in zip(ax.get_yticklabels(), order[::-1]):
             lab.set_color(INK); lab.set_fontweight("bold" if m == "tg" else "normal")
         ax.set_title(title, loc="left", fontsize=15, fontweight="bold", pad=8)
-        ax.set_xlim(0, 112); ax.set_xticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+        ax.set_xlim(0, 121); ax.set_xticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
         ax.grid(axis="x", color=GRID, lw=.8, zorder=0); ax.tick_params(length=0)
         for s in ("top", "right", "bottom"): ax.spines[s].set_visible(False)
     fig.text(.02, .984, "Five ways to protect a MOSFET", fontsize=18, fontweight="bold", va="top")

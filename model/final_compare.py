@@ -1,6 +1,6 @@
 """The final comparison: five ways to protect the MOSFET. Follows TEST_PLAN_FINAL.md, and TEST_PLAN_GROWING.md for faults that suddenly grow. Both were saved before their first run.
 
-    python3 final_compare.py            everything, about an hour on 4 cores
+    python3 final_compare.py            everything, the growing faults too. About two hours on 4 cores
     python3 final_compare.py half       only the runs of one size of errors
     python3 final_compare.py verify     only the checks of section 6
     python3 final_compare.py report     only the tables, from the saved runs
@@ -129,7 +129,8 @@ def main():
             pick, _ = draw(e); b = fb.boards(e, "score"); r = ft.Runs(fb.load(e, "score"), b, pick=pick)
             play_all(e, r, pick, b, t["tg"])
         if any(q in ERRORS for q in sys.argv): return
-        verify()
+        import growing_compare
+        growing_compare.main(); verify()
     import final_report
     final_report.main()
 

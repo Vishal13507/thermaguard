@@ -77,3 +77,14 @@ New boards for everything. All five methods are scored twice: with settings tune
 - ThermaGuard: a limit near 150 °C, and about 25% false shutdowns with full errors instead of 18%.
 - The delayed methods get worse too, because they are blind for their whole delay. Their watts and their delay both have to go down.
 - The fixed limit doesn't change.
+
+## 9. What had to change after the first run
+
+Added afterwards. Sections 1 to 8 are as they were saved.
+
+| What | Why |
+|---|---|
+| The fixed limit is tuned down too | I forgot to apply section 4 to it. It has to be safe for a load just below its watts (BUGS.md 33). Section 8 was wrong there |
+| Delays up to 1 s are searched, not only up to 10 ms | In the table for smaller circuits, 60 W hit the end of my search. That was unfair to the delayed methods |
+| 33 of the 32,000 new runs with full errors were played again | My script started them after the moment at which the chip should have switched off. All growing faults were then scored again with the corrected script |
+| The worst first power was looked at again in steps of 1 W | The steps of section 3 were coarse. The finest look needs a limit 0.2 to 0.3 °C lower, and the tuning leaves 1 °C of room |

@@ -140,24 +140,32 @@ The chip calculates in steps of 1/512 °C, so the eighths need no rounding. The 
 
 **Want it to stay off after one shutdown?** Set the restart temperature to −512 °C. It then stays off until a reset.
 
-## 6. Why 171 °C, 6/8 and 90 °C
+## 6. Why 141.5 °C, 5/8 and 90 °C
 
-The first version had one fixed limit of 120 °C. The review showed that it isn't safe: some boards passed 175 °C from a cold start, more of them in cool air. Two fixes were compared by a plan saved before the first run, [TEST_PLAN_COLD_START.md](TEST_PLAN_COLD_START.md): a lower fixed limit, or the margin on the rise. **The margin won clearly.**
+**First, why a margin on the rise.** Version 1 had one fixed limit of 120 °C. Some boards passed 175 °C from a cold start. Two fixes were compared by a plan saved before the first run, [TEST_PLAN_COLD_START.md](TEST_PLAN_COLD_START.md). On 2,000 new boards a lower fixed limit shut down 40% of the safe bursts, the margin on the rise 18%. So the margin won, with 171 °C and 6/8.
 
-| Full errors, 2,000 new boards, 0 to 40 °C air | Setting | Faults missed | Safe bursts shut down, warm / cold / average |
-|---|---|---|---|
-| Lower fixed limit | 97.5 °C | 0 of 1.9 million | 56% / 24% / **40%**, and it also switches off 4.5% of the healthy boards |
-| **Margin on the rise** | **171 °C, 6/8** | 0 of 1.9 million | 23% / 14% / **18%** |
+**Then, why the limit came down.** A slow fault can heat the junction until the chip is just about to switch off. If the power then jumps to 300 W, the chip still needs time:
 
-"Safe" was tested on random boards **and** on all 512 corners, where every error sits at one end of its range. It covers warm starts, cold starts and hot restarts.
+| | Time |
+|---|---|
+| A reading is the average of 100 µs, so the jump shows fully only in the next one | 100 µs |
+| Message, waiting for the chip's next step at worst, decision | 126 µs |
+| One lost message | 100 µs |
+| **Together** | **326 µs, about 20 °C at 300 W** |
 
-**Settings for a better known board**, all safe from a cold start and for 0 to 40 °C air:
+With 171 °C and 6/8 the junction reached 184.5 °C in the second review. The new settings were chosen by [TEST_PLAN_GROWING.md](TEST_PLAN_GROWING.md), also saved before the first run: safe for every jump up to 300 W at any moment, with one lost message, plus 1 °C of room. Then the margin with the fewest false shutdowns.
 
-| How well do the chip's values fit? | Limit | Margin | Safe bursts shut down |
-|---|---|---|---|
-| Unknown (the default) | 171 °C | 6/8 | 18% |
-| Errors half as big | 171 °C | 3/8 | 11% |
-| Exact | 165 °C | 0/8 | 4% |
+**Settings for a better known board**, all safe from a cold start, for jumps to 300 W and for 0 to 40 °C air:
+
+| How well do the chip's values fit? | Limit | Margin | Safe bursts shut down | Before, not safe for jumps |
+|---|---|---|---|---|
+| Unknown (the default) | **141.5 °C** | **5/8** | 30% | 171 °C, 6/8: 19% |
+| Errors half as big | 151.5 °C | 3/8 | 18% | 171 °C, 3/8: 11% |
+| Exact | 152 °C | 0/8 | 9% | 165 °C, 0/8: 4% |
+
+**What if the circuit can't produce 300 W?** Then the limit can be higher, for an unknown board with 5/8: 161.5 °C for at most 60 W, 158 °C for 100 W, 153.5 °C for 150 W and 149.5 °C for 200 W. (Tuned in the same way, but only checked in Python.)
+
+"Safe" was tested on random boards **and** on all 512 corners, where every error sits at one end of its range. It covers warm starts, cold starts, hot restarts, and jumps right after a reset (`results/growing_after_reset.txt`).
 
 **Why 0 to 40 °C air?** 0 °C is where commercial-grade parts usually start. 40 °C is the warm enclosure that the whole project uses. Colder than 0 °C is not tested.
 

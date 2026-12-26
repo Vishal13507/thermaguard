@@ -7,7 +7,7 @@ import growing as gr
 import step3_cases as sc
 import thermal_model as tm
 
-DELAYS = np.arange(1, 101) * 1e-4                 # s
+DELAYS = np.r_[np.arange(1, 101) * 1e-4, np.arange(11, 101) * 1e-3, np.arange(105, 1001, 5) * 1e-3]   # s
 P_TOP = 300.0
 
 
@@ -75,11 +75,20 @@ def delayed(errors, r, healthy, with_alarm, top_w=P_TOP):
     return good()[1]
 
 
+def fixed(errors, old, healthy, top):
+    """The highest safe watts, also for a load that stays just below them for as long as it likes."""
+    b = gr.Grow(fb.boards(errors, "tune")); L = old["L"]; lowest = np.ceil((healthy["watts"] + sc.LIMIT_GAP) * 4) / 4
+    while L >= lowest:
+        if (pushed(b, L + ft.ROOM_W, ft.NEVER, np.zeros(1), top) < tm.T_LIMIT).all(): return dict(L=float(L), safe=True, grows=True)
+        L -= .25
+    return dict(old, grows=False)
+
+
 def tune(errors, r, healthy, need, top=P_TOP):
     """r: Runs of the tuning boards, need: growing.needs() of the same boards. -> settings with growing faults.
     top: the largest power that the circuit can produce."""
     need = need[:, [i for i, w in enumerate(gr.SECOND) if w <= top]]
-    old = ft.tune(r, healthy); out = {"alarm": dict(old["alarm"], grows=False), "fixed": dict(old["fixed"], grows=True)}
+    old = ft.tune(r, healthy); out = {"alarm": dict(old["alarm"], grows=False), "fixed": fixed(errors, old["fixed"], healthy, top) if need.size else dict(old["fixed"])}
     rows = []
     for m in range(16):
         n = min(r.value[r.fault, m].min(), need[..., m].min(initial=np.inf)); limit = min(ft.down(n - ft.ROOM_C, 0.5), 175.0)
