@@ -94,7 +94,7 @@ The output is the sum of all four.
 | Delay from `sample_valid` to `out_valid` | Always 13 clocks (1.3 µs): 3 for each section, 1 for the output |
 | New sample before the last one is finished | Not allowed. The block ignores it |
 | No new samples | Everything holds. Noticing missing readings is the job of the rest of the chip ([SPEC_CHIP.md](SPEC_CHIP.md), section 4) |
-| Reset | `t_junction`, `out_valid` and `clipped` go to 0. A calculation that was running is dropped |
+| Reset | `t_junction`, `out_valid` and `clipped` go to 0. A calculation that was running is dropped. All registers inside go to 0 as well |
 | First sample after reset | Every section starts at g × `t_sink`, so the junction is taken to be as warm as the heatsink |
 
 **After a reset the filter reads low for a moment.** It doesn't know how much power there was before. At 10 W it starts 15 °C low and is within 1 °C after about 0.7 s. Version 1 was up to 42 °C low and needed minutes.

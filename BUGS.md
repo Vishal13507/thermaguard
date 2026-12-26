@@ -39,6 +39,8 @@ Real problems met while building, with the cause and the fix.
 | 31 | README claimed too much about slipped messages (second review 2) | Fixed |
 | 32 | Two small planted bugs passed all 23 chip tests (second review 3) | Fixed |
 | 33 | Power limits were never tried with a load just below them | Fixed |
+| 34 | The finished gates couldn't be simulated: registers without a reset | Fixed |
+| 35 | My own gate test passed although both chips were asleep | Fixed |
 
 **Bugs 20 to 27 were found by an independent reviewer** who didn't write the code. In the Verilog, 24 and 25 were small mistakes and 22 was a weak message format. The serious one, 20, was not a coding mistake: the Verilog did what the spec said, but the spec's number was wrong.
 
@@ -257,3 +259,19 @@ Real problems met while building, with the cause and the fix.
 - **Seen:** while scoring the growing faults. The fixed limit of 20.25 W should have been safe, but 13 of 2,000 boards could still overheat.
 - **Cause:** my list of lasting loads starts at 22 W. On a board with a low power reading, 21.7 W still reads as less than 20.25 W. So the limit never trips, and on the worst boards 21.7 W is already too much. The old delayed limit has the same gap. So the last comparison was a little too kind to both.
 - **Fix:** the watts must now also be safe for a load just below them, for as long as it likes. The fixed limit went from 20.25 to 18.25 W. The delayed ones were already tuned with that check in this round. ThermaGuard doesn't look at watts alone, and its search went down to 12 W.
+
+## 34. The finished gates couldn't be simulated: registers without a reset
+
+- **Seen:** the first layout was fine, but Tiny Tapeout's own test on the finished gates failed. After the first reading, `clipped` was "unknown", neither 0 nor 1.
+- **Cause:** 263 flip-flops of the filter had no reset. The Verilog never uses their first values. In the finished gates the "unknown" still spreads, because a simulated gate doesn't know that two paths cancel out.
+- **Would a real chip have failed?** Probably not. Started 200 times with random values, the gates gave the right pins every time. With the unknowns set to 0, the failing test passed.
+- **Fix:** in the chip, not in the test. The reset now clears all of them.
+- **Test:** `test/test.py` on the gates, and `run_gates.sh`, which counts an unknown value as wrong. It fails with the first layout.
+
+## 35. My own gate test passed although both chips were asleep
+
+- **Seen:** the new test that runs the gates beside the Verilog said PASS, with "0 steps" in its output.
+- **Cause:** the simulator Verilator 5.020 lost the line `flip[w] = ~flip[w]`, so the reset never ended. Two sleeping chips agree perfectly.
+- **Fix:** another way to write the same line. And the test now fails if the chip did fewer steps, or refused fewer messages, than it should.
+- **Seen next:** 6 of 16 gates swapped on purpose still went unnoticed, because five pins show little of the arithmetic. So the test now compares the memory inside too.
+- **Lesson:** a comparison must also prove that something happened. And swapping gates on purpose showed a hole that reading the test didn't.

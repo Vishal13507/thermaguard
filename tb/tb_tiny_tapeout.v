@@ -23,6 +23,14 @@ module tb_tiny_tapeout;
     thermaguard alone (.clk(clk), .rst_n(rst_n), .cs_n(cs_n), .sck(sck), .mosi(mosi),
         .drive_on(drive_on), .too_hot(too_hot), .no_data(no_data), .bad_frame(bad_frame), .clipped(clipped));
 
+`ifdef GATES
+    // The pins show little of what goes on inside. So the chip's memory is compared too, while it is awake.
+    `include "inside.vh"                              // written by model/look_inside.py
+    wire same_inside = !alone.awake || in_gates === in_rtl;
+`else
+    wire same_inside = 1'b1;
+`endif
+
     always #50 clk = ~clk;
 
     reg [8*200-1:0] dir; reg [8*64-1:0] name; reg [8*280-1:0] path;
@@ -69,11 +77,11 @@ module tb_tiny_tapeout;
             if (judge && more && k == next_pins) begin
                 want = coming; judged = judged + 1; more = $fscanf(f_pins, "%d %b", next_pins, coming) == 2;
             end
-            if (uo_out !== {3'b000, clipped, bad_frame, no_data, too_hot, drive_on} || uio_out !== 8'h00 || uio_oe !== 8'h00
+            if (uo_out !== {3'b000, clipped, bad_frame, no_data, too_hot, drive_on} || uio_out !== 8'h00 || uio_oe !== 8'h00 || !same_inside
                 || (judge && {drive_on, too_hot, no_data, bad_frame, clipped} !== want)) begin
                 wrong = wrong + 1;
-                if (wrong <= 3) $display("      WRONG clock %0d: uo_out %b, chip alone (clipped to drive_on) %b%b%b%b%b, uio_out %b uio_oe %b",
-                                         k, uo_out, clipped, bad_frame, no_data, too_hot, drive_on, uio_out, uio_oe);
+                if (wrong <= 3) $display("      WRONG clock %0d: uo_out %b, chip alone (clipped to drive_on) %b%b%b%b%b, uio_out %b uio_oe %b, same inside %b",
+                                         k, uo_out, clipped, bad_frame, no_data, too_hot, drive_on, uio_out, uio_oe, same_inside);
             end
             if (wrong != 0 && $test$plusargs("stop")) k = checks;     // used by break_wrapper.py to save time
             if (alone.est_valid) steps = steps + 1;

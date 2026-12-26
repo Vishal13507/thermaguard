@@ -19,7 +19,7 @@ old section values survive a reset                        caught      test 2: st
 reset doesn't stop a running calculation                  caught      test 12: reset in every clock of a calculation
 reset leaves the old output standing                      caught      test 3: single and repeated bursts
 a second sample overwrites the first                      caught      test 13: a second sample that comes too early
-sum isn't cleared before a new sample                     caught      test 1: zero power, heatsink at 0 C
+sum isn't cleared before a new sample                     caught      test 2: steps in power and heatsink
 out_valid stays high                                      caught      test 1: zero power, heatsink at 0 C
 result comes one clock late                               caught      test 1: zero power, heatsink at 0 C
 test file: one expected value of 52,478 is off by 1/64 C  caught      test 8: random but realistic

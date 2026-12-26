@@ -2,7 +2,7 @@
 
 ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is about to overheat and shuts it down early.
 
-**Status:** the whole chip is designed in Verilog and passes all its tests in simulation. Two rounds of independent review found two serious problems and nine smaller ones, and all are fixed. No layout has been made, and nothing here has been tested on real hardware.
+**Status:** the whole chip is designed in Verilog and passes all its tests in simulation. Two rounds of independent review found two serious problems and nine smaller ones, and all are fixed. It also has a finished [chip layout](LAYOUT.md) that fits into 6 Tiny Tapeout tiles. It wasn't submitted, and nothing here has been tested on real hardware.
 
 | Part | What it answers |
 |---|---|
@@ -10,6 +10,7 @@ ThermaGuard will be a small Verilog chip that predicts when a power MOSFET is ab
 | [**The final comparison**](#the-final-comparison) | Does ThermaGuard beat four other ways to protect a MOSFET? |
 | [The thermal filter](#the-thermal-filter-in-verilog) | Does the temperature estimate do what Python says? |
 | [The model](#the-model) | How the temperature model works, and how it was checked |
+| [**LAYOUT.md**](LAYOUT.md) | Does it fit on a real chip, and is it fast enough? |
 | [SPEC_CHIP.md](SPEC_CHIP.md) | What the whole chip must do, with its test list |
 | [SPEC.md](SPEC.md) | What the thermal filter must do |
 | [EARLIER_COMPARISONS.md](EARLIER_COMPARISONS.md) | The first two comparisons, now replaced |
@@ -151,13 +152,14 @@ The real output is in `results/`: [`chip_test_output.txt`](results/chip_test_out
 **What the tests don't cover**
 
 - **Real metastability.** The input flip-flops are there for it, but a normal simulation can't show it. A test may not notice one taken away.
-- Timing at 10 MHz. No layout yet.
+- Timing. The layout tools calculated it: 10 MHz is fine ([LAYOUT.md](LAYOUT.md)).
 - The Python chip model and the Verilog come from the same author. The reviewer wrote a second, separate judge. It found 0 differences in 40 million clocks of version 2, and the gates from Yosys behaved the same. Since then only the two default numbers have changed.
 - Every simulated MOSFET, the reviewer's too, is the same kind of circuit as the filter.
 - The closest call is only 1.2 °C below 175 °C. That is by design: the limit sits just under the worst corner. Errors larger than the assumed ranges are not covered.
 - Most tests use a shorter time step and a shorter wait to save time. Tests 1, 30 and 31 use the real 1,000 clocks and 16,384 steps.
 - Reset release exactly on a clock edge, and bits flipped inside the chip (radiation, supply dips).
-- **Size.** Yosys counts 7,441 simple cells, of which the filter alone is about 6,000. [Tiny Tapeout says](https://tinytapeout.com/faq/) one tile holds about 1,000 gates, so expect several tiles. The layout step will measure it.
+
+**Size:** Yosys counts 7,461 simple gates, of which the filter alone is about 6,000. The layout needs 6 tiles.
 
 # The final comparison
 
@@ -322,7 +324,7 @@ The real output is in [`results/verilog_test_output.txt`](results/verilog_test_o
 **What the tests don't cover**
 
 - The Python filter and the Verilog were written by the same author from the same spec. If the spec is wrong, both are wrong. The comparison with the exact circuit guards against that for the maths, not for the choice of inputs.
-- Only normal simulation was run. Not the gates after Yosys, and no timing at 10 MHz.
+- These 14 tests run on the Verilog. The finished gates and the timing are checked in [LAYOUT.md](LAYOUT.md).
 - A broken sensor and missing samples are not the filter's job. The [shutdown logic](#the-shutdown-logic-and-serial-input) handles them.
 
 # The model
@@ -375,9 +377,14 @@ python3 break_chip.py
 ./run_closed_loop.sh
 ./run_cold_start.sh
 ./run_growing.sh
+./run_tiny_tapeout.sh
+python3 break_wrapper.py
+./run_gates.sh
+./run_gates_start.sh
+python3 break_gates.py
 ```
 
-Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` and `run_chip_tests.sh` a little more, `run_closed_loop.sh` about two, `run_cold_start.sh`, `run_growing.sh` and `cold_start_fix.py` up to five). **`final_compare.py` takes about two hours** and needs a processor with AVX-512, Yosys and Verilator. The scripts after `cd ..` need Icarus Verilog (`apt-get install iverilog`), and `run_cold_start.sh` and `run_growing.sh` also need Verilator (`apt-get install verilator g++`).
+Each one takes about a minute or less on a 4-core computer (`compare_four_repeats.py` and `run_chip_tests.sh` a little more, `run_closed_loop.sh` about two, `run_cold_start.sh`, `run_growing.sh` and `cold_start_fix.py` up to five). **`final_compare.py` takes about two hours** and needs a processor with AVX-512, Yosys and Verilator. The scripts after `cd ..` need Icarus Verilog (`apt-get install iverilog`), and `run_cold_start.sh`, `run_growing.sh` and the three gate scripts also need Verilator (and Yosys for the gates) (`apt-get install verilator g++`).
 
 | File | What it does |
 |---|---|
@@ -407,6 +414,10 @@ Each one takes about a minute or less on a 4-core computer (`compare_four_repeat
 | `tb/tb_thermal_filter.v` | Checks the filter |
 | `tb/tb_thermaguard.v`, `tb/tb_reset_no_clock.v`, `tb/tb_closed_loop.v`, `tb/tb_growing.v` | Check the whole chip |
 | `run_tests.sh`, `break_it.py` | The filter: run its tests, and prove that they can fail |
+| `src/`, `info.yaml`, `docs/info.md`, `test/`, `.github/workflows/` | What Tiny Tapeout's template needs, with the wrapper around the chip |
+| `layout/` | The results of the layout: gates, picture, timing |
+| `tb/tb_tiny_tapeout.v`, `run_tiny_tapeout.sh`, `break_wrapper.py` | Check the wrapper |
+| `run_gates.sh`, `run_gates_start.sh`, `break_gates.py`, `model/look_inside.py` | Check the finished gates |
 | `run_chip_tests.sh`, `break_chip.py`, `run_closed_loop.sh`, `run_cold_start.sh`, `run_growing.sh` | The same for the whole chip |
 | `data/` | Points read from the datasheet curve |
 | `results/` | All output tables. `results/without_growing_faults/` has those of the comparison before |
