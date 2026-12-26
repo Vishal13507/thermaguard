@@ -146,6 +146,7 @@ No logic can shorten the first part. So the limit must leave room for it. **Sett
 | Bugs put in on purpose, 25 of them from the reviews | **75 of 75** caught |
 | Every possible reading, slipped by 1 to 7 bits | 0 accepted. With the first message format, 15.9 million slips became settings |
 | The filter's own 14 tests, unchanged | **14 of 14 pass** |
+| The finished gates from the layout against the Verilog, 43 million clocks | **11 of 11 pass**, 0 wrong |
 
 The real output is in `results/`: [`chip_test_output.txt`](results/chip_test_output.txt), [`closed_loop_output.txt`](results/closed_loop_output.txt), [`cold_start_output.txt`](results/cold_start_output.txt), [`growing_test_output.txt`](results/growing_test_output.txt), [`chip_broken_on_purpose.txt`](results/chip_broken_on_purpose.txt) , [`slip_check.txt`](results/slip_check.txt) and [`partial_slip.txt`](results/partial_slip.txt).
 

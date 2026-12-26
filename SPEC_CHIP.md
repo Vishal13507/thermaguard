@@ -39,7 +39,7 @@ This turns the tested thermal filter into a complete chip: readings come in over
 
 `drive_on` = 0 with `too_hot` = 0 and `no_data` = 0 means the chip is waiting after a reset or a data loss.
 
-**Does it fit Tiny Tapeout?** Yes for pins. [Tiny Tapeout's own page](https://tinytapeout.com/specs/gpio) (read 25 Dec 2026) gives every design 8 inputs, 8 outputs, 8 two-way pins, plus `clk` and `rst_n`. This chip needs 3 inputs and 5 outputs. Without the serial input the readings alone would need 29 inputs. Whether the *area* fits is a separate, later question.
+**Does it fit Tiny Tapeout?** Yes for pins. [Tiny Tapeout's own page](https://tinytapeout.com/specs/gpio) (read 25 Dec 2026) gives every design 8 inputs, 8 outputs, 8 two-way pins, plus `clk` and `rst_n`. This chip needs 3 inputs and 5 outputs. Without the serial input the readings alone would need 29 inputs. The area fits too: 6 tiles, see [LAYOUT.md](LAYOUT.md).
 
 **Outside the chip**, on a real board:
 - `drive_on` goes to a gate driver, with a resistor that pulls the gate down. An unpowered chip can't hold a pin low, so the resistor has to. TI says the same for its [UCC21520](https://ti.com/document-viewer/UCC21520/datasheet/GUID-A1EC10CD-4789-4C5C-B99F-8E8FCF49E608) driver.

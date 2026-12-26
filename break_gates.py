@@ -2,7 +2,7 @@
 """Can the gate test fail? Swaps one gate at a time in a temporary COPY of the finished netlist (AND-NOT for
 OR-NOT, XOR for XNOR) and runs the same comparison as run_gates.sh. The 16 gates are picked by a fixed seed.
 
-    ./run_gates.sh && python3 break_gates.py          about two minutes on 4 cores
+    ./run_gates.sh && python3 break_gates.py          about five minutes on 4 cores
 
 The real file is never changed. Writes results/gates_broken_on_purpose.txt.
 """
@@ -20,7 +20,8 @@ P = "sky130_fd_sc_hd__"
 SWAP = {"nand2": "nor2", "nor2": "nand2", "xor2": "xnor2", "xnor2": "xor2"}
 places = [m for m in re.finditer(P + r"(nand2|nor2|xor2|xnor2)(_\d) (\S+) \(.*?\);", NET, re.S) if f"{P}{SWAP[m[1]]}{m[2]}" in KNOWN]
 picked = sorted(random.Random(2026).sample(places, 16), key=lambda m: m.start())
-TESTS = [("13_around_a_tick", 10 ** 9), ("20_random", 10 ** 9)]
+TESTS = [("13_around_a_tick", 10 ** 9), ("20_random", 10 ** 9),
+         ("01_real_numbers", 10 ** 9)]           # 01: the long wait before switching on needs 1.6 s
 
 
 def swapped(m):

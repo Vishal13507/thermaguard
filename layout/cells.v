@@ -72,52 +72,6 @@ module sky130_fd_sc_hd__a2111oi_0(Y, A1, A2, B1, C1, D1);
   assign Y = _14_;
 endmodule
 
-module sky130_fd_sc_hd__a2111oi_1(Y, A1, A2, B1, C1, D1);
-  wire _00_;
-  wire _01_;
-  wire _02_;
-  wire _03_;
-  wire _04_;
-  wire _05_;
-  wire _06_;
-  wire _07_;
-  wire _08_;
-  wire _09_;
-  wire _10_;
-  wire _11_;
-  wire _12_;
-  wire _13_;
-  wire _14_;
-  input A1;
-  wire A1;
-  input A2;
-  wire A2;
-  input B1;
-  wire B1;
-  input C1;
-  wire C1;
-  input D1;
-  wire D1;
-  output Y;
-  wire Y;
-  assign _00_ = ~A1;
-  assign _01_ = ~B1;
-  assign _02_ = ~C1;
-  assign _03_ = ~D1;
-  assign _04_ = ~A2;
-  assign _05_ = ~B1;
-  assign _06_ = ~C1;
-  assign _07_ = ~D1;
-  assign _08_ = _00_ & _01_;
-  assign _09_ = _08_ & _02_;
-  assign _10_ = _09_ & _03_;
-  assign _11_ = _04_ & _05_;
-  assign _12_ = _11_ & _06_;
-  assign _13_ = _12_ & _07_;
-  assign _14_ = _10_ | _13_;
-  assign Y = _14_;
-endmodule
-
 module sky130_fd_sc_hd__a2111oi_2(Y, A1, A2, B1, C1, D1);
   wire _00_;
   wire _01_;
@@ -230,26 +184,6 @@ module sky130_fd_sc_hd__a211o_1(X, A1, A2, B1, C1);
   assign X = _2_;
 endmodule
 
-module sky130_fd_sc_hd__a211o_2(X, A1, A2, B1, C1);
-  wire _0_;
-  wire _1_;
-  wire _2_;
-  input A1;
-  wire A1;
-  input A2;
-  wire A2;
-  input B1;
-  wire B1;
-  input C1;
-  wire C1;
-  output X;
-  wire X;
-  assign _0_ = A1 & A2;
-  assign _1_ = _0_ | B1;
-  assign _2_ = _1_ | C1;
-  assign X = _2_;
-endmodule
-
 module sky130_fd_sc_hd__a211oi_1(Y, A1, A2, B1, C1);
   wire _00_;
   wire _01_;
@@ -320,6 +254,60 @@ module sky130_fd_sc_hd__a211oi_2(Y, A1, A2, B1, C1);
   assign _09_ = _08_ & _05_;
   assign _10_ = _07_ | _09_;
   assign Y = _10_;
+endmodule
+
+module sky130_fd_sc_hd__a211oi_4(Y, A1, A2, B1, C1);
+  wire _00_;
+  wire _01_;
+  wire _02_;
+  wire _03_;
+  wire _04_;
+  wire _05_;
+  wire _06_;
+  wire _07_;
+  wire _08_;
+  wire _09_;
+  wire _10_;
+  input A1;
+  wire A1;
+  input A2;
+  wire A2;
+  input B1;
+  wire B1;
+  input C1;
+  wire C1;
+  output Y;
+  wire Y;
+  assign _00_ = ~A1;
+  assign _01_ = ~B1;
+  assign _02_ = ~C1;
+  assign _03_ = ~A2;
+  assign _04_ = ~B1;
+  assign _05_ = ~C1;
+  assign _06_ = _00_ & _01_;
+  assign _07_ = _06_ & _02_;
+  assign _08_ = _03_ & _04_;
+  assign _09_ = _08_ & _05_;
+  assign _10_ = _07_ | _09_;
+  assign Y = _10_;
+endmodule
+
+module sky130_fd_sc_hd__a21bo_1(X, A1, A2, B1_N);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  input A1;
+  wire A1;
+  input A2;
+  wire A2;
+  input B1_N;
+  wire B1_N;
+  output X;
+  wire X;
+  assign _0_ = ~B1_N;
+  assign _1_ = A1 & A2;
+  assign _2_ = _1_ | _0_;
+  assign X = _2_;
 endmodule
 
 module sky130_fd_sc_hd__a21bo_2(X, A1, A2, B1_N);
@@ -512,32 +500,6 @@ module sky130_fd_sc_hd__a21oi_2(Y, A1, A2, B1);
   assign Y = _06_;
 endmodule
 
-module sky130_fd_sc_hd__a21oi_4(Y, A1, A2, B1);
-  wire _00_;
-  wire _01_;
-  wire _02_;
-  wire _03_;
-  wire _04_;
-  wire _05_;
-  wire _06_;
-  input A1;
-  wire A1;
-  input A2;
-  wire A2;
-  input B1;
-  wire B1;
-  output Y;
-  wire Y;
-  assign _00_ = ~A1;
-  assign _01_ = ~B1;
-  assign _02_ = ~A2;
-  assign _03_ = ~B1;
-  assign _04_ = _00_ & _01_;
-  assign _05_ = _02_ & _03_;
-  assign _06_ = _04_ | _05_;
-  assign Y = _06_;
-endmodule
-
 module sky130_fd_sc_hd__a221o_1(X, A1, A2, B1, C1, B2);
   wire _0_;
   wire _1_;
@@ -686,7 +648,7 @@ module sky130_fd_sc_hd__a221oi_2(Y, A1, A2, B1, C1, B2);
   assign Y = _22_;
 endmodule
 
-module sky130_fd_sc_hd__a222oi_1(Y, A1, A2, B1, C1, B2, C2);
+module sky130_fd_sc_hd__a221oi_4(Y, A1, A2, B1, C1, B2);
   wire _00_;
   wire _01_;
   wire _02_;
@@ -710,30 +672,6 @@ module sky130_fd_sc_hd__a222oi_1(Y, A1, A2, B1, C1, B2, C2);
   wire _20_;
   wire _21_;
   wire _22_;
-  wire _23_;
-  wire _24_;
-  wire _25_;
-  wire _26_;
-  wire _27_;
-  wire _28_;
-  wire _29_;
-  wire _30_;
-  wire _31_;
-  wire _32_;
-  wire _33_;
-  wire _34_;
-  wire _35_;
-  wire _36_;
-  wire _37_;
-  wire _38_;
-  wire _39_;
-  wire _40_;
-  wire _41_;
-  wire _42_;
-  wire _43_;
-  wire _44_;
-  wire _45_;
-  wire _46_;
   input A1;
   wire A1;
   input A2;
@@ -744,58 +682,32 @@ module sky130_fd_sc_hd__a222oi_1(Y, A1, A2, B1, C1, B2, C2);
   wire B2;
   input C1;
   wire C1;
-  input C2;
-  wire C2;
   output Y;
   wire Y;
   assign _00_ = ~A1;
   assign _01_ = ~B1;
   assign _02_ = ~C1;
   assign _03_ = ~A1;
-  assign _04_ = ~B1;
-  assign _05_ = ~C2;
-  assign _06_ = ~A1;
-  assign _07_ = ~B2;
+  assign _04_ = ~B2;
+  assign _05_ = ~C1;
+  assign _06_ = ~A2;
+  assign _07_ = ~B1;
   assign _08_ = ~C1;
   assign _09_ = ~A2;
-  assign _10_ = ~B1;
+  assign _10_ = ~B2;
   assign _11_ = ~C1;
-  assign _12_ = ~A1;
-  assign _13_ = ~B2;
-  assign _14_ = ~C2;
-  assign _15_ = ~A2;
-  assign _16_ = ~B1;
-  assign _17_ = ~C2;
-  assign _18_ = ~A2;
-  assign _19_ = ~B2;
-  assign _20_ = ~C1;
-  assign _21_ = ~A2;
-  assign _22_ = ~B2;
-  assign _23_ = ~C2;
-  assign _24_ = _00_ & _01_;
-  assign _25_ = _24_ & _02_;
-  assign _26_ = _03_ & _04_;
-  assign _27_ = _26_ & _05_;
-  assign _28_ = _06_ & _07_;
-  assign _29_ = _28_ & _08_;
-  assign _30_ = _09_ & _10_;
-  assign _31_ = _30_ & _11_;
-  assign _32_ = _12_ & _13_;
-  assign _33_ = _32_ & _14_;
-  assign _34_ = _15_ & _16_;
-  assign _35_ = _34_ & _17_;
-  assign _36_ = _18_ & _19_;
-  assign _37_ = _36_ & _20_;
-  assign _38_ = _21_ & _22_;
-  assign _39_ = _38_ & _23_;
-  assign _40_ = _25_ | _27_;
-  assign _41_ = _40_ | _29_;
-  assign _42_ = _41_ | _31_;
-  assign _43_ = _42_ | _33_;
-  assign _44_ = _43_ | _35_;
-  assign _45_ = _44_ | _37_;
-  assign _46_ = _45_ | _39_;
-  assign Y = _46_;
+  assign _12_ = _00_ & _01_;
+  assign _13_ = _12_ & _02_;
+  assign _14_ = _03_ & _04_;
+  assign _15_ = _14_ & _05_;
+  assign _16_ = _06_ & _07_;
+  assign _17_ = _16_ & _08_;
+  assign _18_ = _09_ & _10_;
+  assign _19_ = _18_ & _11_;
+  assign _20_ = _13_ | _15_;
+  assign _21_ = _20_ | _17_;
+  assign _22_ = _21_ | _19_;
+  assign Y = _22_;
 endmodule
 
 module sky130_fd_sc_hd__a22o_1(X, A1, A2, B1, B2);
@@ -943,42 +855,6 @@ module sky130_fd_sc_hd__a2bb2oi_1(Y, B1, B2, A1_N, A2_N);
 endmodule
 
 module sky130_fd_sc_hd__a2bb2oi_2(Y, B1, B2, A1_N, A2_N);
-  wire _00_;
-  wire _01_;
-  wire _02_;
-  wire _03_;
-  wire _04_;
-  wire _05_;
-  wire _06_;
-  wire _07_;
-  wire _08_;
-  wire _09_;
-  wire _10_;
-  input A1_N;
-  wire A1_N;
-  input A2_N;
-  wire A2_N;
-  input B1;
-  wire B1;
-  input B2;
-  wire B2;
-  output Y;
-  wire Y;
-  assign _00_ = ~B1;
-  assign _01_ = ~B2;
-  assign _02_ = ~B1;
-  assign _03_ = ~B2;
-  assign _04_ = A1_N & _00_;
-  assign _05_ = A1_N & _01_;
-  assign _06_ = A2_N & _02_;
-  assign _07_ = A2_N & _03_;
-  assign _08_ = _04_ | _05_;
-  assign _09_ = _08_ | _06_;
-  assign _10_ = _09_ | _07_;
-  assign Y = _10_;
-endmodule
-
-module sky130_fd_sc_hd__a2bb2oi_4(Y, B1, B2, A1_N, A2_N);
   wire _00_;
   wire _01_;
   wire _02_;
@@ -1186,6 +1062,26 @@ module sky130_fd_sc_hd__a311oi_4(Y, A1, A2, B1, C1, A3);
   assign _15_ = _10_ | _12_;
   assign _16_ = _15_ | _14_;
   assign Y = _16_;
+endmodule
+
+module sky130_fd_sc_hd__a31o_1(X, A1, A2, B1, A3);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  input A1;
+  wire A1;
+  input A2;
+  wire A2;
+  input A3;
+  wire A3;
+  input B1;
+  wire B1;
+  output X;
+  wire X;
+  assign _0_ = A1 & A2;
+  assign _1_ = _0_ & A3;
+  assign _2_ = _1_ | B1;
+  assign X = _2_;
 endmodule
 
 module sky130_fd_sc_hd__a31o_2(X, A1, A2, B1, A3);
@@ -1402,6 +1298,30 @@ module sky130_fd_sc_hd__a32oi_1(Y, A1, A2, B1, B2, A3);
   assign Y = _22_;
 endmodule
 
+module sky130_fd_sc_hd__a41o_1(X, A1, A2, B1, A3, A4);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  input A1;
+  wire A1;
+  input A2;
+  wire A2;
+  input A3;
+  wire A3;
+  input A4;
+  wire A4;
+  input B1;
+  wire B1;
+  output X;
+  wire X;
+  assign _0_ = A1 & A2;
+  assign _1_ = _0_ & A3;
+  assign _2_ = _1_ & A4;
+  assign _3_ = _2_ | B1;
+  assign X = _3_;
+endmodule
+
 module sky130_fd_sc_hd__a41oi_1(Y, A1, A2, B1, A3, A4);
   wire _00_;
   wire _01_;
@@ -1518,37 +1438,19 @@ module sky130_fd_sc_hd__and2_1(A, B, X);
   assign X = _0_;
 endmodule
 
-module sky130_fd_sc_hd__and2b_1(B, X, A_N);
+module sky130_fd_sc_hd__and2_4(A, B, X);
   wire _0_;
-  wire _1_;
-  input A_N;
-  wire A_N;
-  input B;
-  wire B;
-  output X;
-  wire X;
-  assign _0_ = ~A_N;
-  assign _1_ = _0_ & B;
-  assign X = _1_;
-endmodule
-
-module sky130_fd_sc_hd__and3_1(A, B, C, X);
-  wire _0_;
-  wire _1_;
   input A;
   wire A;
   input B;
   wire B;
-  input C;
-  wire C;
   output X;
   wire X;
   assign _0_ = A & B;
-  assign _1_ = _0_ & C;
-  assign X = _1_;
+  assign X = _0_;
 endmodule
 
-module sky130_fd_sc_hd__and3_4(A, B, C, X);
+module sky130_fd_sc_hd__and3_1(A, B, C, X);
   wire _0_;
   wire _1_;
   input A;
@@ -1583,6 +1485,26 @@ module sky130_fd_sc_hd__and3b_1(B, C, X, A_N);
 endmodule
 
 module sky130_fd_sc_hd__and4_1(A, B, C, D, X);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  input A;
+  wire A;
+  input B;
+  wire B;
+  input C;
+  wire C;
+  input D;
+  wire D;
+  output X;
+  wire X;
+  assign _0_ = A & B;
+  assign _1_ = _0_ & C;
+  assign _2_ = _1_ & D;
+  assign X = _2_;
+endmodule
+
+module sky130_fd_sc_hd__and4_4(A, B, C, D, X);
   wire _0_;
   wire _1_;
   wire _2_;
@@ -1697,14 +1619,6 @@ module sky130_fd_sc_hd__clkbuf_4(A, X);
 endmodule
 
 module sky130_fd_sc_hd__clkbuf_8(A, X);
-  input A;
-  wire A;
-  output X;
-  wire X;
-  assign X = A;
-endmodule
-
-module sky130_fd_sc_hd__clkdlybuf4s18_1(A, X);
   input A;
   wire A;
   output X;
@@ -1865,26 +1779,6 @@ module sky130_fd_sc_hd__inv_2(A, Y);
   assign Y = _0_;
 endmodule
 
-module sky130_fd_sc_hd__inv_4(A, Y);
-  wire _0_;
-  input A;
-  wire A;
-  output Y;
-  wire Y;
-  assign _0_ = ~A;
-  assign Y = _0_;
-endmodule
-
-module sky130_fd_sc_hd__inv_8(A, Y);
-  wire _0_;
-  input A;
-  wire A;
-  output Y;
-  wire Y;
-  assign _0_ = ~A;
-  assign Y = _0_;
-endmodule
-
 module sky130_fd_sc_hd__maj3_1(A, B, C, X);
   wire _0_;
   wire _1_;
@@ -1929,26 +1823,24 @@ module sky130_fd_sc_hd__maj3_2(A, B, C, X);
   assign X = _4_;
 endmodule
 
-module sky130_fd_sc_hd__maj3_4(A, B, C, X);
+module sky130_fd_sc_hd__mux2_1(S, X, A1, A0);
   wire _0_;
   wire _1_;
   wire _2_;
   wire _3_;
-  wire _4_;
-  input A;
-  wire A;
-  input B;
-  wire B;
-  input C;
-  wire C;
+  input A0;
+  wire A0;
+  input A1;
+  wire A1;
+  input S;
+  wire S;
   output X;
   wire X;
-  assign _0_ = A & B;
-  assign _1_ = A & C;
-  assign _2_ = B & C;
-  assign _3_ = _0_ | _1_;
-  assign _4_ = _3_ | _2_;
-  assign X = _4_;
+  assign _0_ = ~S;
+  assign _1_ = A0 & _0_;
+  assign _2_ = A1 & S;
+  assign _3_ = _1_ | _2_;
+  assign X = _3_;
 endmodule
 
 module sky130_fd_sc_hd__mux2_2(S, X, A1, A0);
@@ -2039,52 +1931,28 @@ module sky130_fd_sc_hd__mux2i_2(S, Y, A1, A0);
   assign Y = _05_;
 endmodule
 
-module sky130_fd_sc_hd__mux4_1(X, A1, A2, A3, A0, S0, S1);
+module sky130_fd_sc_hd__mux2i_4(S, Y, A1, A0);
   wire _00_;
   wire _01_;
   wire _02_;
   wire _03_;
   wire _04_;
   wire _05_;
-  wire _06_;
-  wire _07_;
-  wire _08_;
-  wire _09_;
-  wire _10_;
-  wire _11_;
-  wire _12_;
-  wire _13_;
-  wire _14_;
   input A0;
   wire A0;
   input A1;
   wire A1;
-  input A2;
-  wire A2;
-  input A3;
-  wire A3;
-  input S0;
-  wire S0;
-  input S1;
-  wire S1;
-  output X;
-  wire X;
-  assign _00_ = ~S0;
-  assign _01_ = ~S1;
-  assign _02_ = ~S1;
-  assign _03_ = ~S0;
-  assign _04_ = A0 & _00_;
-  assign _05_ = _04_ & _01_;
-  assign _06_ = A1 & S0;
-  assign _07_ = _06_ & _02_;
-  assign _08_ = A2 & _03_;
-  assign _09_ = _08_ & S1;
-  assign _10_ = A3 & S0;
-  assign _11_ = _10_ & S1;
-  assign _12_ = _05_ | _07_;
-  assign _13_ = _12_ | _09_;
-  assign _14_ = _13_ | _11_;
-  assign X = _14_;
+  input S;
+  wire S;
+  output Y;
+  wire Y;
+  assign _00_ = ~A0;
+  assign _01_ = ~S;
+  assign _02_ = ~A1;
+  assign _03_ = _00_ & _01_;
+  assign _04_ = _02_ & S;
+  assign _05_ = _03_ | _04_;
+  assign Y = _05_;
 endmodule
 
 module sky130_fd_sc_hd__mux4_2(X, A1, A2, A3, A0, S0, S1);
@@ -2151,7 +2019,7 @@ module sky130_fd_sc_hd__nand2_1(A, B, Y);
   assign Y = _2_;
 endmodule
 
-module sky130_fd_sc_hd__nand2_4(A, B, Y);
+module sky130_fd_sc_hd__nand2_2(A, B, Y);
   wire _0_;
   wire _1_;
   wire _2_;
@@ -2273,7 +2141,7 @@ module sky130_fd_sc_hd__nand4_1(A, B, C, D, Y);
   assign Y = _06_;
 endmodule
 
-module sky130_fd_sc_hd__nand4_2(A, B, C, D, Y);
+module sky130_fd_sc_hd__nand4_4(A, B, C, D, Y);
   wire _00_;
   wire _01_;
   wire _02_;
@@ -2327,6 +2195,30 @@ module sky130_fd_sc_hd__nand4b_1(B, C, D, Y, A_N);
   assign Y = _05_;
 endmodule
 
+module sky130_fd_sc_hd__nand4bb_1(C, D, Y, A_N, B_N);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  wire _4_;
+  input A_N;
+  wire A_N;
+  input B_N;
+  wire B_N;
+  input C;
+  wire C;
+  input D;
+  wire D;
+  output Y;
+  wire Y;
+  assign _0_ = ~C;
+  assign _1_ = ~D;
+  assign _2_ = A_N | B_N;
+  assign _3_ = _2_ | _0_;
+  assign _4_ = _3_ | _1_;
+  assign Y = _4_;
+endmodule
+
 module sky130_fd_sc_hd__nor2_1(A, B, Y);
   wire _0_;
   wire _1_;
@@ -2344,6 +2236,22 @@ module sky130_fd_sc_hd__nor2_1(A, B, Y);
 endmodule
 
 module sky130_fd_sc_hd__nor2_2(A, B, Y);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  input A;
+  wire A;
+  input B;
+  wire B;
+  output Y;
+  wire Y;
+  assign _0_ = ~A;
+  assign _1_ = ~B;
+  assign _2_ = _0_ & _1_;
+  assign Y = _2_;
+endmodule
+
+module sky130_fd_sc_hd__nor2_4(A, B, Y);
   wire _0_;
   wire _1_;
   wire _2_;
@@ -2417,7 +2325,49 @@ module sky130_fd_sc_hd__nor3_2(A, B, C, Y);
   assign Y = _4_;
 endmodule
 
+module sky130_fd_sc_hd__nor3_4(A, B, C, Y);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  wire _4_;
+  input A;
+  wire A;
+  input B;
+  wire B;
+  input C;
+  wire C;
+  output Y;
+  wire Y;
+  assign _0_ = ~A;
+  assign _1_ = ~B;
+  assign _2_ = ~C;
+  assign _3_ = _0_ & _1_;
+  assign _4_ = _3_ & _2_;
+  assign Y = _4_;
+endmodule
+
 module sky130_fd_sc_hd__nor3b_1(A, B, Y, C_N);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  input A;
+  wire A;
+  input B;
+  wire B;
+  input C_N;
+  wire C_N;
+  output Y;
+  wire Y;
+  assign _0_ = ~A;
+  assign _1_ = ~B;
+  assign _2_ = _0_ & _1_;
+  assign _3_ = _2_ & C_N;
+  assign Y = _3_;
+endmodule
+
+module sky130_fd_sc_hd__nor3b_2(A, B, Y, C_N);
   wire _0_;
   wire _1_;
   wire _2_;
@@ -2547,6 +2497,32 @@ module sky130_fd_sc_hd__nor4b_1(A, B, C, Y, D_N);
   assign Y = _05_;
 endmodule
 
+module sky130_fd_sc_hd__nor4b_2(A, B, C, Y, D_N);
+  wire _00_;
+  wire _01_;
+  wire _02_;
+  wire _03_;
+  wire _04_;
+  wire _05_;
+  input A;
+  wire A;
+  input B;
+  wire B;
+  input C;
+  wire C;
+  input D_N;
+  wire D_N;
+  output Y;
+  wire Y;
+  assign _00_ = ~A;
+  assign _01_ = ~B;
+  assign _02_ = ~C;
+  assign _03_ = _00_ & _01_;
+  assign _04_ = _03_ & _02_;
+  assign _05_ = _04_ & D_N;
+  assign Y = _05_;
+endmodule
+
 module sky130_fd_sc_hd__nor4b_4(A, B, C, Y, D_N);
   wire _00_;
   wire _01_;
@@ -2571,6 +2547,30 @@ module sky130_fd_sc_hd__nor4b_4(A, B, C, Y, D_N);
   assign _04_ = _03_ & _02_;
   assign _05_ = _04_ & D_N;
   assign Y = _05_;
+endmodule
+
+module sky130_fd_sc_hd__nor4bb_1(A, B, Y, C_N, D_N);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  wire _4_;
+  input A;
+  wire A;
+  input B;
+  wire B;
+  input C_N;
+  wire C_N;
+  input D_N;
+  wire D_N;
+  output Y;
+  wire Y;
+  assign _0_ = ~A;
+  assign _1_ = ~B;
+  assign _2_ = _0_ & _1_;
+  assign _3_ = _2_ & C_N;
+  assign _4_ = _3_ & D_N;
+  assign Y = _4_;
 endmodule
 
 module sky130_fd_sc_hd__o2111a_1(X, A1, A2, B1, C1, D1);
@@ -2661,14 +2661,12 @@ module sky130_fd_sc_hd__o211a_1(X, A1, A2, B1, C1);
   assign X = _4_;
 endmodule
 
-module sky130_fd_sc_hd__o211ai_1(Y, A1, A2, B1, C1);
-  wire _00_;
-  wire _01_;
-  wire _02_;
-  wire _03_;
-  wire _04_;
-  wire _05_;
-  wire _06_;
+module sky130_fd_sc_hd__o211a_2(X, A1, A2, B1, C1);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  wire _4_;
   input A1;
   wire A1;
   input A2;
@@ -2677,19 +2675,17 @@ module sky130_fd_sc_hd__o211ai_1(Y, A1, A2, B1, C1);
   wire B1;
   input C1;
   wire C1;
-  output Y;
-  wire Y;
-  assign _00_ = ~A1;
-  assign _01_ = ~A2;
-  assign _02_ = ~B1;
-  assign _03_ = ~C1;
-  assign _04_ = _00_ & _01_;
-  assign _05_ = _04_ | _02_;
-  assign _06_ = _05_ | _03_;
-  assign Y = _06_;
+  output X;
+  wire X;
+  assign _0_ = A1 & B1;
+  assign _1_ = _0_ & C1;
+  assign _2_ = A2 & B1;
+  assign _3_ = _2_ & C1;
+  assign _4_ = _1_ | _3_;
+  assign X = _4_;
 endmodule
 
-module sky130_fd_sc_hd__o211ai_2(Y, A1, A2, B1, C1);
+module sky130_fd_sc_hd__o211ai_1(Y, A1, A2, B1, C1);
   wire _00_;
   wire _01_;
   wire _02_;
@@ -2801,28 +2797,6 @@ module sky130_fd_sc_hd__o21ai_2(Y, A1, A2, B1);
   assign Y = _4_;
 endmodule
 
-module sky130_fd_sc_hd__o21ai_4(Y, A1, A2, B1);
-  wire _0_;
-  wire _1_;
-  wire _2_;
-  wire _3_;
-  wire _4_;
-  input A1;
-  wire A1;
-  input A2;
-  wire A2;
-  input B1;
-  wire B1;
-  output Y;
-  wire Y;
-  assign _0_ = ~A1;
-  assign _1_ = ~A2;
-  assign _2_ = ~B1;
-  assign _3_ = _0_ & _1_;
-  assign _4_ = _3_ | _2_;
-  assign Y = _4_;
-endmodule
-
 module sky130_fd_sc_hd__o21ba_2(X, A1, A2, B1_N);
   wire _0_;
   wire _1_;
@@ -2865,24 +2839,42 @@ module sky130_fd_sc_hd__o21bai_1(Y, A1, A2, B1_N);
   assign Y = _3_;
 endmodule
 
-module sky130_fd_sc_hd__o21bai_4(Y, A1, A2, B1_N);
-  wire _0_;
-  wire _1_;
-  wire _2_;
-  wire _3_;
+module sky130_fd_sc_hd__o221a_1(X, A1, A2, B1, C1, B2);
+  wire _00_;
+  wire _01_;
+  wire _02_;
+  wire _03_;
+  wire _04_;
+  wire _05_;
+  wire _06_;
+  wire _07_;
+  wire _08_;
+  wire _09_;
+  wire _10_;
   input A1;
   wire A1;
   input A2;
   wire A2;
-  input B1_N;
-  wire B1_N;
-  output Y;
-  wire Y;
-  assign _0_ = ~A1;
-  assign _1_ = ~A2;
-  assign _2_ = _0_ & _1_;
-  assign _3_ = _2_ | B1_N;
-  assign Y = _3_;
+  input B1;
+  wire B1;
+  input B2;
+  wire B2;
+  input C1;
+  wire C1;
+  output X;
+  wire X;
+  assign _00_ = A1 & B1;
+  assign _01_ = _00_ & C1;
+  assign _02_ = A2 & B1;
+  assign _03_ = _02_ & C1;
+  assign _04_ = A1 & B2;
+  assign _05_ = _04_ & C1;
+  assign _06_ = A2 & B2;
+  assign _07_ = _06_ & C1;
+  assign _08_ = _01_ | _03_;
+  assign _09_ = _08_ | _05_;
+  assign _10_ = _09_ | _07_;
+  assign X = _10_;
 endmodule
 
 module sky130_fd_sc_hd__o221a_2(X, A1, A2, B1, C1, B2);
@@ -2957,7 +2949,7 @@ module sky130_fd_sc_hd__o221ai_1(Y, A1, A2, B1, C1, B2);
   assign Y = _08_;
 endmodule
 
-module sky130_fd_sc_hd__o221ai_2(Y, A1, A2, B1, C1, B2);
+module sky130_fd_sc_hd__o221ai_4(Y, A1, A2, B1, C1, B2);
   wire _00_;
   wire _01_;
   wire _02_;
@@ -3139,7 +3131,67 @@ module sky130_fd_sc_hd__o2bb2a_1(X, B1, B2, A1_N, A2_N);
   assign X = _10_;
 endmodule
 
+module sky130_fd_sc_hd__o2bb2a_2(X, B1, B2, A1_N, A2_N);
+  wire _00_;
+  wire _01_;
+  wire _02_;
+  wire _03_;
+  wire _04_;
+  wire _05_;
+  wire _06_;
+  wire _07_;
+  wire _08_;
+  wire _09_;
+  wire _10_;
+  input A1_N;
+  wire A1_N;
+  input A2_N;
+  wire A2_N;
+  input B1;
+  wire B1;
+  input B2;
+  wire B2;
+  output X;
+  wire X;
+  assign _00_ = ~A1_N;
+  assign _01_ = ~A2_N;
+  assign _02_ = ~A1_N;
+  assign _03_ = ~A2_N;
+  assign _04_ = _00_ & B1;
+  assign _05_ = _01_ & B1;
+  assign _06_ = _02_ & B2;
+  assign _07_ = _03_ & B2;
+  assign _08_ = _04_ | _05_;
+  assign _09_ = _08_ | _06_;
+  assign _10_ = _09_ | _07_;
+  assign X = _10_;
+endmodule
+
 module sky130_fd_sc_hd__o2bb2ai_1(Y, B1, B2, A1_N, A2_N);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  wire _4_;
+  input A1_N;
+  wire A1_N;
+  input A2_N;
+  wire A2_N;
+  input B1;
+  wire B1;
+  input B2;
+  wire B2;
+  output Y;
+  wire Y;
+  assign _0_ = ~B1;
+  assign _1_ = ~B2;
+  assign _2_ = _0_ & _1_;
+  assign _3_ = A1_N & A2_N;
+  assign _4_ = _2_ | _3_;
+  assign Y = _4_;
+endmodule
+
+module sky130_fd_sc_hd__o2bb2ai_2(Y, B1, B2, A1_N, A2_N);
   wire _0_;
   wire _1_;
   wire _2_;
@@ -3263,6 +3315,40 @@ module sky130_fd_sc_hd__o311ai_1(Y, A1, A2, B1, C1, A3);
   assign Y = _08_;
 endmodule
 
+module sky130_fd_sc_hd__o311ai_2(Y, A1, A2, B1, C1, A3);
+  wire _00_;
+  wire _01_;
+  wire _02_;
+  wire _03_;
+  wire _04_;
+  wire _05_;
+  wire _06_;
+  wire _07_;
+  wire _08_;
+  input A1;
+  wire A1;
+  input A2;
+  wire A2;
+  input A3;
+  wire A3;
+  input B1;
+  wire B1;
+  input C1;
+  wire C1;
+  output Y;
+  wire Y;
+  assign _00_ = ~A1;
+  assign _01_ = ~A2;
+  assign _02_ = ~A3;
+  assign _03_ = ~B1;
+  assign _04_ = ~C1;
+  assign _05_ = _00_ & _01_;
+  assign _06_ = _05_ & _02_;
+  assign _07_ = _06_ | _03_;
+  assign _08_ = _07_ | _04_;
+  assign Y = _08_;
+endmodule
+
 module sky130_fd_sc_hd__o31a_1(X, A1, A2, B1, A3);
   wire _0_;
   wire _1_;
@@ -3287,7 +3373,7 @@ module sky130_fd_sc_hd__o31a_1(X, A1, A2, B1, A3);
   assign X = _4_;
 endmodule
 
-module sky130_fd_sc_hd__o31a_4(X, A1, A2, B1, A3);
+module sky130_fd_sc_hd__o31a_2(X, A1, A2, B1, A3);
   wire _0_;
   wire _1_;
   wire _2_;
@@ -3396,44 +3482,6 @@ module sky130_fd_sc_hd__o31ai_4(Y, A1, A2, B1, A3);
 endmodule
 
 module sky130_fd_sc_hd__o32a_1(X, A1, A2, B1, B2, A3);
-  wire _00_;
-  wire _01_;
-  wire _02_;
-  wire _03_;
-  wire _04_;
-  wire _05_;
-  wire _06_;
-  wire _07_;
-  wire _08_;
-  wire _09_;
-  wire _10_;
-  input A1;
-  wire A1;
-  input A2;
-  wire A2;
-  input A3;
-  wire A3;
-  input B1;
-  wire B1;
-  input B2;
-  wire B2;
-  output X;
-  wire X;
-  assign _00_ = A1 & B1;
-  assign _01_ = A1 & B2;
-  assign _02_ = A2 & B1;
-  assign _03_ = A3 & B1;
-  assign _04_ = A2 & B2;
-  assign _05_ = A3 & B2;
-  assign _06_ = _00_ | _01_;
-  assign _07_ = _06_ | _02_;
-  assign _08_ = _07_ | _03_;
-  assign _09_ = _08_ | _04_;
-  assign _10_ = _09_ | _05_;
-  assign X = _10_;
-endmodule
-
-module sky130_fd_sc_hd__o32a_4(X, A1, A2, B1, B2, A3);
   wire _00_;
   wire _01_;
   wire _02_;
@@ -3603,6 +3651,74 @@ module sky130_fd_sc_hd__o41ai_1(Y, A1, A2, B1, A3, A4);
   assign Y = _08_;
 endmodule
 
+module sky130_fd_sc_hd__o41ai_2(Y, A1, A2, B1, A3, A4);
+  wire _00_;
+  wire _01_;
+  wire _02_;
+  wire _03_;
+  wire _04_;
+  wire _05_;
+  wire _06_;
+  wire _07_;
+  wire _08_;
+  input A1;
+  wire A1;
+  input A2;
+  wire A2;
+  input A3;
+  wire A3;
+  input A4;
+  wire A4;
+  input B1;
+  wire B1;
+  output Y;
+  wire Y;
+  assign _00_ = ~A1;
+  assign _01_ = ~A2;
+  assign _02_ = ~A3;
+  assign _03_ = ~A4;
+  assign _04_ = ~B1;
+  assign _05_ = _00_ & _01_;
+  assign _06_ = _05_ & _02_;
+  assign _07_ = _06_ & _03_;
+  assign _08_ = _07_ | _04_;
+  assign Y = _08_;
+endmodule
+
+module sky130_fd_sc_hd__o41ai_4(Y, A1, A2, B1, A3, A4);
+  wire _00_;
+  wire _01_;
+  wire _02_;
+  wire _03_;
+  wire _04_;
+  wire _05_;
+  wire _06_;
+  wire _07_;
+  wire _08_;
+  input A1;
+  wire A1;
+  input A2;
+  wire A2;
+  input A3;
+  wire A3;
+  input A4;
+  wire A4;
+  input B1;
+  wire B1;
+  output Y;
+  wire Y;
+  assign _00_ = ~A1;
+  assign _01_ = ~A2;
+  assign _02_ = ~A3;
+  assign _03_ = ~A4;
+  assign _04_ = ~B1;
+  assign _05_ = _00_ & _01_;
+  assign _06_ = _05_ & _02_;
+  assign _07_ = _06_ & _03_;
+  assign _08_ = _07_ | _04_;
+  assign Y = _08_;
+endmodule
+
 module sky130_fd_sc_hd__or2_0(A, B, X);
   wire _0_;
   input A;
@@ -3653,20 +3769,6 @@ module sky130_fd_sc_hd__or2b_1(A, X, B_N);
   assign X = _1_;
 endmodule
 
-module sky130_fd_sc_hd__or2b_2(A, X, B_N);
-  wire _0_;
-  wire _1_;
-  input A;
-  wire A;
-  input B_N;
-  wire B_N;
-  output X;
-  wire X;
-  assign _0_ = ~B_N;
-  assign _1_ = A | _0_;
-  assign X = _1_;
-endmodule
-
 module sky130_fd_sc_hd__or3_1(A, B, C, X);
   wire _0_;
   wire _1_;
@@ -3683,25 +3785,23 @@ module sky130_fd_sc_hd__or3_1(A, B, C, X);
   assign X = _1_;
 endmodule
 
-module sky130_fd_sc_hd__or3b_1(A, B, X, C_N);
+module sky130_fd_sc_hd__or3_4(A, B, C, X);
   wire _0_;
   wire _1_;
-  wire _2_;
   input A;
   wire A;
   input B;
   wire B;
-  input C_N;
-  wire C_N;
+  input C;
+  wire C;
   output X;
   wire X;
-  assign _0_ = ~C_N;
-  assign _1_ = A | B;
-  assign _2_ = _1_ | _0_;
-  assign X = _2_;
+  assign _0_ = A | B;
+  assign _1_ = _0_ | C;
+  assign X = _1_;
 endmodule
 
-module sky130_fd_sc_hd__or3b_2(A, B, X, C_N);
+module sky130_fd_sc_hd__or3b_1(A, B, X, C_N);
   wire _0_;
   wire _1_;
   wire _2_;
@@ -3757,6 +3857,50 @@ module sky130_fd_sc_hd__or4_4(A, B, C, D, X);
   assign _1_ = _0_ | C;
   assign _2_ = _1_ | D;
   assign X = _2_;
+endmodule
+
+module sky130_fd_sc_hd__or4b_1(A, B, C, X, D_N);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  input A;
+  wire A;
+  input B;
+  wire B;
+  input C;
+  wire C;
+  input D_N;
+  wire D_N;
+  output X;
+  wire X;
+  assign _0_ = ~D_N;
+  assign _1_ = A | B;
+  assign _2_ = _1_ | C;
+  assign _3_ = _2_ | _0_;
+  assign X = _3_;
+endmodule
+
+module sky130_fd_sc_hd__or4b_2(A, B, C, X, D_N);
+  wire _0_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  input A;
+  wire A;
+  input B;
+  wire B;
+  input C;
+  wire C;
+  input D_N;
+  wire D_N;
+  output X;
+  wire X;
+  assign _0_ = ~D_N;
+  assign _1_ = A | B;
+  assign _2_ = _1_ | C;
+  assign _3_ = _2_ | _0_;
+  assign X = _3_;
 endmodule
 
 module sky130_fd_sc_hd__xnor2_1(A, B, Y);
@@ -3865,52 +4009,6 @@ module sky130_fd_sc_hd__xnor3_1(A, B, C, X);
   assign X = _16_;
 endmodule
 
-module sky130_fd_sc_hd__xnor3_2(A, B, C, X);
-  wire _00_;
-  wire _01_;
-  wire _02_;
-  wire _03_;
-  wire _04_;
-  wire _05_;
-  wire _06_;
-  wire _07_;
-  wire _08_;
-  wire _09_;
-  wire _10_;
-  wire _11_;
-  wire _12_;
-  wire _13_;
-  wire _14_;
-  wire _15_;
-  wire _16_;
-  input A;
-  wire A;
-  input B;
-  wire B;
-  input C;
-  wire C;
-  output X;
-  wire X;
-  assign _00_ = ~A;
-  assign _01_ = ~B;
-  assign _02_ = ~C;
-  assign _03_ = ~C;
-  assign _04_ = ~B;
-  assign _05_ = ~A;
-  assign _06_ = _00_ & _01_;
-  assign _07_ = _06_ & _02_;
-  assign _08_ = A & B;
-  assign _09_ = _08_ & _03_;
-  assign _10_ = A & _04_;
-  assign _11_ = _10_ & C;
-  assign _12_ = _05_ & B;
-  assign _13_ = _12_ & C;
-  assign _14_ = _07_ | _09_;
-  assign _15_ = _14_ | _11_;
-  assign _16_ = _15_ | _13_;
-  assign X = _16_;
-endmodule
-
 module sky130_fd_sc_hd__xor2_1(A, B, X);
   wire _0_;
   wire _1_;
@@ -3951,73 +4049,7 @@ module sky130_fd_sc_hd__xor2_2(A, B, X);
   assign X = _4_;
 endmodule
 
-module sky130_fd_sc_hd__xor2_4(A, B, X);
-  wire _0_;
-  wire _1_;
-  wire _2_;
-  wire _3_;
-  wire _4_;
-  input A;
-  wire A;
-  input B;
-  wire B;
-  output X;
-  wire X;
-  assign _0_ = ~B;
-  assign _1_ = ~A;
-  assign _2_ = A & _0_;
-  assign _3_ = _1_ & B;
-  assign _4_ = _2_ | _3_;
-  assign X = _4_;
-endmodule
-
 module sky130_fd_sc_hd__xor3_1(A, B, C, X);
-  wire _00_;
-  wire _01_;
-  wire _02_;
-  wire _03_;
-  wire _04_;
-  wire _05_;
-  wire _06_;
-  wire _07_;
-  wire _08_;
-  wire _09_;
-  wire _10_;
-  wire _11_;
-  wire _12_;
-  wire _13_;
-  wire _14_;
-  wire _15_;
-  wire _16_;
-  input A;
-  wire A;
-  input B;
-  wire B;
-  input C;
-  wire C;
-  output X;
-  wire X;
-  assign _00_ = ~B;
-  assign _01_ = ~C;
-  assign _02_ = ~A;
-  assign _03_ = ~C;
-  assign _04_ = ~A;
-  assign _05_ = ~B;
-  assign _06_ = A & _00_;
-  assign _07_ = _06_ & _01_;
-  assign _08_ = _02_ & B;
-  assign _09_ = _08_ & _03_;
-  assign _10_ = _04_ & _05_;
-  assign _11_ = _10_ & C;
-  assign _12_ = A & B;
-  assign _13_ = _12_ & C;
-  assign _14_ = _07_ | _09_;
-  assign _15_ = _14_ | _11_;
-  assign _16_ = _15_ | _13_;
-  assign X = _16_;
-endmodule
-
-module sky130_fd_sc_hd__xor3_2(A, B, C, X);
   wire _00_;
   wire _01_;
   wire _02_;

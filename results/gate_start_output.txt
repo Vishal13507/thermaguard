@@ -1,0 +1,3 @@
+$ ./run_gates_start.sh
+200 of 200 runs with random start values gave the same outputs as the Verilog, on each of 150,000 clocks
+RESULT: ALL RANDOM STARTS PASSED
