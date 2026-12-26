@@ -1,0 +1,46 @@
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+_10413_/B                               0.750000    0.806476   -0.056476 (VIOLATED)
+load_slew118/A                          0.750000    0.806475   -0.056475 (VIOLATED)
+_10001_/Y                               0.750000    0.806460   -0.056460 (VIOLATED)
+_09661_/A                               0.750000    0.783357   -0.033357 (VIOLATED)
+_09724_/A                               0.750000    0.783356   -0.033356 (VIOLATED)
+_09588_/Y                               0.750000    0.783318   -0.033318 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+_12312_/X                                10     12     -2 (VIOLATED)
+_13595_/X                                10     11        (VIOLATED)
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 39 unannotated drivers.
+ ena
+ ui_in[2]
+ ui_in[4]
+ ui_in[5]
+ ui_in[6]
+ ui_in[7]
+ uio_in[0]
+ uio_in[1]
+ uio_in[2]
+ uio_in[3]
+ uio_in[4]
+ uio_in[5]
+ uio_in[6]
+--
+max slew violation count 6
+max fanout violation count 2
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================

@@ -1,19 +1,2 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuites name="cocotb tests"><testsuite name="test" errors="0" failures="1" skipped="0" tests="1" time="0.542" timestamp="2026-12-26T06:39:42.106375+00:00" hostname="runnervmee2he"><testcase classname="test" name="through_the_pins" time="0.542"><failure message="Can't convert LogicArray to int: it contains non-0/1 values" type="ValueError">Traceback (most recent call last):
-  File "/home/runner/work/thermaguard/thermaguard/test/test.py", line 63, in through_the_pins
-    assert pins(dut) == 0, "a good reading ends no_data. drive_on has to wait 1.6 s"
-           ^^^^^^^^^
-  File "/home/runner/work/thermaguard/thermaguard/test/test.py", line 43, in pins
-    return int(dut.uo_out.value)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
-    return self.to_unsigned()
-           ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
-    return self._get_int()
-           ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
-    raise ValueError(
-ValueError: Can't convert LogicArray to int: it contains non-0/1 values
-</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798267181" /><property name="file" value="/home/runner/work/thermaguard/thermaguard/test/test.py" /><property name="line" value="46" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="139900.0" /><property name="sim_time_duration" value="139900.0" /><property name="sim_time_ratio" value="258060.39658802902" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798267181
-</system-err></testcase></testsuite></testsuites>
+<testsuites name="cocotb tests"><testsuite name="test" errors="0" failures="0" skipped="0" tests="1" time="2.388" timestamp="2026-12-26T07:41:00.564703+00:00" hostname="runnervmee2he"><testcase classname="test" name="through_the_pins" time="2.388"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798270857" /><property name="file" value="/home/runner/work/thermaguard/thermaguard/test/test.py" /><property name="line" value="46" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="722957.0" /><property name="sim_time_duration" value="722957.0" /><property name="sim_time_ratio" value="302717.5849946382" /></properties></testcase></testsuite></testsuites>
