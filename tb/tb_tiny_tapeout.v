@@ -1,4 +1,4 @@
-// The Tiny Tapeout wrapper (or, with GATES, the finished gates) side by side with the chip alone, both as they get built.
+// The Tiny Tapeout wrapper (or the finished gates, run_gates.sh) side by side with the chip alone, both as they get built.
 //
 // Both get the same wires, from the same folders as tb_thermaguard.v (made by model/make_chip_vectors.py).
 // All 24 outputs are compared on EVERY clock: 5 with the chip alone, 19 must be 0.
@@ -18,9 +18,6 @@ module tb_tiny_tapeout;
     wire drive_on, too_hot, no_data, bad_frame, clipped;
 
     tt_um_vishal13507_thermaguard wrapped (
-`ifdef GATES
-        .VPWR(1'b1), .VGND(1'b0),
-`endif
         .ui_in(ui_in), .uo_out(uo_out), .uio_in(noise[12:5]), .uio_out(uio_out), .uio_oe(uio_oe), .ena(noise[13]), .clk(clk), .rst_n(rst_n));
 
     thermaguard alone (.clk(clk), .rst_n(rst_n), .cs_n(cs_n), .sck(sck), .mosi(mosi),

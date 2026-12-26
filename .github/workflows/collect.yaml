@@ -1,0 +1,45 @@
+name: collect
+
+# Puts the results of one layout run into layout/ on the same branch, so that they are kept with the code.
+# (GitHub deletes the files of a run after some weeks.) Write the number of the run into layout/run_id.txt to start it.
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["layout/run_id.txt"]
+
+jobs:
+  collect:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write      # to commit the results to this branch
+      actions: read        # to read the files of the run
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copy the results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN=$(head -1 layout/run_id.txt | tr -dc 0-9)
+          gh run download "$RUN" -D /tmp/run
+          cd /tmp/run; find . -type f | head -400; du -sh *
+          W=GDS_logs/runs/wokwi; O=$GITHUB_WORKSPACE/layout
+          cp $W/final/nl/*.v              $O/gates.v
+          cp $W/final/metrics.json        $O/metrics.json
+          cp $W/*-openroad-stapostpnr/summary.rpt $O/timing_summary.txt
+          for c in max_ss_100C_1v60 nom_tt_025C_1v80 min_ff_n40C_1v95; do
+            for r in max min; do head -120 $W/*-openroad-stapostpnr/$c/$r.rpt > $O/timing_${c}_$r.txt; done
+            head -150 $W/*-openroad-stapostpnr/$c/checks.rpt > $O/timing_${c}_checks.txt
+          done
+          cp $W/*-verilator-lint/verilator-lint.log $O/lint.txt
+          cp gds_render/gds_render.png    $O/layout.png
+          xz -9 -c $W/final/gds/*.gds   > $O/layout.gds.xz
+          cp precheck_reports/results.md  $O/precheck.md || true
+          cp gatelevel_test_results/results.xml $O/gate_test_github.xml || true
+          ls -la $O
+      - name: Commit them
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add layout
+          git commit -m "Results of layout run $(head -1 layout/run_id.txt)" && git push
