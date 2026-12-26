@@ -4,9 +4,9 @@ Icarus Verilog version 12.0 (stable) ()
 chip model: the check byte catches all 18472 ways to get 1, 2 or 3 of the 48 bits wrong
 chip model: CRC and filter step agree with their references
 Test files for the whole chip made by Python (seed 20261226)
-  01_real_numbers      16607 messages  16608 steps    1 shutdowns    1 switch-ons    0 times refused   sha256 e776ab5f40839054
+  01_real_numbers      16607 messages  16608 steps    1 shutdowns    1 switch-ons    0 times refused   sha256 7044676fca94e0a7
   02_safe_bursts        6616 messages   6616 steps    0 shutdowns    1 switch-ons    0 times refused   sha256 ac47f40d4e7f7ed1
-  03_faults            14701 messages  14701 steps    9 shutdowns   10 switch-ons    0 times refused   sha256 25a61efa79778f33
+  03_faults            14701 messages  14701 steps    8 shutdowns    9 switch-ons    0 times refused   sha256 00b767e5dcca5323
   04_exact_limits       1296 messages   1268 steps    6 shutdowns    6 switch-ons    0 times refused   sha256 f5885bdd837d198f
   05_hovering           5594 messages   5571 steps   45 shutdowns   45 switch-ons    0 times refused   sha256 08c9899b7ddbb456
   06_new_settings       6375 messages   6347 steps   11 shutdowns   11 switch-ons    0 times refused   sha256 0a87816dd6295e90
@@ -20,17 +20,18 @@ Test files for the whole chip made by Python (seed 20261226)
   14_sender_speed       2549 messages   2600 steps    3 shutdowns    4 switch-ons    0 times refused   sha256 67b41f310aefc690
   15_spikes             2051 messages   2051 steps   15 shutdowns   15 switch-ons  344 times refused   sha256 c156f8a28743562f
   16_resets             3684 messages   3615 steps   82 shutdowns   82 switch-ons   48 times refused   sha256 9071223eddc5e908
-  17_short_resets       4801 messages   4728 steps   42 shutdowns   42 switch-ons    0 times refused   sha256 4acd83555f75563a
+  17_short_resets       4801 messages   4728 steps   42 shutdowns   42 switch-ons    0 times refused   sha256 f646a9b954cf1675
   18_highest_codes      9471 messages   9470 steps    7 shutdowns    7 switch-ons    0 times refused   sha256 4d492da7932a4a68
   19_fast_sck           1551 messages   1551 steps    0 shutdowns    1 switch-ons    0 times refused   sha256 51cfcc71f2daf912
   20_random            13990 messages  14173 steps   35 shutdowns   35 switch-ons  220 times refused   sha256 5a0315e105747b8f
   26_margin             9222 messages   9075 steps   50 shutdowns   51 switch-ons    0 times refused   sha256 2504e0f5aeb93472
-  27_slipped             415 messages    233 steps    0 shutdowns    1 switch-ons  182 times refused   sha256 e2d912b14c0d9473
+  27_slipped             443 messages    247 steps    0 shutdowns    1 switch-ons  196 times refused   sha256 f00c4a20d0a31431
   28_flags             10211 messages  10231 steps    6 shutdowns    6 switch-ons    0 times refused   sha256 7cfac3ae97e8d40d
+  32_rise_details       6575 messages   6370 steps   85 shutdowns   85 switch-ons    0 times refused   sha256 71d826d5b3722874
 
 PASS  01_real_numbers       16609010 clocks compared  16608 steps    1 shutdowns    1 switch-ons    0 refused  0 wrong
 PASS  02_safe_bursts         3970210 clocks compared   6616 steps    0 shutdowns    1 switch-ons    0 refused  0 wrong
-PASS  03_faults              8821210 clocks compared  14701 steps    9 shutdowns   10 switch-ons    0 refused  0 wrong
+PASS  03_faults              8821210 clocks compared  14701 steps    8 shutdowns    9 switch-ons    0 refused  0 wrong
 PASS  04_exact_limits         764410 clocks compared   1268 steps    6 shutdowns    6 switch-ons    0 refused  0 wrong
 PASS  05_hovering            3343210 clocks compared   5571 steps   45 shutdowns   45 switch-ons    0 refused  0 wrong
 PASS  06_new_settings        3808810 clocks compared   6347 steps   11 shutdowns   11 switch-ons    0 refused  0 wrong
@@ -49,8 +50,9 @@ PASS  18_highest_codes       5682610 clocks compared   9470 steps    7 shutdowns
 PASS  19_fast_sck             931210 clocks compared   1551 steps    0 shutdowns    1 switch-ons    0 refused  0 wrong
 PASS  20_random              8509210 clocks compared  14173 steps   35 shutdowns   35 switch-ons  220 refused  0 wrong
 PASS  26_margin              5503210 clocks compared   9075 steps   50 shutdowns   51 switch-ons    0 refused  0 wrong
-PASS  27_slipped              140410 clocks compared    233 steps    0 shutdowns    1 switch-ons  182 refused  0 wrong
+PASS  27_slipped              148810 clocks compared    247 steps    0 shutdowns    1 switch-ons  196 refused  0 wrong
 PASS  28_flags               6142210 clocks compared  10231 steps    6 shutdowns    6 switch-ons    0 refused  0 wrong
+PASS  32_rise_details        3876610 clocks compared   6370 steps   85 shutdowns   85 switch-ons    0 refused  0 wrong
 
-TOTAL: 77599016 clocks compared, 117976 time steps, 366 shutdowns, 377 switch-ons, 1923 refused messages, 0 wrong
-RESULT: ALL 23 CHIP TESTS PASSED
+TOTAL: 81484026 clocks compared, 124360 time steps, 450 shutdowns, 461 switch-ons, 1937 refused messages, 0 wrong
+RESULT: ALL 24 CHIP TESTS PASSED

@@ -17,8 +17,8 @@ def write(name, rows):
         csv.writer(f).writerows(rows)
 
 
-def settings(e):
-    t = json.loads((fb.RAW / f"settings_{e}.json").read_text())
+def settings(e, kind="with"):
+    t = json.loads((fb.RAW / f"settings_{kind}_{e}.json").read_text())
     t["tg"]["margin"] = int(t["tg"]["margin"])
     return t
 

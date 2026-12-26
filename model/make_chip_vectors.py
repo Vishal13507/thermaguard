@@ -100,7 +100,7 @@ def t02(s):
 
 
 def t03(s):
-    s.set(171 * 64, 150 * 64, 6); s.warm_up(restart=None)  # the default limit and margin, a higher restart temperature
+    s.set(cm.LIMIT_0, 130 * 64, cm.MARGIN_0); s.warm_up(restart=None)  # the default limit and margin, a higher restart temperature
     for w, n in ((40, 5500), (60, 1300), (100, 600), (150, 150), (200, 80), (300, 60)):
         s.read(w, 88 if w == 40 else 80, n)                # the fault, longer than needed
         s.read(0, 150, 60); s.read(0, 80, 900)             # off: first the heatsink reads hot, then cool
@@ -359,7 +359,7 @@ def t27(s):
             for fill in (0, (1 << n) - 1):
                 for x in ((v << n | fill) & ones, v >> n | fill << (48 - n)):
                     s.raw(x); s.send(cm.READING, 640, 1312, at=s.t + 32000); s.next()
-    for limit, restart, m in ((171, 90, 6), (120, 40, 3), (60, -512, 15)):                # settings that slip
+    for limit, restart, m in ((171, 90, 6), (141, 90, 5), (120, 40, 3), (60, -512, 15)):                # settings that slip
         v = cm.message(cm.SETTINGS, *cm.settings(limit * 64, restart * 4, m))
         for n in range(1, 8):
             for x in ((v << n) & ones, v >> n):
@@ -378,12 +378,34 @@ def t28(s):
         s.reset(s.t - 9000 + 20 * i, 30); s.read(0, 60, 4)
 
 
+def t32(s):
+    """The rise uses the newest heatsink reading and every bit of it. Two planted bugs of the second review passed all other tests."""
+    s.warm_up(restart=None)
+    for k in range(-2, 18):                                # a reading that counts k clocks after a tick. The decision comes 14 clocks after it
+        for new, old in ((1232, 1312), (1312, 1232)):      # colder than the one before: off at once. Warmer: it stays on
+            s.set(175 * 64, 174 * 64, 0); s.read(0, old / 16, s.wait + 6)
+            s.read(60, old / 16, 12)
+            f = cm.Filter(); f.y = list(s.filt.y); p = int(fh.to_codes(60, 0)[0]); f.step(p, old); e = f.step(p, old)[0]
+            s.set((cm.cautious(e, old, 8) + cm.cautious(e, new, 8)) // 16, -200 * 64, 8); s.read(60, old / 16)
+            tick = s.tick((s.t - 1005) // s.period + 1)    # the end of this step. Both readings are sent in it
+            s.read(60, old / 16); s.send(cm.READING, p, new, at=s.ends_at(tick + k)); s.next(); s.filt.step(p, new)
+    for m in range(1, 16):                                 # exactly at the limit only thanks to the last bit of the rise
+        for c in (300, 1200, -200):
+            s.toggles += [(s.t + 1, cm.RST), (s.t + 1001, cm.RST)]; s.next(); s.filt = cm.Filter()
+            s.set(175 * 64, 174 * 64, 0); s.read(0, c / 16, s.wait + 6)
+            s.read(60, c / 16, 30 + m)
+            e = next((e for e in range(s.est + 2, s.est + 18) if (e - 4 * c) % 2 and cm.cautious(e, c, m) % 8 < m), None)
+            if e is None: continue                         # margins 1/8, 2/8 and 4/8: there the last bit can't change a decision
+            s.set(cm.cautious(e, c, m) // 8, -200 * 64, m)
+            for target in (e - 1, e - 1, e, e): s.aim(target, c)
+
+
 TESTS = {
     "01_real_numbers": t01, "02_safe_bursts": t02, "03_faults": t03, "04_exact_limits": t04, "05_hovering": t05,
     "06_new_settings": t06, "07_refused_settings": t07, "08_missing": t08, "09_lengths": t09, "10_wrong_bits": t10,
     "11_first_byte": t11, "12_edges": t12, "13_around_a_tick": t13, "14_sender_speed": t14, "15_spikes": t15,
     "16_resets": t16, "17_short_resets": t17, "18_highest_codes": t18, "19_fast_sck": t19, "20_random": t20,
-    "26_margin": t26, "27_slipped": t27, "28_flags": t28}
+    "26_margin": t26, "27_slipped": t27, "28_flags": t28, "32_rise_details": t32}
 
 
 def one(name):

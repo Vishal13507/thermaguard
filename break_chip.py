@@ -41,7 +41,7 @@ BUGS = [  # what is broken, file, original text, broken text, test meant to find
     ("missing readings don't restart the wait", D, "            good_steps <= 14'd0;             // too_hot stays", "            // too_hot stays", "08"),
     ("too_hot stays on after the restart", D, "                    too_hot  <= 1'b0;\n", "", "03"),
     ("the reset waits for the clock", D, "always @(posedge clk or negedge rst_n)", "always @(posedge clk)", "16"),
-    ("default limit is 171.02 C", T, "16'sd10944", "16'sd10945", "17"),
+    ("default limit is 141.52 C", T, "16'sd9056", "16'sd9057", "17"),
     ("default restart temperature is 90.25 C", T, "12'sd360", "12'sd361", "17"),
     ("a reset doesn't bring the default settings back", T, "        if (!awake) begin\n            limit   <= LIMIT_0;\n            restart <= RESTART_0;\n            margin  <= MARGIN_0;\n        end else if", "        if", "17",
      "initial begin limit = LIMIT_0; restart = RESTART_0; margin = MARGIN_0; end"),
@@ -60,8 +60,8 @@ BUGS = [  # what is broken, file, original text, broken text, test meant to find
     ("the end of a reset isn't lined up with the clock", T, "wire awake = rst_s[1];", "wire awake = rst_n;", "17"),
     # ---- the margin on the rise, and the fixes after the review
     ("the margin is never added", D, "+ $signed({2'b00, extra})", "", "26"),
-    ("the default margin is 5/8", T, "4'd6", "4'd5", "17"),
-    ("the default margin is 7/8", T, "4'd6", "4'd7", "17"),
+    ("the default margin is 4/8", T, "4'd5", "4'd4", "17"),
+    ("the default margin is 6/8", T, "4'd5", "4'd6", "17"),
     ("the margin setting is ignored", T, "            margin  <= b[15:12];\n", "", "26"),
     ("the rise may count below 0", D, "difference[16] ? 16'd0 : difference[15:0];", "difference[15:0];", "26"),
     ("the heatsink reading is taken 4 times too small", D, "$signed({sink, 2'b00})", "sink", "26"),
@@ -95,6 +95,10 @@ BUGS = [  # what is broken, file, original text, broken text, test meant to find
     ("R: step counter is cleared by an early reading", T, "else        clocks <= tick ?", "else        clocks <= (tick || (got_reading && clocks < 10'd5)) ?", "13"),
     ("R: filter, R of the slowest section 1 count low", "thermal_filter", "16'd55867", "16'd55866", "02"),
     ("R: filter, clipped not set by power at its top", "thermal_filter", "|| (power_q == 16'hFFFF) ", "", "18"),
+    # ---- the second review. Both passed every test before it
+    ("R2: the rise uses the reading that the filter used", T, ".sink(sink), .limit", ".sink(sink_old), .limit", "32",
+     "reg signed [12:0] sink_old; always @(posedge clk) if (tick) sink_old <= sink;"),
+    ("R2: the rise loses its lowest bit", D, "margin * rise;", "margin * {rise[15:1], 1'b0};", "32"),
 ]
 # One of the reviewer's 24 is left out: "a reset doesn't clear the count of good steps" changes nothing at the pins,
 # because no_data clears it too.

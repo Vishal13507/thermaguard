@@ -1,0 +1,6 @@
+$ python3 partial_slip.py
+
+settings: 20,000 messages x 2,256 pairs of places. 42,947,894 came out changed, 69,392 of those were accepted: 1 in 619
+    accepted as the other kind of message: 0. Raised the limit by more than 1 C: 10,396, 1 in 4,131
+readings: 20,000 messages x 2,256 pairs of places. 42,819,724 came out changed, 50,467 of those were accepted: 1 in 848
+    accepted as the other kind of message: 0

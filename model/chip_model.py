@@ -12,7 +12,7 @@ import filter_heatsink as fh
 
 CLK = 100                      # ns
 READING, SETTINGS = 0xCA, 0xF4
-LIMIT_0, RESTART_0, MARGIN_0 = 171 * 64, 90 * 4, 6         # 1/64 C, 1/4 C, eighths
+LIMIT_0, RESTART_0, MARGIN_0 = 9056, 90 * 4, 5             # 1/64 C, 1/4 C, eighths
 COLDEST, HOTTEST, T_MAX = -55 * 16, 150 * 16, 175 * 64
 CS, SCK, MOSI, RST = range(4)  # wire numbers
 

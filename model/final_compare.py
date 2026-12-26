@@ -1,6 +1,8 @@
-"""The final comparison: five ways to protect the MOSFET. Follows TEST_PLAN_FINAL.md, saved before the first run.
+"""The final comparison: five ways to protect the MOSFET. Follows TEST_PLAN_FINAL.md, and TEST_PLAN_GROWING.md for faults that suddenly grow. Both were saved before their first run.
 
     python3 final_compare.py            everything, about an hour on 4 cores
+    python3 final_compare.py half       only the runs of one size of errors
+    python3 final_compare.py verify     only the checks of section 6
     python3 final_compare.py report     only the tables, from the saved runs
 
 ThermaGuard's answers come from the real Verilog, through its pins (sim/chip_farm.cpp). The other four methods, and
@@ -23,6 +25,7 @@ STARTS = {"warm": 0, "cold": 1, "hot": 2}
 ERRORS = ("full", "half", "exact")
 FULL_PLAY = 60.0                                  # s
 WINDOW = 20.0                                     # s, before and after the moment at which the formula reaches the limit
+RUN = np.dtype([(k, "i4") for k in ("board", "start", "air", "profile", "first", "last", "limit", "margin", "restart", "jump", "lost")] + [("second", "f4")])
 RESULT = np.dtype([("status", "i4"), ("step", "i4"), ("junction", "f8"), ("hottest", "f8"), ("pins", "u8"), ("steps", "i8")])
 
 
@@ -50,7 +53,13 @@ def six_layers(b):
     """The boards for the C++ program: the same circuit as in final_bench.py, without the chip's filter."""
     p = cf.plant(b, fb.tm.SENSOR_TAU); n = len(b["r_jc"])
     return np.concatenate([p.lam, p.V.reshape(n, -1), np.linalg.inv(p.V).reshape(n, -1), p.Bz[:, :, 0], p.Bz[:, :, 1],
-                           np.stack([b["p_gain"], b["p_offset"], b["sens_err"]], 1)], 1)
+                           np.stack([b["p_gain"], b["p_offset"], b["sens_err"], b["r_jc"]], 1)], 1)
+
+
+def write_missing(d):
+    """What the thermal model leaves out just after a jump, every 1 us. Only used in growing faults."""
+    import growing
+    growing.missing_part(np.arange(5000) * 1e-6).astype("f8").tofile(d / "missing.bin")
 
 
 def write_runs(name, r, pick, b, th, select=None, whole=False, late=None):
@@ -69,8 +78,9 @@ def write_runs(name, r, pick, b, th, select=None, whole=False, late=None):
     first = np.zeros(len(start)) if whole else np.maximum(np.floor((np.minimum(begin, r.top) - 3) / DT), 0)
     last = end / DT
     limit = np.full(len(start), round(th["limit"] * 64))
-    t = np.stack([r.board, start, air, r.case + np.where(burst, 0, len(fb.BURSTS)), first, np.ceil(last), limit,
-                  np.full(len(start), th["margin"]), np.full(len(start), round((th["limit"] - 1) * 4)), 0 * start], 1).astype("i4")
+    t = np.zeros(len(start), RUN); write_missing(d)
+    for k, v in dict(board=r.board, start=start, air=air, profile=r.case + np.where(burst, 0, len(fb.BURSTS)), first=first, last=np.ceil(last), limit=limit,
+                     margin=th["margin"], restart=round((th["limit"] - 1) * 4), jump=-1).items(): t[k] = v
     (t if select is None else t[select]).tofile(d / "runs.bin")
     return first, last
 
@@ -106,16 +116,19 @@ def build():
 
 
 def main():
+    if "verify" in sys.argv: return verify()
     if "report" not in sys.argv:
         build()
-        for e in ERRORS:
+        for e in [q for q in ERRORS if q in sys.argv] or ERRORS:
             fb.simulate(e, "tune")
-            t = ft.tune(ft.Runs(fb.load(e, "tune"), fb.boards(e, "tune")), ft.healthy(e))
-            (RAW / f"settings_{e}.json").write_text(json.dumps(t, default=float))
+            import growing, growing_tune
+            old, t = growing_tune.tune(e, ft.Runs(fb.load(e, "tune"), fb.boards(e, "tune")), ft.healthy(e), growing.needs(e, "tune"))
+            for kind, s in (("without", old), ("with", t)): (RAW / f"settings_{kind}_{e}.json").write_text(json.dumps(s, default=float))
             print(f"{e}: " + "; ".join(f"{ft.NAMES[m]} {ft.text(m, t[m])}" for m in ft.METHODS), flush=True)
             fb.simulate(e, "score", (t["tg"]["margin"], t["tg"]["limit"]))
             pick, _ = draw(e); b = fb.boards(e, "score"); r = ft.Runs(fb.load(e, "score"), b, pick=pick)
             play_all(e, r, pick, b, t["tg"])
+        if any(q in ERRORS for q in sys.argv): return
         verify()
     import final_report
     final_report.main()
@@ -125,7 +138,7 @@ def verify():
     """Section 6: 1,000 runs on the untouched Verilog, and 40 runs from their very beginning."""
     rng = np.random.default_rng(507)
     for e in ("full", "half"):
-        t = json.loads((RAW / f"settings_{e}.json").read_text())["tg"]; t["margin"] = int(t["margin"])
+        t = json.loads((RAW / f"settings_with_{e}.json").read_text())["tg"]; t["margin"] = int(t["margin"])
         pick, _ = draw(e); b = fb.boards(e, "score"); r = ft.Runs(fb.load(e, "score"), b, pick=pick)
         first, last = write_runs(e, r, pick, b, t)
         some = np.sort(rng.choice(len(first), 500, replace=False)); np.save(RAW / f"rtl_{e}.npy", some)

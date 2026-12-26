@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs tests 1 to 20 and 26 to 28 of the whole chip (SPEC_CHIP.md, section 9) and saves the full output.
+# Runs tests 1 to 20 and 26 to 28 and 32 of the whole chip (SPEC_CHIP.md, section 9) and saves the full output.
 #   ./run_chip_tests.sh
 # Needs Icarus Verilog and Python with numpy. About a minute and a half on 4 cores.
 set -uo pipefail
@@ -31,7 +31,8 @@ TESTS="01_real_numbers 1 1 16500
 20_random 30 30 14000
 26_margin 48 48 9000
 27_slipped 0 1 230
-28_flags 6 6 10000"
+28_flags 6 6 10000
+32_rise_details 60 80 5000"
 
 {
   echo "\$ ./run_chip_tests.sh"
@@ -54,6 +55,6 @@ TESTS="01_real_numbers 1 1 16500
   passed=$(cat build/chip_out/*.txt | grep -c "^PASS")
   cat build/chip_out/*.txt | awk '/^(PASS|FAIL)/ {c+=$3; s+=$6; o+=$8; n+=$10; r+=$12; w+=$14}
     END {printf "TOTAL: %d clocks compared, %d time steps, %d shutdowns, %d switch-ons, %d refused messages, %d wrong\n", c, s, o, n, r, w}'
-  if [ "$passed" = 23 ]; then echo "RESULT: ALL 23 CHIP TESTS PASSED"; else echo "RESULT: ONLY $passed OF 23 CHIP TESTS PASSED"; fi
+  if [ "$passed" = 24 ]; then echo "RESULT: ALL 24 CHIP TESTS PASSED"; else echo "RESULT: ONLY $passed OF 24 CHIP TESTS PASSED"; fi
 } 2>&1 | tee "$LOG"
-grep -q "^RESULT: ALL 23 CHIP TESTS PASSED" "$LOG"
+grep -q "^RESULT: ALL 24 CHIP TESTS PASSED" "$LOG"

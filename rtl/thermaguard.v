@@ -25,9 +25,9 @@ module thermaguard #(
     output wire clipped                      // a reading or the estimate was at its top
 );
 
-    localparam signed [15:0] LIMIT_0   = 16'sd10944;  // 171 C x 64
+    localparam signed [15:0] LIMIT_0   = 16'sd9056;   // 141.5 C x 64
     localparam signed [11:0] RESTART_0 = 12'sd360;    //  90 C x 4
-    localparam         [3:0] MARGIN_0  = 4'd6;        // 6/8 of the rise on top
+    localparam         [3:0] MARGIN_0  = 4'd5;        // 5/8 of the rise on top
 
     // -------------------------------------------------------------------- reset
     // Goes into effect at once, without needing the clock. Ends in step with the

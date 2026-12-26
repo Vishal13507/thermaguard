@@ -12,12 +12,12 @@ import compare_four as cf
 import step3_cases as sc
 import thermal_model as tm
 
-RAW = cf.ROOT / "build/final"
+RAW = cf.ROOT / "build/final2"
 LATE, AIRS, WATTS, BURSTS = cs.LATE, (0, 20, 40), cs.WATTS, cs.BURSTS
 MIXES = [(how, air) for how in ("warm", "cold") for air in AIRS]
 SIZE = cs.SIZE
-SEED = {("full", "tune"): 501, ("full", "score"): 502, ("half", "tune"): 503, ("half", "score"): 504}
-DRAW = {"full": 505, "half": 506}
+SEED = {("full", "tune"): 601, ("full", "score"): 602, ("half", "tune"): 603, ("half", "score"): 604}
+DRAW = {"full": 605, "half": 606}
 RATES = list(sc.TIMERS.values())                  # reset, count down, slow drain
 END = 3000.0                                      # s, a constant load is watched this long
 NEAR = 0.25                                       # C: from here on the exact Verilog matters

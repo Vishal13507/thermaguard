@@ -20,7 +20,12 @@
 #include <vector>
 #include "chip.h"
 
-enum { LANES = 512, SEND_AT = 40, QUIET_FROM = 30, QUIET_TO = 283, RESET_ENDS = STEP_CLOCKS - 1 };   // the chip's tick then falls on clock 0 of our step
+#ifdef LATE_MESSAGE
+enum { SEND_AT = STEP_CLOCKS - 248 };       // each message is over just after the chip's step has begun, so it waits a whole step: the worst moment
+#else
+enum { SEND_AT = 40 };
+#endif
+enum { LANES = 512, QUIET_FROM = 30, QUIET_TO = SEND_AT + 243, RESET_ENDS = STEP_CLOCKS - 1 };   // the chip's tick then falls on clock 0 of our step
 enum { DRIVE_ON, TOO_HOT, NO_DATA, BAD_FRAME, CLIPPED };
 static const double DT = 1e-4, T_LIMIT = 175.0, P0 = 10.0;
 struct Mask { uint64_t w[8]; bool get(int i) const { return w[i >> 6] >> (i & 63) & 1; }
@@ -56,17 +61,19 @@ struct Farm {
 };
 #endif
 
-struct Board { double lam[6], V[36], Vi[36], Zp[6], Za[6], gain, offset, error; };
-struct Run { int32_t board, start, air, profile, first, last, limit, margin, restart, pad; };   // times in 100 us steps
+struct Board { double lam[6], V[36], Vi[36], Zp[6], Za[6], gain, offset, error, r_jc; };
+struct Run { int32_t board, start, air, profile, first, last, limit, margin, restart, jump, lost; float second; };   // times in 100 us steps
+// At step "jump" the load jumps to "second" watts (never if negative). lost: the first reading that would show it has a wrong bit
 struct Result { int32_t status, step; double junction, hottest; uint64_t pins; int64_t steps; };
 // status: 0 stayed on, 1 off in time, 2 the junction got to 175 C first, 3 off before the case began, 4 never switched on, 5 refused a message
 struct Segment { double watts; int64_t steps; };
 static std::vector<Board> boards; static std::vector<Run> runs; static std::vector<Result> results; static std::vector<int> order;
-static std::vector<std::vector<Segment>> profiles; static std::atomic<size_t> next_run{0}; static std::atomic<long long> total{0};
+// missing: Vishay's curve minus the model, for every 1 us after a jump
+static std::vector<std::vector<Segment>> profiles; static std::vector<double> missing; static std::atomic<size_t> next_run{0}; static std::atomic<long long> total{0};
 
 struct Lane {
     int run = -1, age = 0, lead = 0; int64_t i = 0, left = 0; size_t part = 0; bool was_on = false;
-    double x[6], A[36], Bp[6], Ba[6], power = 0; Result r;
+    double x[6], old[6], A[36], Bp[6], Ba[6], power = 0, before = 0; Result r;
 
     void begin(int n) {
         run = n; age = 0; was_on = false; r = Result{0, 0, 0, -1e9, 1469598103934665603ull, 0};
@@ -93,8 +100,21 @@ struct Lane {
         }
         lead = q.first ? 0 : q.start == 0 ? 30000 : 20;                                                // time for the chip to switch on, and for its filter
     }
+    // junction t seconds after the last state but one, with what the model leaves out just after a jump (BUGS.md 6)
+    double junction(double part_of_step) const {
+        const Run& u = runs[run]; const Board& b = boards[u.board]; double j = x[0], since = (i - 1 + part_of_step - u.jump) * DT;
+        if (part_of_step < 1) {
+            double z[6], zs; j = 0;
+            for (int k = 0; k < 6; k++) { z[k] = 0; for (int c = 0; c < 6; c++) z[k] += b.Vi[6 * k + c] * old[c];
+                zs = b.Zp[k] * power + b.Za[k] * u.air; j += b.V[k] * (zs + (z[k] - zs) * exp(b.lam[k] * DT * part_of_step)); }
+        }
+        if (u.jump >= 0 && since > 0) j += (u.second - before) * b.r_jc * missing[std::min<size_t>(missing.size() - 1, (size_t)(since * 1e6 + .5))];
+        return j;
+    }
     void heat() {
-        const auto& p = profiles[runs[run].profile]; power = p[part].watts; double y[6];
+        const Run& u = runs[run]; const auto& p = profiles[u.profile]; power = p[part].watts; double y[6];
+        if (u.jump >= 0 && i >= u.jump) { if (i == u.jump) before = power; power = u.second; }
+        memcpy(old, x, sizeof x);
         for (int a = 0; a < 6; a++) { y[a] = Bp[a] * power + Ba[a]; for (int c = 0; c < 6; c++) y[a] += A[6 * a + c] * x[c]; }
         memcpy(x, y, sizeof x); i++;
         if (--left == 0 && part + 1 < p.size()) left = p[++part].steps;
@@ -127,17 +147,23 @@ static void worker(int lanes) {
                 int n = q.age - 2;                                                                     // readings sent before this one
                 bool lead = n <= q.lead;                                                               // the board stands still. The case begins after that
                 if (!lead) q.heat();
-                if (q.x[0] > r.hottest) r.hottest = q.x[0];
+                double now = q.x[0], at_off = now;
+                if (!lead && u.jump >= 0 && q.i > u.jump) now = q.junction(1);
+#ifdef LATE_MESSAGE
+                at_off = lead ? now : q.junction((STEP_CLOCKS - SEND_AT + 14.0) / STEP_CLOCKS);          // drive_on fell 14 clocks after the last tick
+#endif
+                if (now > r.hottest) r.hottest = now;
                 r.pins = (r.pins ^ (on | pin[1].get(l) << 1 | pin[2].get(l) << 2 | pin[3].get(l) << 3 | pin[4].get(l) << 4)) * 1099511628211ull;
-                if (pin[BAD_FRAME].get(l)) { r.status = 5; done = true; }
-                else if (q.was_on && !on) { r.status = n <= q.lead && !u.first ? 3 : q.x[0] >= T_LIMIT ? 2 : 1; done = true; }
-                else if (q.x[0] >= T_LIMIT) { r.status = 2; done = true; }
+                if (pin[BAD_FRAME].get(l) && !(u.lost && q.i >= u.jump + 1 && q.i <= u.jump + 3)) { r.status = 5; done = true; }
+                else if (q.was_on && !on) { r.status = n <= q.lead && !u.first ? 3 : at_off >= T_LIMIT ? 2 : 1; now = at_off; done = true; }
+                else if (now >= T_LIMIT) { r.status = 2; done = true; }
                 else if (!lead && q.i >= u.last) { r.status = q.was_on ? 0 : 4; done = true; }
                 q.was_on |= on;
-                r.step = (int32_t)q.i; r.junction = q.x[0];
+                r.step = (int32_t)q.i; r.junction = now;
                 double w = q.power * b.gain + b.offset; if (w < 0 || q.power == 0) w = 0;
                 int p = std::min(65535.0, floor(w * 64 + .5)), t = floor((q.x[5] + b.error) * 16 + .5);
                 m = message(0xCA, p, t);
+                if (u.lost && !lead && q.i == u.jump + 1) m ^= 1ull << 20;
             }
             for (int k = 0; k < 48; k++) bit[k].set(l, m >> (47 - k) & 1);
             q.age++;
@@ -165,7 +191,7 @@ template <class T> static std::vector<T> read(const std::string& f) {
 }
 
 int main(int argc, char** argv) {
-    std::string dir = argv[1];
+    std::string dir = argv[1]; missing = read<double>(dir + "/missing.bin");
     boards = read<Board>(dir + "/boards.bin"); runs = read<Run>(dir + "/runs.bin"); results.resize(runs.size());
     FILE* h = fopen((dir + "/profiles.txt").c_str(), "r"); int n;
     while (fscanf(h, "%d", &n) == 1) { std::vector<Segment> p(n); for (auto& s : p) if (fscanf(h, "%lf %ld", &s.watts, &s.steps) != 2) return 1; profiles.push_back(p); }

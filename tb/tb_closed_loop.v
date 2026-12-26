@@ -132,6 +132,7 @@ module tb_closed_loop;
             end
         end
         if (must && hottest < 175.0) problem("this story should have overheated");
+        if (!done) problem("the reset or the silence never came");
         if (seen != n_events) problem("fewer switches than Python predicted");
         if (hottest - want_hottest > 0.01 || want_hottest - hottest > 0.01) problem("hottest temperature differs from Python");
         $display("%0s  %0s  %0d steps  hottest true junction %0.2f C (limit 175)  %0d switches as predicted  %0d wrong",

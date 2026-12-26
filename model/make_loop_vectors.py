@@ -29,7 +29,7 @@ STORIES = {
     "22c_worst_board_300W": (WORST, "warm", [(16500, 10), (99999, 300)], NOTHING, 0, 0, 34000),
     "22d_worst_cold_start": (WORST, "cold", [(99999, 62)], NOTHING, 0, 0, 46000),
     "23a_reset_when_hot": (None, "warm", [(17000, 10), (99999, 100)], RESET, 118, 1, 36000),
-    "23b_reset_worst_board": (WORST, "cold", [(16500, 10), (99999, 300)], RESET, 125, 1, 34000),
+    "23b_reset_worst_board": (WORST, "cold", [(16500, 10), (99999, 300)], RESET, 117, 1, 34000),
     "24_sender_dies": (WORST, "warm", [(16500, 10), (99999, 100)], SILENCE, 110, 1500, 36000),
     "25_fault_goes_away": (None, "warm", [(17000, 10), (8000, 100), (99999, 10)], NOTHING, 0, 0, 42000),
 }
@@ -43,12 +43,12 @@ HALF = {k: (v + sc.BELIEF[k]) / 2 for k, v in SLOW.items()}
 COLD = {
     "29a_review_B": (WORST, 25, 64, None, 230000, 120),
     "29b_review_C": (SLOW, 40, 55.5, None, 250000, 120),
-    "29c_review_D": (None, 40, 77, (165, 90, 0), 180000, 169.8),
-    "29d_review_E": (HALF, 40, 66, (171, 90, 3), 180000, 141),
+    "29c_review_D": (None, 40, 77, (152, 90, 0), 180000, 169.8),
+    "29d_review_E": (HALF, 40, 66, (151.5, 90, 3), 180000, 141),
     "29e_review_F": (SLOW, 25, 61.5, None, 250000, 115),
     "29f_closest_call": (FAST, 40, 45.5, None, 370000, None),
     "29g_freezing_air": (FAST, 0, 59, None, 370000, None),
-    "29h_exact_freezing": (None, 0, 99, (165, 90, 0), 180000, 169.8),
+    "29h_exact_freezing": (None, 0, 99, (152, 90, 0), 180000, 169.8),
 }
 OLD = {f"{k}_old_limit": (*v[:3], (v[5], 90, 0), v[4], None) for k, v in COLD.items() if v[5]}
 
