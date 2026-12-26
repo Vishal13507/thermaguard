@@ -33,6 +33,8 @@ Real problems met while building, with the cause and the fix.
 | 25 | `too_hot` after a shutdown that wasn't for temperature (review 6) | Fixed |
 | 26 | README left out the air temperature and a bad result (review 7) | Fixed |
 | 27 | Three loose lines in the spec (review 8) | Fixed |
+| 28 | The fast way to run 512 chips forgot a reset | Fixed |
+| 29 | The Python formula stepped over a short peak | Harmless, explained |
 
 **Bugs 20 to 27 were found by an independent reviewer** who didn't write the code. In the Verilog, 24 and 25 were small mistakes and 22 was a weak message format. The serious one, 20, was not a coding mistake: the Verilog did what the spec said, but the spec's number was wrong.
 
@@ -210,3 +212,16 @@ Real problems met while building, with the cause and the fix.
 - "Unbroken good readings" now says what is really counted.
 - The hint about `no_data` after a reset was useless. The spec now asks the sender to repeat its settings.
 - 17 °C for 300 µs came from the model, which reads low there. The datasheet curve gives 19 °C.
+
+## 28. The fast way to run 512 chips forgot a reset
+
+- **Seen:** `chip_farm.cpp` stopped with "the quick way differs from the full one". It works out only the serial input while the rest of the chip is quiet, and checks itself against the full chip every 61st time.
+- **Cause:** when a run ended, its chip was reset in the middle of that quiet time. Then the rest of the chip isn't quiet.
+- **Fix:** the full chip is worked out for 12 clocks after any reset. After that: no difference in 5.5 billion steps, and 1,000 of 1,000 runs identical to the untouched Verilog.
+- **Lesson:** a shortcut needs a built-in check against the slow way. No result had been used yet.
+
+## 29. The Python formula stepped over a short peak
+
+- **Seen:** in 22 of 221,203 runs the Verilog and Python disagree, always within 0.04 °C of the limit.
+- **Cause:** in 3 of them Python was wrong. The cautious temperature peaked between two of its moments in time. In the other 19 the Verilog's rounding decides. None of the 22 is a real fault.
+- **Kept as it is:** the final table uses the Verilog, and the tuning leaves 1 °C of room.

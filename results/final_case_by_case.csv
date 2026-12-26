@@ -1,0 +1,154 @@
+errors,case,safe_runs,alarm_shut_down,tg_shut_down,fixed_shut_down,delayed_shut_down,both_shut_down,faults,alarm_missed,tg_missed,fixed_missed,delayed_missed,both_missed
+Full errors,20 W for 1 ms,2000,0,0,754,0,0,0,0,0,0,0,0
+Full errors,20 W for 10 ms,2000,0,0,754,754,0,0,0,0,0,0,0
+Full errors,20 W for 100 ms,2000,0,0,754,754,0,0,0,0,0,0,0
+Full errors,20 W for 1 s,2000,0,0,754,754,0,0,0,0,0,0,0
+Full errors,20 W for 10 s,2000,0,0,754,754,0,0,0,0,0,0,0
+Full errors,30 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Full errors,30 W for 10 ms,2000,0,0,2000,2000,149,0,0,0,0,0,0
+Full errors,30 W for 100 ms,2000,0,0,2000,2000,149,0,0,0,0,0,0
+Full errors,30 W for 1 s,2000,0,0,2000,2000,149,0,0,0,0,0,0
+Full errors,30 W for 10 s,2000,0,0,2000,2000,149,0,0,0,0,0,0
+Full errors,50 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Full errors,50 W for 10 ms,2000,0,0,2000,2000,2000,0,0,0,0,0,0
+Full errors,50 W for 100 ms,2000,0,26,2000,2000,2000,0,0,0,0,0,0
+Full errors,50 W for 1 s,1978,0,753,1978,1978,1978,22,22,0,0,0,0
+Full errors,50 W for 10 s,1863,13,870,1863,1863,1863,137,137,0,0,0,0
+Full errors,75 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Full errors,75 W for 10 ms,2000,0,0,2000,2000,2000,0,0,0,0,0,0
+Full errors,75 W for 100 ms,2000,0,674,2000,2000,2000,0,0,0,0,0,0
+Full errors,75 W for 1 s,1326,0,1326,1326,1326,1326,674,674,0,0,0,0
+Full errors,75 W for 10 s,799,0,799,799,799,799,1201,1201,0,0,0,0
+Full errors,100 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Full errors,100 W for 10 ms,2000,0,11,2000,2000,2000,0,0,0,0,0,0
+Full errors,100 W for 100 ms,1871,0,1369,1871,1871,1871,129,129,0,0,0,0
+Full errors,100 W for 1 s,373,0,373,373,373,373,1627,1627,0,0,0,0
+Full errors,100 W for 10 s,72,0,72,72,72,72,1928,1928,0,0,0,0
+Full errors,150 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Full errors,150 W for 10 ms,2000,0,572,2000,2000,2000,0,0,0,0,0,0
+Full errors,150 W for 100 ms,1046,0,1046,1046,1046,1046,954,954,0,0,0,0
+Full errors,150 W for 1 s,0,0,0,0,0,0,2000,2000,0,0,0,0
+Full errors,150 W for 10 s,0,0,0,0,0,0,2000,2000,0,0,0,0
+Full errors,200 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Full errors,200 W for 10 ms,1955,0,1021,1955,1955,1955,45,45,0,0,0,0
+Full errors,200 W for 100 ms,207,0,207,207,207,207,1793,1793,0,0,0,0
+Full errors,200 W for 1 s,0,0,0,0,0,0,2000,2000,0,0,0,0
+Full errors,200 W for 10 s,0,0,0,0,0,0,2000,2000,0,0,0,0
+Full errors,"R1: 100 W, 10 ms every 0.2 s, 60 s",2000,2,156,2000,2000,2000,0,0,0,0,0,0
+Full errors,"R2: 60 W, 0.1 s every 1 s, 60 s",2000,8,352,2000,2000,2000,0,0,0,0,0,0
+Full errors,"R3: 200 W, 2 ms every 0.1 s, 60 s",2000,2,260,2000,2000,2000,0,0,0,0,0,0
+Full errors,"R4: 50 W, 1 s every 5 s, 60 s",1926,27,1097,1926,1926,1926,74,72,0,0,0,0
+Full errors,"R5: 100 W, 50 ms every 0.25 s, 600 s",51,3,51,51,51,51,1949,1885,0,0,0,0
+Full errors,"R6: 60 W, 0.1 s every 0.3 s, 600 s",558,283,558,558,558,558,1442,238,0,0,0,0
+Full errors,"R7: 20 W, 1 s every 2 s, 600 s",2000,413,0,754,754,384,0,0,0,0,0,0
+Full errors,"R8: 100 W with a 1 ms dip every 20 ms, 10 s",108,0,108,108,108,108,1892,1892,0,0,0,0
+Full errors,25 W forever,1573,1234,759,1573,1573,1209,427,0,0,0,0,0
+Full errors,30 W forever,662,576,561,662,662,574,1338,0,0,0,0,0
+Full errors,40 W forever,0,0,0,0,0,0,2000,358,0,0,0,0
+Full errors,60 W forever,0,0,0,0,0,0,2000,1999,0,0,0,0
+Full errors,100 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Full errors,150 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Full errors,200 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Full errors,300 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,20 W for 1 ms,2000,0,0,0,0,0,0,0,0,0,0,0
+Half errors,20 W for 10 ms,2000,0,0,0,0,0,0,0,0,0,0,0
+Half errors,20 W for 100 ms,2000,0,0,0,0,0,0,0,0,0,0,0
+Half errors,20 W for 1 s,2000,0,0,0,0,0,0,0,0,0,0,0
+Half errors,20 W for 10 s,2000,0,0,0,0,0,0,0,0,0,0,0
+Half errors,30 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Half errors,30 W for 10 ms,2000,0,0,2000,2000,0,0,0,0,0,0,0
+Half errors,30 W for 100 ms,2000,0,0,2000,2000,0,0,0,0,0,0,0
+Half errors,30 W for 1 s,2000,0,0,2000,2000,0,0,0,0,0,0,0
+Half errors,30 W for 10 s,2000,4,0,2000,2000,0,0,0,0,0,0,0
+Half errors,50 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Half errors,50 W for 10 ms,2000,0,0,2000,2000,2000,0,0,0,0,0,0
+Half errors,50 W for 100 ms,2000,0,0,2000,2000,2000,0,0,0,0,0,0
+Half errors,50 W for 1 s,2000,0,329,2000,2000,2000,0,0,0,0,0,0
+Half errors,50 W for 10 s,1968,82,316,1968,1968,1968,32,32,0,0,0,0
+Half errors,75 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Half errors,75 W for 10 ms,2000,0,0,2000,2000,2000,0,0,0,0,0,0
+Half errors,75 W for 100 ms,2000,0,326,2000,2000,2000,0,0,0,0,0,0
+Half errors,75 W for 1 s,1418,0,863,1418,1418,1418,582,582,0,0,0,0
+Half errors,75 W for 10 s,1059,0,725,1059,1059,1059,941,941,0,0,0,0
+Half errors,100 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Half errors,100 W for 10 ms,2000,0,0,2000,2000,2000,0,0,0,0,0,0
+Half errors,100 W for 100 ms,1869,0,548,1869,1869,1869,131,131,0,0,0,0
+Half errors,100 W for 1 s,507,0,507,507,507,507,1493,1493,0,0,0,0
+Half errors,100 W for 10 s,90,0,90,90,90,90,1910,1910,0,0,0,0
+Half errors,150 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Half errors,150 W for 10 ms,2000,0,159,2000,2000,2000,0,0,0,0,0,0
+Half errors,150 W for 100 ms,1053,0,1053,1053,1053,1053,947,947,0,0,0,0
+Half errors,150 W for 1 s,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,150 W for 10 s,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,200 W for 1 ms,2000,0,0,2000,0,0,0,0,0,0,0,0
+Half errors,200 W for 10 ms,1999,0,634,1999,1999,1999,1,1,0,0,0,0
+Half errors,200 W for 100 ms,198,0,198,198,198,198,1802,1802,0,0,0,0
+Half errors,200 W for 1 s,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,200 W for 10 s,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,"R1: 100 W, 10 ms every 0.2 s, 60 s",2000,20,0,2000,2000,2000,0,0,0,0,0,0
+Half errors,"R2: 60 W, 0.1 s every 1 s, 60 s",2000,32,0,2000,2000,2000,0,0,0,0,0,0
+Half errors,"R3: 200 W, 2 ms every 0.1 s, 60 s",2000,8,0,2000,0,0,0,0,0,0,0,0
+Half errors,"R4: 50 W, 1 s every 5 s, 60 s",1992,154,357,1992,1992,1992,8,2,0,0,0,0
+Half errors,"R5: 100 W, 50 ms every 0.25 s, 600 s",0,0,0,0,0,0,2000,1832,0,0,0,0
+Half errors,"R6: 60 W, 0.1 s every 0.3 s, 600 s",495,495,495,495,495,495,1505,0,0,0,0,0
+Half errors,"R7: 20 W, 1 s every 2 s, 600 s",2000,659,0,0,0,0,0,0,0,0,0,0
+Half errors,"R8: 100 W with a 1 ms dip every 20 ms, 10 s",203,0,203,203,203,203,1797,1797,0,0,0,0
+Half errors,25 W forever,1520,1500,493,1520,1520,934,480,0,0,0,0,0
+Half errors,30 W forever,585,585,488,585,585,553,1415,0,0,0,0,0
+Half errors,40 W forever,0,0,0,0,0,0,2000,0,0,0,0,0
+Half errors,60 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,100 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,150 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,200 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Half errors,300 W forever,0,0,0,0,0,0,2000,2000,0,0,0,0
+Exact values,20 W for 1 ms,6,0,0,0,0,0,0,0,0,0,0,0
+Exact values,20 W for 10 ms,6,0,0,0,0,0,0,0,0,0,0,0
+Exact values,20 W for 100 ms,6,0,0,0,0,0,0,0,0,0,0,0
+Exact values,20 W for 1 s,6,0,0,0,0,0,0,0,0,0,0,0
+Exact values,20 W for 10 s,6,0,0,0,0,0,0,0,0,0,0,0
+Exact values,30 W for 1 ms,6,0,0,6,0,0,0,0,0,0,0,0
+Exact values,30 W for 10 ms,6,0,0,6,6,0,0,0,0,0,0,0
+Exact values,30 W for 100 ms,6,0,0,6,6,0,0,0,0,0,0,0
+Exact values,30 W for 1 s,6,0,0,6,6,0,0,0,0,0,0,0
+Exact values,30 W for 10 s,6,1,0,6,6,0,0,0,0,0,0,0
+Exact values,50 W for 1 ms,6,0,0,6,0,0,0,0,0,0,0,0
+Exact values,50 W for 10 ms,6,0,0,6,6,0,0,0,0,0,0,0
+Exact values,50 W for 100 ms,6,0,0,6,6,0,0,0,0,0,0,0
+Exact values,50 W for 1 s,6,0,0,6,6,0,0,0,0,0,0,0
+Exact values,50 W for 10 s,6,1,0,6,6,0,0,0,0,0,0,0
+Exact values,75 W for 1 ms,6,0,0,6,0,0,0,0,0,0,0,0
+Exact values,75 W for 10 ms,6,0,0,6,6,6,0,0,0,0,0,0
+Exact values,75 W for 100 ms,6,0,0,6,6,6,0,0,0,0,0,0
+Exact values,75 W for 1 s,5,0,1,5,5,5,1,1,0,0,0,0
+Exact values,75 W for 10 s,4,0,0,4,4,4,2,2,0,0,0,0
+Exact values,100 W for 1 ms,6,0,0,6,0,0,0,0,0,0,0,0
+Exact values,100 W for 10 ms,6,0,0,6,6,6,0,0,0,0,0,0
+Exact values,100 W for 100 ms,6,0,1,6,6,6,0,0,0,0,0,0
+Exact values,100 W for 1 s,2,0,1,2,2,2,4,4,0,0,0,0
+Exact values,100 W for 10 s,1,0,0,1,1,1,5,5,0,0,0,0
+Exact values,150 W for 1 ms,6,0,0,6,0,0,0,0,0,0,0,0
+Exact values,150 W for 10 ms,6,0,0,6,6,6,0,0,0,0,0,0
+Exact values,150 W for 100 ms,3,0,1,3,3,3,3,3,0,0,0,0
+Exact values,150 W for 1 s,0,0,0,0,0,0,6,6,0,0,0,0
+Exact values,150 W for 10 s,0,0,0,0,0,0,6,6,0,0,0,0
+Exact values,200 W for 1 ms,6,0,0,6,0,0,0,0,0,0,0,0
+Exact values,200 W for 10 ms,6,0,1,6,6,6,0,0,0,0,0,0
+Exact values,200 W for 100 ms,1,0,1,1,1,1,5,5,0,0,0,0
+Exact values,200 W for 1 s,0,0,0,0,0,0,6,6,0,0,0,0
+Exact values,200 W for 10 s,0,0,0,0,0,0,6,6,0,0,0,0
+Exact values,"R1: 100 W, 10 ms every 0.2 s, 60 s",6,1,0,6,6,6,0,0,0,0,0,0
+Exact values,"R2: 60 W, 0.1 s every 1 s, 60 s",6,1,0,6,6,6,0,0,0,0,0,0
+Exact values,"R3: 200 W, 2 ms every 0.1 s, 60 s",6,1,0,6,0,0,0,0,0,0,0,0
+Exact values,"R4: 50 W, 1 s every 5 s, 60 s",6,1,0,6,6,0,0,0,0,0,0,0
+Exact values,"R5: 100 W, 50 ms every 0.25 s, 600 s",0,0,0,0,0,0,6,0,0,0,0,0
+Exact values,"R6: 60 W, 0.1 s every 0.3 s, 600 s",2,2,2,2,2,2,4,0,0,0,0,0
+Exact values,"R7: 20 W, 1 s every 2 s, 600 s",6,2,0,0,0,2,0,0,0,0,0,0
+Exact values,"R8: 100 W with a 1 ms dip every 20 ms, 10 s",1,0,0,1,1,1,5,5,0,0,0,0
+Exact values,25 W forever,4,4,0,4,4,4,2,0,0,0,0,0
+Exact values,30 W forever,2,2,2,2,2,2,4,0,0,0,0,0
+Exact values,40 W forever,0,0,0,0,0,0,6,0,0,0,0,0
+Exact values,60 W forever,0,0,0,0,0,0,6,6,0,0,0,0
+Exact values,100 W forever,0,0,0,0,0,0,6,6,0,0,0,0
+Exact values,150 W forever,0,0,0,0,0,0,6,6,0,0,0,0
+Exact values,200 W forever,0,0,0,0,0,0,6,6,0,0,0,0
+Exact values,300 W forever,0,0,0,0,0,0,6,6,0,0,0,0

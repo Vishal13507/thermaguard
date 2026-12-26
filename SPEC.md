@@ -101,7 +101,7 @@ The output is the sum of all four.
 
 ## 6. Why the error limit is 0.5 °C
 
-It is small enough not to change shutdown decisions. The numbers are from the four-method comparison in the README, `results/four_half_degree.csv` and `results/four_fault_powers_exact.csv`.
+It is small enough not to change shutdown decisions. The numbers are from the four-method comparison in EARLIER_COMPARISONS.md, `results/four_half_degree.csv` and `results/four_fault_powers_exact.csv`.
 
 | If the estimate is 0.5 °C off | Effect |
 |---|---|

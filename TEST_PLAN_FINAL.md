@@ -95,3 +95,11 @@ The largest power is cut to 40, 60, 100, 150, 200 and 300 W: cases and faults ab
 - The shares depend on the list of bursts.
 - No noise on the readings. No real MOSFET.
 - Protection with more than one watts-and-time pair, like a fuse curve, isn't one of the five.
+
+## 10. Changes after this plan was saved
+
+| | What changed | Why | Known at that time |
+|---|---|---|---|
+| 1 | The exact board has 1,203 runs, not 1,244 | I counted the 8 constant loads twice. They are part of the fault grid | No Verilog result |
+| 2 | A run on the Verilog starts at most 20 s (+ 3 s) before the Python formula reaches the limit, and ends 20 s after it. If the chip is still on then, the run is played again around its highest value. If the formula never reaches the limit, only the 3 s before the highest value are played | A 25 W load can creep towards the limit for 40 minutes. One such run would take hours | The tuned settings, no Verilog result |
+| 3 | An extra: all five tuned without the 512 corners | To see whether that strict rule hurts the rivals more than ThermaGuard. It doesn't | **All results.** It is not used in the final table |
