@@ -1,0 +1,6 @@
+$ python3 growing_variants.py
+
+as built: 126 us, one lost message                        141.5 C, 5/8: 29.7% of the safe bursts shut down
+as built, but no message may get lost                     144.5 C, 5/8: 27.9% of the safe bursts shut down
+decides when a message arrives: 26 us, one lost message   144.5 C, 5/8: 27.9% of the safe bursts shut down
+both                                                      157.0 C, 6/8: 24.9% of the safe bursts shut down

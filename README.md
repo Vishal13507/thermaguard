@@ -98,7 +98,7 @@ A small fault warms the junction until the chip is just about to switch off. At 
 | One lost message on top | 100 µs |
 | **Together** | **326 µs, in which 300 W adds about 20 °C** |
 
-No logic can shorten the first part. So the limit must leave room for it. **@LOGIC@**
+No logic can shorten the first part. So the limit must leave room for it. **Settings alone fixed it, and the logic stayed as it was.** The price is 11 points more false shutdowns (19% before, 30% now). A chip that decides the moment a message arrives would win back only 2 of them, so I didn't change the Verilog for that (`results/growing_variants.txt`).
 
 **Settings for a better known board.** The default is made for an unknown one, so it pays to measure the board and send a better setting over the serial input:
 
@@ -107,6 +107,8 @@ No logic can shorten the first part. So the limit must leave room for it. **@LOG
 | Unknown (the default) | 141.5 °C | 5/8 | 29.7% |
 | Errors half as big | 151.5 °C | 3/8 | 18.1% |
 | Exact | 152 °C | 0/8 | 8.7% |
+
+**The downside of the default:** on a board that matches exactly it shuts down 34% of the safe bursts. The right setting makes that 9%.
 
 "Safe" always includes all 512 corners, where every error is at one end of its range.
 

@@ -155,6 +155,8 @@ The chip calculates in steps of 1/512 °C, so the eighths need no rounding. The 
 
 With 171 °C and 6/8 the junction reached 184.5 °C in the second review. The new settings were chosen by [TEST_PLAN_GROWING.md](TEST_PLAN_GROWING.md), also saved before the first run: safe for every jump up to 300 W at any moment, with one lost message, plus 1 °C of room. Then the margin with the fewest false shutdowns.
 
+**Why not faster logic?** Deciding the moment a message arrives saves 100 µs. That would allow 144.5 °C and 28% false shutdowns instead of 141.5 °C and 30%. Not worth a new design (`results/growing_variants.txt`).
+
 **Settings for a better known board**, all safe from a cold start, for jumps to 300 W and for 0 to 40 °C air:
 
 | How well do the chip's values fit? | Limit | Margin | Safe bursts shut down | Before, not safe for jumps |
